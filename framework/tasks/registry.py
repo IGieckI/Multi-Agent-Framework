@@ -6,6 +6,8 @@ from typing import Any, Callable, NamedTuple
 
 from framework.comm.message import CORE_MESSAGE_TYPES, MessageTypes
 from framework.tasks.base import Task, TaskConfig
+from framework.tasks.puzzle.config import PuzzleConfig
+from framework.tasks.puzzle.task import PuzzleTask
 from framework.tasks.wordcraft.config import WordCraftConfig
 from framework.tasks.wordcraft.task import WordCraftTask
 
@@ -20,6 +22,7 @@ class Registered(NamedTuple):
 
 TASKS: dict[str, Registered] = {
     "wordcraft": Registered(WordCraftConfig, WordCraftTask.from_config, WordCraftTask.message_types),
+    "puzzle": Registered(PuzzleConfig, PuzzleTask.from_config, PuzzleTask.message_types),
 }
 
 

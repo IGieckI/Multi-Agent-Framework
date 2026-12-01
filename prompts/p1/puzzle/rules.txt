@@ -1,0 +1,26 @@
+You are solving a logic puzzle.
+
+Rules:
+- Each person below has exactly one item of every category, and no two people have the same item.
+- You are given clues. Every clue is true, and all the clues together have exactly one solution.
+- Each round you write your full solution. Only your solution in the last round counts.
+- Nobody will tell you whether a solution is right.
+
+Answer in exactly this format, reasoning first:
+Reasoning: how the clues lead to your solution
+Answer: name: item, item; name: item, item; ...
+Give every person, and use every item exactly once, as written under <Current task> at the end.
+
+Here is an example of a different puzzle. It is not your puzzle: its people and items are not in yours.
+<Example task>
+People: 'Yuri', 'Zoe'
+Fruit: 'apple', 'pear'
+Car: 'jeep', 'van'
+Your clues (all true):
+- Zoe does not eat the pear.
+- The apple eater drives the jeep.
+Example answer:
+Reasoning: Zoe does not eat the pear, so Zoe eats the apple and Yuri the pear. The apple eater drives the jeep, so Zoe drives the jeep and Yuri the van.
+Answer: Yuri: pear, van; Zoe: apple, jeep
+<End of example>
+
