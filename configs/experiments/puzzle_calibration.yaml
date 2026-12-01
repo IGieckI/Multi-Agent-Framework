@@ -1,0 +1,28 @@
+# The second task (logic puzzles, framework/tasks/puzzle): how hard is each size for each model? First round only
+# (budget.steps: 1) of 6 silenced agents holding every clue, on 20 puzzles per size: the share of agents that solve
+# (a single agent's accuracy), the share on the most common answer (agreement), parse failures. Pick for
+# puzzle_main.yaml the size where an agent solves about 30-60%. A random answer is right 1 time in (people!)^categories.
+# max_tokens is raised to 768 (the answer comes after its reasoning): a variant, since variants apply over the
+# model's sampling policy.
+# SWEEP_SHARDS=4 gives one model per block: 0-1 (qwen3-4b, llama3.2-3b) on rtx2080, 2-3 (gemma3-4b, qwen3-8b) on L40
+name: puzzle_calibration
+replicates: 20
+seed: 0
+versions: [all_independent]
+models: [qwen3-4b, llama3.2-3b, gemma3-4b, qwen3-8b]
+protocols:
+  - {name: fully_connected, file: configs/protocols/fully_connected.yaml}
+task:
+  - {people: 3, categories: 2}
+  - {people: 3, categories: 3}
+  - {people: 4, categories: 2}
+  - {people: 4, categories: 3}
+variants:
+  - {name: tok768, sampling: {max_tokens: 768}}
+base:
+  task: {name: puzzle, max_steps: 3, clues: all, direct: true, prompts: p1}
+  engine: {max_concurrency: 1}
+  sampling: {temperature: 1.0}
+  context: {max_prompt_tokens: 6000, truncation: oldest_first}
+  retries: {max_parse_attempts: 3, max_attempts: 3}
+  budget: {steps: 1, wall_clock_s: 3600}

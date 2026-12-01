@@ -1,0 +1,34 @@
+# Is the gain of a silenced team its agents' disagreement (F55, F57), and does talk erase diversity put there on
+# purpose? Main's 40 targets, 6 agents fully connected, silenced (all_independent) and talking (base), with the
+# diversity induced four ways: none (plain: the same prompt, temperature 1.0), a higher temperature, each agent's
+# inventory in its own order, a strategy persona per agent. Test: Qwen3-4B and Gemma3-4B agents agree (modal share
+# 0.86-0.90), Llama3.2-3B's do not (0.56); if diversity causes the gain, a manipulation that raises Qwen's or Gemma's
+# disagreement must raise its team - agent gap as F55's model predicts from the per-target rates.
+# plain replays followup's (Qwen, Llama: rtx2080, float16) and main's (Gemma: L40) runs: a reproducibility check.
+# diversity_screen.yaml maps the temperature curve on the first round; t1.5 here is its middle.
+# SWEEP_SHARDS=3 gives one model per block: 0-1 (qwen3-4b, llama3.2-3b) on rtx2080, 2 (gemma3-4b) on L40
+name: diversity
+replicates: 20
+seed: 0
+versions: [base, all_independent]
+models: [qwen3-4b, llama3.2-3b, gemma3-4b]
+protocols:
+  - {name: fully_connected, file: configs/protocols/fully_connected.yaml}
+task:
+  - {depth: 1, distractors: 3}
+  - {depth: 2, distractors: 0}
+variants:
+  - {name: plain}
+  - {name: t1.5, sampling: {temperature: 1.5}}
+  - {name: shuffle, task: {shuffle_inventory: agent}}
+  - name: personas
+    agent_personas: [prompts/v2/personas/diverse_1_backward.txt, prompts/v2/personas/diverse_2_forward.txt,
+                     prompts/v2/personas/diverse_3_nature.txt, prompts/v2/personas/diverse_4_people.txt,
+                     prompts/v2/personas/diverse_5_unusual.txt, prompts/v2/personas/diverse_6_systematic.txt]
+base:
+  task: {name: wordcraft, type: targeted, max_steps: 4, repeat_consumes_step: true, prompts: v2}
+  engine: {max_concurrency: 1}
+  sampling: {temperature: 1.0}   # max_tokens, reasoning, top_p and top_k come from configs/models/models.yaml
+  context: {max_prompt_tokens: 6000, truncation: oldest_first}
+  retries: {max_parse_attempts: 3, max_attempts: 3}
+  budget: {wall_clock_s: 3600}

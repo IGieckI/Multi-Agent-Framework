@@ -1,0 +1,24 @@
+# Does a single agent escape the remake loop when its prompt changes every round, as a team's does (F66)? The
+# inventory is shown in a new order each round (task.shuffle_inventory: turn), otherwise renamed_made_share's cells:
+# the split share team (base), one agent holding both notes with 4 rounds (one_agent) and with the shuffled team's
+# token budget (one_vs_multi_token). Pairs by target with renamed_made (one_agent) and renamed_made_share (base,
+# one_vs_multi_token): same targets, notes and made-up names. Qwen only: the models whose single agent loops.
+# SWEEP_SHARDS=2: 0 (qwen3-4b) on rtx2080, 1 (qwen3-8b) on L40
+name: renamed_made_shuffle
+replicates: 40
+seed: 0
+versions: [base, one_agent, one_vs_multi_token]
+models: [qwen3-4b, qwen3-8b]
+protocols:
+  - {name: fully_connected, file: configs/protocols/fully_connected.yaml}
+task:
+  - {hints: split, decoys: true}
+base:
+  task: {name: wordcraft, type: targeted, max_steps: 4, repeat_consumes_step: true, prompts: v2r,
+         depth: 2, distractors: 6, notes: 2, allow_shortcuts: false, rename: true, mark_made: true, share_notes: true,
+         shuffle_inventory: turn}
+  engine: {max_concurrency: 1, publish_on_no_op: true}
+  sampling: {temperature: 1.0}   # max_tokens, reasoning, top_p and top_k come from configs/models/models.yaml
+  context: {max_prompt_tokens: 6000, truncation: oldest_first}
+  retries: {max_parse_attempts: 3, max_attempts: 3}
+  budget: {wall_clock_s: 3600, show_matched_budget: true}

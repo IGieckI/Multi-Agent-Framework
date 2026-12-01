@@ -1,0 +1,25 @@
+# The second task's main grid: do WordCraft's conclusions hold on logic puzzles? LAUNCH AFTER puzzle_calibration:
+# set people / categories to the size where one agent solves about 30-60%.
+# clues all (everyone holds every clue): the diversity and herding questions (H1, H2): silenced vs talking teams,
+# success by any agent (an oracle picks the right answer) and by the team's vote (no oracle).
+# clues split (dealt among the 6 agents, no agent can solve alone): the pooling question (H3), against one agent
+# holding every clue. The share instruction goes in a later grid, as in WordCraft (hints2_share).
+# SWEEP_SHARDS=4 gives one model per block: 0-1 (qwen3-4b, llama3.2-3b) on rtx2080, 2-3 (gemma3-4b, qwen3-8b) on L40
+name: puzzle_main
+replicates: 40
+seed: 0
+versions: [base, all_independent, one_agent]
+models: [qwen3-4b, llama3.2-3b, gemma3-4b, qwen3-8b]
+protocols:
+  - {name: fully_connected, file: configs/protocols/fully_connected.yaml}
+task:
+  clues: [all, split]
+variants:
+  - {name: tok768, sampling: {max_tokens: 768}}
+base:
+  task: {name: puzzle, people: 3, categories: 3, max_steps: 3, direct: true, prompts: p1}
+  engine: {max_concurrency: 1, publish_on_no_op: true}
+  sampling: {temperature: 1.0}
+  context: {max_prompt_tokens: 6000, truncation: oldest_first}
+  retries: {max_parse_attempts: 3, max_attempts: 3}
+  budget: {wall_clock_s: 3600}

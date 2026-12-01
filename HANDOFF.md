@@ -1,15 +1,26 @@
-# Handoff: state of the project and plan (2026-11-23)
+# Handoff: state of the project and plan (2026-12-01)
 
-For a new Claude session picking up this work. Read this file, then `FINDINGS.md` (64 numbered findings with their
-evidence and status), then `docs/LITERATURE_2026-11-22.md` (the related work checked so far).
+For a new Claude session picking up this work. Read this file, then `FINDINGS.md` (67 numbered findings with their
+evidence and status), then `docs/LITERATURE_2026-11-22.md` (the related work checked so far) and
+`docs/HYPOTHESES_2026-12-01.md` (what the next grids test).
 
-**State on 2026-11-23.** Every grid through 2026-11-12 is finished, downloaded and analysed (F1–F63); F64 came from the
-literature check (no runs). The report's v2 (`docs/report/report_v2.pdf`, 18 pages) covers F1–F64, related work and the
-experiments in progress. **Running on giano** (section 7): the grids `renamed_made` and `renamed_made_share` in the
-main checkout (code `e8693bc`; do not pull there until they end), and the counterfactual scoring jobs in the second
-checkout `MAF-tools` (resubmitted on 2026-11-23 after a fix). Pushed to GitHub: `e8693bc` (F64, literature, report,
-the two grids) and the counterfactual commits after it; the downloaded `run_*/` folders since 2026-11-07 are not
-committed yet.
+**State on 2026-12-01.** The tutor (reply to the v2 report) agreed to induce diversity as a control (same prompt vs
+different prompts per agent, temperatures, watching the output's randomness) and asked for a second task to see
+whether the conclusions generalise. Prepared (section 7, "Prepared on 2026-12-01"): per-agent personas, inventory
+shuffling, a `variants` axis for grids, a second task (`framework/tasks/puzzle`, logic-grid puzzles with clues dealt
+among agents), and the grids `diversity_screen`, `diversity`, `renamed_made_shuffle`, `puzzle_calibration`
+(`puzzle_main` waits for the calibration). Checked locally by expanding the grids and mock runs only. The report was
+rewritten by the user on 2026-11-29: each section's bullets became a *Risultati* paragraph plus *Da provare*; the
+related-work and "Prossimi passi" sections were removed (the latter kept in `docs/report/prossimi_passi_v2.md`); the
+PDF is 19 pages, sections 1–22.
+
+**State on 2026-11-26.** Every grid through 2026-11-22 is finished, downloaded and analysed (F1–F67): renamed_made
+and renamed_made_share gave F65 (the made line recovers renamed Qwen) and F66 (the share team beats a token-matched
+single agent), the counterfactual scores F67 (a told recipe moves the receiver that can use it; messages act by
+content). The report's v2 (`docs/report/report_v2.pdf`, 21 pages) covers F1–F67. Nothing runs on giano. **Next**: the
+counterfactual scores of llama3.2-3b and qwen3-8b are wrong in level (line ending, F67) and must be rescored with the
+corrected `scripts/counterfactual.py` (section 7, Next 1). Not committed: everything since `0df47e7` (k14, k15, F65–F67,
+the report, the `answers()` fix) and the downloaded `run_*/` folders since 2026-11-07.
 
 ## 1. The project
 
@@ -149,10 +160,26 @@ The user runs every command on the cluster and pastes the output or a screenshot
 | chain, chain_hints | 11-12 → | sequential / chain6 × main's settings, sequential × hints2 split, all; 4 models; 320 + 320 (F63) | `run_chain*/` |
 | size12 | 11-12 → | 12 silenced agents, main's settings, 3 models, confidence logged; 120 (F57) | `run_size12/` |
 | rescore | 11-12 → | token confidence of followup, main, hints2, hints2_8b (5,880 runs, 4 models) (F56, F57) | `run_confidence/` |
-| renamed_made | 11-22 → | renamed + `mark_made` (+ `show_matched_budget`); 4 models; split, all; base, all_independent, one_agent, one_vs_multi_token; 1,280 runs | (not run yet) |
-| renamed_made_share | 11-22 → | its split teams + share instruction; base, one_vs_multi_token; 320 runs | (not run yet) |
+| renamed_made | 11-22 → 11-23 | renamed + `mark_made` (+ `show_matched_budget`); 4 models; split, all; base, all_independent, one_agent, one_vs_multi_token; 1,280 runs (F65, F66) | `run_renamed_made/` |
+| renamed_made_share | 11-22 → 11-23 | its split teams + share instruction; base, one_vs_multi_token; 320 runs (F66) | `run_renamed_made_share/` |
+| counterfactual | 11-23 → 11-24 | `scripts/counterfactual.py` on main, renamed, renamed_share (fully connected, base), followup depth 1 (llama); jobs 76545–76551 (F67) | `run_counterfactual/` |
 
 ## 5. What we know (details and numbers in FINDINGS.md)
+
+New on 2026-11-26 (F65–F67):
+- **The made line recovers renamed Qwen** (F65): everyone holds both, qwen3-8b talk 15% → 90% (+75, 30/0), silenced
+  60 → 97.5; Qwen's single agent +15 to +22.5, gemma3-12b's +17.5. With the line, talk − silenced when everyone holds
+  both is −7.5 (was −45): that loss was the loop. Split talk teams do not gain (qwen3-4b drops 35 → 17.5, 0/7,
+  unexplained). Use `rename` + `mark_made` as defaults.
+- **Pooling is not compute** (F66): with share + made line qwen3-8b solves 97.5%, a single agent holding both notes
+  with the team's tokens 55% (+42.5, 18/1); qwen3-4b 85 vs 60. Extra budget adds nothing to a Qwen single agent: it
+  solves by step 4 or replays the intermediate's recipe for 40–60 steps (a fixed point: its prompt does not change).
+  Gemma3-12B's single agent matches its team (92.5 vs 85).
+- **What a message does** (F67, Gemma and Qwen3-4B only, the others await rescoring): a told target recipe moves the
+  agent already holding the intermediate (gemma3-12b 28% → 83%, qwen3-4b 8% → 27%); a told intermediate recipe does
+  not move the target holder (any model). Gemma3-4B's failure is telling, not reading. In main, real messages pull
+  agents to teammates' pairs (qwen3-4b 66% vs 46% without), another target's messages do not (40%): content, not
+  presence; no placebo arm needed.
 
 New on 2026-11-22 (F64, literature check, no runs):
 - **Adoption and copy measures had no silenced baseline** (F64): given the inbox fully connected would have
@@ -240,13 +267,14 @@ Earlier:
   files of hints2_8b (new `evaluated_at` only), `docs/downloaded_papers/` (third-party PDFs: keep out), the user's
   `framework/mail.txt` and `framework/stuff.md` (see below), and the git-ignored pages. Later edits to this file,
   FINDINGS.md and the report since the last push are also uncommitted.
-- **Report v2** (`docs/report/report_v2.typ` → `report_v2.pdf`, 18 pages, Italian): v1's sections with forward
+- **Report v2** (`docs/report/report_v2.typ` → `report_v2.pdf`, 21 pages since 2026-11-26, Italian): v1's sections with forward
   pointers, then F46–F64 (sections 10–22: bigger models, the loop, mixed teams, the review, lost messages, channels,
   renamed items, confidence and size, sequential/chain, the adoption baseline (F64, `sec-baseline`), related work
-  (`sec-lett`), experiments in progress (`sec-corso`: renamed_made and the counterfactual scoring, with their
-  predictions), conclusions, next steps; sections 10–23). The main table's last column is now "Ripete un fallimento (muti → com.)". Its numbers come from
+  (`sec-lett`), renamed + made line and the token-matched agent (`sec-made2`, F65–F66), the counterfactual scores
+  (`sec-cf`, F67), conclusions, next steps; sections 10–24). Data keys `rmade` (k14.py) and `cf` (k15.py), figures
+  `v2_made_renamed.svg`, `v2_counterfactual.svg`. The main table's last column is now "Ripete un fallimento (muti → com.)". Its numbers come from
   `make_data_v2.py` → `data/data_v2.json` (pairs by target, bootstrap + exact sign test; reuses `k10.py`, `k11.py`, `k13.py`,
-  `k12.py`), figures from `make_figures_v2.py` → `figures/v2_*.svg`; v1's `data.json` and figures are untouched.
+  `k12.py`, `k14.py`, `k15.py`), figures from `make_figures_v2.py` → `figures/v2_*.svg`; v1's `data.json` and figures are untouched.
   Build: `python docs/report/build.py --v2` (`--pdf` for the PDF only). typst and matplotlib are not in the local
   system python: use a scratchpad venv (`uv venv`, `uv pip install typst matplotlib numpy`) and call build.py with it.
 - New on 2026-11-07 (`6d0202f`–`bd60792`, four commits):
@@ -393,34 +421,79 @@ hints2's task and notes) and one stub-backend run per feature in the scratchpad.
   large effects, not per-turn differences under ~0.5 nats there. (2) Llama's `orig` P(played) sat 6.4 nats (median)
   below rescore's `combo_logprob` on followup, unchanged by the padding fix: the answer was cut at the closing quote,
   and Llama 3.2 / Qwen3 tokenize `'\n` as one token (Gemma 3 does not), so the line ended on a token they never
-  sample there. Fixed: `answers()` scores the line with its newline. Llama, qwen3-4b and qwen3-8b need rescoring;
-  Gemma's scores stand (they only lack a near-certain '\n').
+  sample there. First fix (`0df47e7`): `answers()` scores the line with its newline. **Superseded the same day**:
+  Qwen3 mostly writes "'  \n" (quote token, spaces), so for qwen3-4b the cut at the quote was right (median 0.00
+  against rescore); `answers()` now sums both (see "Done 2026-11-26" below). Llama and qwen3-8b need rescoring;
+  Gemma's and (mostly) qwen3-4b's scores stand.
 - Questions: does a told recipe raise the receiver's probability of playing it (Gemma3-4B vs the rest, F45, F61)?
   In fully connected main, do the messages' content or only their presence pull agents (swap vs orig vs no_msgs)?
   Validation: `orig` of the played pair against the rescored `combo_logprob` (F56) on main.
 
+### Done 2026-11-26: renamed_made, renamed_made_share and the counterfactual scores analysed (F65–F67)
+
+Both grids checked (1,280 + 320 runs, 0 unfinished, 0 failed, clean `e8693bc`, tasks and notes equal to renamed's run
+by run). Scripts `docs/analysis/k14.py`, `k15.py`; report sections `sec-made2`, `sec-cf`. The line-ending check
+(k15.py part 0): the scores cut at the closing quote match rescore.py where the model writes "'  \n" (qwen3-4b
+87–95% of answers; gemma tokenizes the quote alone), not where it writes the merged "'\n" token (llama always,
+qwen3-8b 43–66%). The fix in `0df47e7` (always score "'\n") would have broken qwen3-4b; `answers()` now scores the
+line cut at the quote and, where the tokenizer merges quote and newline, also the line with "\n", and sums them
+(checked with `--dry` only).
+
+### Prepared on 2026-12-01: induced diversity, a varying prompt for the single agent, a second task
+
+Code (checked by expanding every grid, old ones included, and mock runs in the scratchpad; GPU path untested until
+the gates):
+- `agent_personas` (run config): persona files the agents take in turn (sorted ids), in place of a role's persona;
+  not with `personas`; dropped by one_agent / one_vs_multi (like `personas`); `meta.json` records them. Six strategy
+  personas in `prompts/v2/personas/diverse_*.txt`.
+- `task.shuffle_inventory` (WordCraft): `agent` gives each agent its own fixed inventory order, `turn` a new order
+  each round (same within a turn's retries); a hash of (task seed, agent, round, item). Tasks and notes unchanged
+  (renamed_made_shuffle has renamed_made_share's task and notes in 80 of 80 units).
+- Grid `variants`: named config changes crossed with the other axes, applied last (over the model's sampling policy
+  too, so a variant can raise `max_tokens`); cells get `__<name>`, `runs.csv` a `variant` column. Grids without
+  variants expand exactly as before. Unit order: model → protocol → task setting → variant → replicate.
+- `framework/tasks/puzzle`: logic-grid puzzles (2–4 people, 1–3 categories: house colour, pet, drink), a random
+  solution and a minimal clue set (`generate.draw`: drop any clue and the solution is no longer unique), so a split
+  deal (`clues: split`) leaves every agent unable to solve alone (`meta.json` `solutions_left`). Each round every
+  agent writes reasoning, then "Answer: name: item, item; ..." (parse completes a forced last entry); no feedback on
+  correctness; the result channel shows teammates' latest answers. Metrics: solved_any / solved_all / solved_vote,
+  first-round accuracy and modal share, answer changes, copies, wrong→right / right→wrong. Prompts `prompts/p1/puzzle`.
+  `share_clues` mirrors `share_notes`. A random answer is right 1 in (people!)^categories.
+
+Grids (all fully connected; units and blocks in each file's header):
+
+| grid | what | runs | partition |
+|---|---|---|---|
+| `diversity_screen` | first round only (budget.steps 1), 12 silenced agents, main's 40 targets; t 0.7/1.0/1.3/1.6/2.0, shuffle, personas, both; qwen3-4b, llama3.2-3b, gemma3-4b | 960 | blocks 0–1 rtx2080, 2 L40 |
+| `diversity` | 6 agents, base + all_independent, main's targets; plain, t1.5, shuffle, personas; same models | 960 | same |
+| `renamed_made_shuffle` | renamed_made_share + `shuffle_inventory: turn`; base, one_agent, one_vs_multi_token; qwen3-4b, qwen3-8b | 240 | 0 rtx2080, 1 L40 |
+| `puzzle_calibration` | first round, 6 silenced agents holding all clues; sizes 3×2, 3×3, 4×2, 4×3; 20 puzzles; max_tokens 768; 4 models | 320 | 0–1 rtx2080, 2–3 L40 |
+| `puzzle_main` | clues all / split × base, all_independent, one_agent; 40 puzzles. **Set the size from the calibration first** | 960 | same |
+
+Analysis to write when they finish: first-round modal share and accuracy per target and variant (k10.py part 1's
+measures), team − mean agent and F55's prediction per variant, talk − silenced per variant; the puzzle metrics by
+size; renamed_made_shuffle against renamed_made / renamed_made_share (k14.py).
+
 ### Next
 
-1. **When the running jobs end** (section 7 above): `sweep.py evaluate` both grids on giano (`0 unfinished`), download
-   them (section 3) and the counterfactual output (`rsync` of `MAF-tools/runs_counterfactual/` and its
-   `slurm-counterfactual-*` logs into `run_counterfactual/`). Check first: the scoring logs' last line (cached vs full
-   forward difference below about 0.05 nats), and Llama's `orig` P(played) on followup depth 1 against
-   `run_confidence/followup`'s `combo_logprob` for the same calls.
-2. **Analyse**: renamed_made against renamed (made − not made by model and cell; the remake share, `k7.py`'s
-   measure) and share / one agent / token-matched agent (F61's 92.5% vs 37.5% at equal tokens); the counterfactual
-   scores (a new `k14.py`): P(told recipe) orig − drop of that message by model (the use failure, F45, F61), orig vs
-   swap_msgs vs no_msgs on main (content or presence, F17, F64), no_results vs orig (the results channel, F59). Log
-   the findings (F65 →), then the report (section "Esperimenti in corso" becomes results).
-3. **Then, in order** (the report's "Prossimi passi"): receiver-side arms on renamed + share (track-record line,
-   who-knows-what directory, a generic "tell what they do not know" instruction, 2–3 paraphrases of the share
-   sentence), chosen by what the scoring shows; placebo messages in fully connected main (only if presence matters);
-   the would-be-inbox baseline in `metrics.py` (F64); graded asymmetry (path notes dealt to 1, 2, 3, 6 agents; needs
-   `deal_notes` to take k); a second 8B family (Llama 3.1-8B) on renamed; decide on renamed + `mark_made` as defaults.
-4. Pages: `docs/results.html` and `docs/changes_2026-11-06.html` stop at F44 and were never republished (section 6);
+1. **Rescore llama3.2-3b and qwen3-8b** with the corrected `answers()` (qwen3-4b optional: its scores miss the
+   "'\n" mass of 5–13% of its answers). On the local machine: commit and push `scripts/counterfactual.py`. On giano,
+   in `MAF-tools`: `git pull`, move the old outputs of those models aside (the script skips runs already scored),
+   then submit (same grids and cells as 76546–76550, `--cells fully_connected`; llama also followup depth 1 as the
+   validation). Check: the `check` difference and, locally, k15.py part 0 (median near 0 against rescore for all).
+   Then rerun k15.py and `make_data_v2.py`, and extend `sec-cf` / F67 to Llama and Qwen3-8B.
+2. **Then, in order** (the report's "Prossimi passi", rewritten 2026-11-26): receiver-side arms aimed at the agent
+   that needs two steps (who-knows-what directory, an instruction to tell the whole plan "first make X with a and b,
+   then combine it with Y", a track-record line, 2–3 paraphrases of the share sentence), on renamed + made + share;
+   a single agent with the team's budget and a varying prompt (shuffled inventory, failed tries highlighted) to
+   separate pooling from breaking the loop (F66); the would-be-inbox baseline in `metrics.py` (F64); graded asymmetry
+   (path notes dealt to 1, 2, 3, 6 agents; needs `deal_notes` to take k); a second 8B family (Llama 3.1-8B) on
+   renamed + made. New grids use `rename` + `mark_made` (F65). The placebo-message arm is dropped (F67).
+3. Pages: `docs/results.html` and `docs/changes_2026-11-06.html` stop at F44 and were never republished (section 6);
    rebuild or retire them.
-5. Older ideas still open: mixed teams on more targets with the hub rotated (F49); the review's C5 (stamped,
-   deduplicated message and result lists); gemma3-4b's low telling under renamed + share (30%); a summary relay for
-   the small models (2607.16133).
+4. Older ideas still open: mixed teams on more targets with the hub rotated (F49); the review's C5 (stamped,
+   deduplicated message and result lists); a summary relay for the small models (2607.16133); qwen3-4b's split-talk
+   drop with the made line (F65).
 
 ## 8. Working with the user
 
