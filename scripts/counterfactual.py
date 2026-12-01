@@ -1,6 +1,7 @@
 """What a message does to the agent that reads it: logged turns of finished runs scored again under their model with
 the prompt edited. For every turn after round 0 with something in its inbox (first attempt), the log-probability of
-answering "Combination: 'a' and 'b'\n" (the whole line with its newline; both orders summed) for a set of candidate pairs, under these prompts:
+answering "Combination: 'a' and 'b'" (cut at the closing quote, plus the line with its newline where quote and newline are one
+token; both orders summed) for a set of candidate pairs, under these prompts:
 
     orig        the prompt as logged
     no_msgs     every teammate's message removed (the round-0 layout: the header with an empty list)
@@ -167,12 +168,29 @@ def pair(a: str, b: str) -> tuple:
     return tuple(sorted((a, b)))
 
 
+_nested = {}
+
+
 def answers(p: tuple) -> list[str]:
-    """the answer line with its newline: Llama 3.2 and Qwen3 write the closing quote and the newline as one token
-    ("'\\n"), so a line cut at the quote ends on a token they almost never sample there (-6.4 nats for Llama against
-    rescore.py, 2026-11-26); Gemma 3 tokenizes them apart and only gains a near-certain '\\n'"""
+    """the answer line cut at the closing quote and, when the tokenizer merges quote and newline into one token
+    ("'\\n": Llama 3.2, Qwen3), also the line with its newline: the two end on different tokens, so their
+    probabilities add up. Llama always writes "'\\n" (cut at the quote it lost 6.6 nats against rescore.py), Qwen3
+    mostly "'  \\n" (quote token, then spaces: the cut line matched rescore.py), Qwen3-8B both (2026-11-26). Where
+    the newline is a token of its own (Gemma 3) the line with it is inside the cut one and is left out."""
     a, b = p
-    return [f"Combination: '{a}' and '{b}'\n"] + ([f"Combination: '{b}' and '{a}'\n"] if a != b else [])
+    out = []
+    for x, y in ([(a, b), (b, a)] if a != b else [(a, b)]):
+        line = f"Combination: '{x}' and '{y}'"
+        out.append(line)
+        if line not in _nested:
+            if args.dry:
+                _nested[line] = True
+            else:
+                cut, full = (tok(s, add_special_tokens=False)["input_ids"] for s in (line, line + "\n"))
+                _nested[line] = full[:len(cut)] == cut
+        if not _nested[line]:
+            out.append(line + "\n")
+    return out
 
 
 def load_run(run: Path) -> dict:
