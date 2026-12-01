@@ -112,4 +112,42 @@ forest(ax, [(lab, {m: D['chain'][m][k] for m in TM}) for k, lab in CH], TM,
        'Turni in sequenza e catena, impostazioni principali', 'differenza (punti percentuali)')
 model_legend(fig, TM, -0.07); fig.tight_layout(); save(fig, 'v2_chain.svg')
 
+# 5. renamed items with the made line, and the single agent with the team's tokens
+CR = [('mute', 'muti'), ('talk', 'comu-\nnicano'), ('share', '+ con-\ndividi'), ('one', '1 ag.,\n4 turni'),
+      ('token', '1 ag.,\ntoken'), ('all_mute', 'tutti,\nmuti'), ('all_talk', 'tutti,\ncomun.')]
+fig, axs = plt.subplots(1, 2, figsize=(7.6, 3.0), sharey=True)
+for ax, k, t in [(axs[0], 'renamed', 'Nomi inventati'), (axs[1], 'made', 'Nomi inventati + riga "Items you made"')]:
+    dots(ax, RM, CR, lambda m, c: D['rmade'][m][k].get(c), t, shade=(2.5, 6.5))
+    ax.tick_params(axis='x', labelsize=6.8)
+axs[0].set_ylabel('successo (%)')
+model_legend(fig, RM, -0.04); fig.tight_layout(); save(fig, 'v2_made_renamed.svg')
+
+# 6. counterfactual: what removing or swapping the messages does to the probability of a pair
+fig, axs = plt.subplots(1, 2, figsize=(7.4, 2.7))
+ax = axs[0]
+bars = [('orig', 'con i messaggi'), ('swap', 'messaggi di un\naltro obiettivo'), ('none', 'senza messaggi')]
+for j, m in enumerate(['qwen3-4b', 'gemma3-4b']):
+    e = D['cf']['main'][f'{m}|mate_prev']
+    vals = [e['p_orig'], e['p_swap'], e['p_none']]
+    xs = [i + (j - 0.5) * 0.36 for i in range(3)]
+    ax.bar(xs, vals, width=0.34, color=COL[m], alpha=0.9, label=NAME[m])
+    for x, v in zip(xs, vals):
+        ax.text(x, v + 1.5, f"{v:.0f}", ha='center', fontsize=7, color=INK)
+ax.set_xticks(range(3), [b[1] for b in bars], fontsize=7.5); ax.grid(axis='x', visible=False); ax.set_ylim(0, 80)
+ax.set_ylabel('probabilità media (%)'); ax.set_title('Principale: coppie giocate dai compagni')
+ax.legend(fontsize=7.5, loc='upper right')
+ax = axs[1]
+bars = [('p_orig', 'con il\nmessaggio'), ('p_drop', 'senza quel\nmessaggio'), ('p_none', 'senza\nmessaggi')]
+for j, m in enumerate(['qwen3-4b', 'gemma3-4b', 'gemma3-12b']):
+    e = D['cf']['told'][f'renamed_share|{m}|path_target']
+    vals = [e[b[0]] for b in bars]
+    xs = [i + (j - 1) * 0.26 for i in range(3)]
+    ax.bar(xs, vals, width=0.24, color=COL[m], alpha=0.9, label=f"{NAME[m]} ({e['drop']['n']} turni)")
+    for x, v in zip(xs, vals):
+        ax.text(x, v + 1.5, f"{v:.0f}", ha='center', fontsize=7, color=INK)
+ax.set_xticks(range(3), [b[1] for b in bars], fontsize=7.5); ax.grid(axis='x', visible=False); ax.set_ylim(0, 100)
+ax.set_title("Nomi inventati + condividi: ricetta dell'obiettivo ricevuta")
+ax.legend(fontsize=7, loc='upper right')
+fig.tight_layout(); save(fig, 'v2_counterfactual.svg')
+
 print('wrote', OUT)

@@ -10,6 +10,7 @@
 #set document(title: "Comunicazione tra agenti LLM in WordCraft", author: "Giacomo Antonelli")
 #set page(paper: "a4", margin: (x: 2.2cm, y: 2.3cm), numbering: "1")
 #set text(font: ("Libertinus Serif", "Noto Serif"), size: 10.5pt, lang: "it")
+#set smartquote(quotes: (double: "“”"))   // virgolette inglesi invece delle «» italiane
 #set par(justify: true, leading: 0.62em, spacing: 0.95em)
 #show heading: set text(font: ("Noto Sans", "DejaVu Sans"), weight: "bold", fill: rgb("#0b0b0b"))
 #show heading.where(level: 1): it => { v(0.9em); text(14pt, it); v(0.3em) }
@@ -49,7 +50,7 @@
 ]
 #v(0.6em)
 
-*Novità della v2:* dalla @sec-big in poi riportano gli esperimenti lanciati dopo la prima versione (7–12 novembre): modelli più grandi, il ciclo dell'intermedio, squadre miste, una revisione critica dei risultati e gli esperimenti che ne sono seguiti (canali, nomi inventati), la confidenza dei modelli e i turni in sequenza. Le ultime sezioni prima delle conclusioni correggono le misure di adozione e di copia (@sec-baseline), confrontano i risultati con la letteratura recente (@sec-lett) e riportano gli ultimi esperimenti (aggiornamento del 26 novembre): i nomi inventati con la riga degli oggetti creati e un agente a parità di token (@sec-made2), e il ripunteggio dei singoli messaggi (@sec-cf). Le sezioni precedenti sono quelle della v1, con rimandi dove i nuovi risultati le correggono.
+*Novità della v2:* dalla @sec-big in poi riportano gli esperimenti lanciati dopo la prima versione (7–12 novembre): modelli più grandi, il ciclo dell'intermedio, squadre miste, una revisione critica dei risultati e gli esperimenti che ne sono seguiti (canali, nomi inventati), la confidenza dei modelli e i turni in sequenza. Le ultime sezioni prima delle conclusioni correggono le misure di quanto gli agenti si imitano (@sec-baseline) e riportano gli ultimi esperimenti (aggiornamento del 26 novembre): i nomi inventati con la riga degli oggetti creati e un agente a parità di token (@sec-made2), e il ripunteggio dei singoli messaggi (@sec-cf). Le sezioni precedenti sono quelle della v1, con rimandi dove i nuovi risultati le correggono.
 
 = Recap
 
@@ -269,10 +270,9 @@ Risultato: rifare l'oggetto intermedio è un modo di fallire comune a tutti i mo
   caption: [Note private, completamente connesso: successo (%) e differenze di punti (Qwen3-8B su 80 obiettivi, gli altri su 40)],
 )) <tab-big>
 
-- Di base, Gemma 3-12B non comunica le note di sua iniziativa, e la comunicazione aggiunge 2,5 punti. Con l'istruzione a condividere sale invece dal 52,5% al 92,5%. Quanto un agente con entrambe le ricette: chi riceve la ricetta finale la gioca all'azione successiva nel 73–92% dei casi (Gemma 3-4B nel 40–45%).
-- Il risultato di Qwen3-8B ha due parti: comunicare spontaneamente è una caratteristica di Qwen, usare quello che si riceve migliora con la dimensione.
-- Qwen3-8B su 80 obiettivi conferma tutto con intervalli più stretti: con le note divise la comunicazione aggiunge 32,5 punti, quando tutti hanno entrambe le ricette perde 38,8 punti nel completamente connesso, ma ne guadagna 13,8 nella stella.
-- Gemma 3-12B, quando tutti hanno entrambe le ricette, perde 22,5 punti nella stella: l'hub scrive a ogni turno "Let's focus on getting 'explosion' next!" e gli spoke rifanno quella ricetta intermedia anche se già stata fatta.
+*Risultati.* Su 80 obiettivi il risultato di Qwen3-8B regge con intervalli più stretti, e il confronto con Gemma 3-12B mostra che dipende da due capacità distinte: comunicare di propria iniziativa è una caratteristica della famiglia Qwen (Gemma 3-12B senza istruzione non lo fa), mentre usare ciò che si riceve cresce con la dimensione, tanto che con l'istruzione Gemma 3-12B gioca quasi sempre la ricetta ricevuta e risolve quanto un agente con tutte le note. Quando invece tutti hanno le note, il ciclo dell'intermedio colpisce anche i modelli grandi, e nella stella l'esito dipende dall'hub: quello di Qwen3-8B fa avanzare gli spoke, quello di Gemma 3-12B ripete il piano e fa danno.
+
+Resta da capire quanta parte di questi successi venga dall'indovinare le ricette grazie a dati di training relativi a Little Alchemy (@sec-review, @sec-nomi).
 
 = Fix del loop della ricetta intermedia <sec-loop>
 
@@ -302,9 +302,11 @@ Risultato: rifare l'oggetto intermedio è un modo di fallire comune a tutti i mo
   caption: [(b) L'esempio che gioca il secondo passo (prompt v3), completamente connesso: successo (%), differenza appaiata e ripetizioni dell'intermedio.],
 )) <tab-ex2>
 
-- La riga con gli oggetti creati rompe il ciclo per Qwen: Qwen3-8B con la comunicazione passa dal 62,5% al 92,5% e le ripetizioni dall'80% al 41%, l'agente singolo guadagna 15 punti. Qwen3-4B +10 con la comunicazione. Gemma e Llama continuano a ripetere e il successo non cambia.
-- Il nuovo esempio aiuta un po' Qwen3-8B con la comunicazione (+17,5), ma le ripetizioni quasi non cambiano (dall'80% al 75%), e per Gemma 3-12B l'agente singolo peggiora (−12,5).
-- Quindi non è l'esempio: gli agenti Qwen non riconoscono di avere già l'intermedio, e bisogna dirglielo. Con i nomi inventati (@sec-nomi) il ciclo peggiora proprio per Qwen, e la riga lo recupera quasi tutto (@sec-made2). La riga va tenuta negli esperimenti futuri.
+*Risultati.* Il ciclo non dipende dall'esempio, ma dal fatto che gli agenti Qwen non riconoscono di avere già l'intermedio: basta dirglielo con la riga degli oggetti creati perché Qwen3-8B passi dal 62,5% al 92,5% e le ripetizioni si dimezzino, mentre cambiare l'esempio quasi non le tocca. Per questo la riga resta negli esperimenti futuri, e con i nomi inventati diventa ancora più importante (@sec-made2).
+
+Gemma e Llama, però, continuano a ripetere anche con la riga, quindi per loro il ciclo deve avere un'altra causa.
+
+*Da provare.* Una versione più forte della riga per Gemma e Llama, che segni l'intermedio direttamente nell'inventario o dica esplicitamente quale passo del piano manca.
 
 = Squadre miste
 
@@ -312,8 +314,9 @@ Risultato: rifare l'oggetto intermedio è un modo di fallire comune a tutti i mo
 
 *Configurazione:* squadre con Qwen3-4B, Gemma 3-4B e Llama 3.2-3B a turno (due agenti per famiglia nel completamente connesso, uno per famiglia nella stella), sulle impostazioni principali (20 obiettivi per impostazione) e sulle note private (40 obiettivi).
 
-- Da mute risolvono quanto previsto pescando agenti indipendenti dalle squadre di un solo modello (a profondità 2 il 60% contro il 58% atteso) e non più di Llama da solo (0 punti di differenza): la diversità tra famiglie non aggiunge niente oltre a quella di Llama.
-- Con la comunicazione nel completamente connesso perdono meno (−2,5 contro −5/−12,5 delle squadre di un solo modello) e ripetono meno i fallimenti dei compagni (20% contro 42% di Qwen3-4B, ma già da muti: 25% contro 31%, @sec-baseline); nella stella con le note divise guadagnano 17,5 punti (l'hub è sempre Qwen). Intervalli larghi: indicazioni, non risultati.
+*Risultati.* La diversità tra famiglie non aggiunge niente a quella che Llama ha già da solo: da mute le squadre miste risolvono quanto ci si aspetta da agenti indipendenti e non più di una squadra di soli Llama. Con la comunicazione perdono meno, ma perché i loro agenti si somigliano meno già da muti, non perché si imitino meno (@sec-baseline).
+
+Gli intervalli restano larghi, e il guadagno nella stella con le note divise (+17,5) potrebbe dipendere solo dall'hub, che è sempre Qwen.
 
 = Revisione critica dei risultati <sec-review>
 
@@ -340,7 +343,7 @@ Sul piano statistico: alcuni intervalli bootstrap che escludono lo 0 si basano s
   caption: [Pubblicare i messaggi dei turni rifiutati: successo (%), differenza appaiata, compagni che ricevono la ricetta finale da chi la detiene, e quota di chi la gioca all'azione successiva quando può.],
 )) <tab-pub>
 
-- La ricetta finale raggiunge quasi tutti (Gemma 3-4B da 2,1 a 3,2 riceventi su 5, Qwen3-4B da 4,0 a 4,9), ma il successo cambia da 0 a +7,5 punti, senza differenze significative. Il limite dei 4B resta l'uso di quello che ricevono, non i messaggi persi, e il confronto tra dimensioni della @sec-big non dipendeva da questo errore.
+*Risultati.* L'errore era reale ma non spiegava nulla: pubblicando i messaggi persi la ricetta raggiunge quasi tutti, eppure il successo non cambia in modo significativo. Il limite dei 4B resta quindi l'uso di ciò che ricevono, e il confronto tra dimensioni della @sec-big rimane valido.
 
 = Quale canale porta l'informazione <sec-canali>
 
@@ -351,13 +354,11 @@ Sul piano statistico: alcuni intervalli bootstrap che escludono lo 0 si basano s
 #figure(image("figures/v2_channels.svg", width: 90%),
   caption: [Successo (%) per canale. A destra della linea tratteggiata, con l'istruzione a condividere.]) <fig-channels>
 
-- Per Qwen3-8B il guadagno senza istruzione viene dai risultati: solo risultati +#f(d2.channels.at("qwen3-8b").results_minus_mute.d) punti sulle mute (10/1), solo messaggi +2,5; con entrambi i canali 47,5%, quasi come con i soli risultati (42,5%). Chi risolve è il detentore della ricetta finale (16 run su 17): vede che un compagno ha creato l'intermedio e gioca la propria nota.
-- I messaggi da soli non bastano: i detentori nominano la ricetta finale nel 65% delle run, ma chi la riceve la gioca all'azione successiva solo nel 10% dei casi, perché non ha ancora l'intermedio.
-- Con l'istruzione a condividere i messaggi da soli portano quasi tutto: +37,5 punti per Qwen3-8B e +35 per Gemma 3-12B sui soli messaggi senza istruzione, a 12,5 e 7,5 punti da entrambi i canali. Ora chi risolve è soprattutto il detentore dell'intermedio, che riceve la ricetta finale.
+*Risultati.* Senza istruzione il guadagno di Qwen3-8B passa dai risultati condivisi e non dai messaggi: il detentore della ricetta finale vede che un compagno ha creato l'intermedio e gioca la propria nota, mentre i messaggi da soli non bastano perché la ricetta finale arriva a chi non ha ancora l'intermedio e non può usarla. Con l'istruzione a condividere il flusso si inverte, i messaggi portano quasi tutto e a risolvere è chi ha l'intermedio e riceve la ricetta finale. In entrambi i casi una ricetta serve solo a chi è nello stato giusto per giocarla, per cui contano il destinatario e il momento (come confermato nella @sec-cf).
 
 = Oggetti con nomi inventati <sec-nomi>
 
-*Obiettivo:* eliminare la fuga. Se nessuna ricetta si può indovinare, con le note divise l'unico modo per risolvere è metterle insieme.
+*Obiettivo:* con le note divise nessun agente dovrebbe poter risolvere da solo, perché ognuno conosce solo una delle due ricette del percorso. Con i nomi veri, però, le squadre mute risolvevano comunque il 20–50% degli obiettivi: chi ha la ricetta dell'intermedio spesso indovina anche quella finale, perché i modelli conoscono le ricette di Little Alchemy (@sec-review). Questo successo non dipende dalla comunicazione, e falsa il confronto con le squadre che comunicano. Con nomi inventati nessuna ricetta si può indovinare, quindi con le note divise l'unico modo di risolvere è che gli agenti mettano insieme le proprie note.
 
 *Configurazione:* gli stessi obiettivi e le stesse note, ma ogni oggetto ha un nome inventato ('philosophy' + 'rivulet' = 'small' diventa 'vidob' + 'defeseg' = 'zonut'), e il prompt non parla più di intuizione del mondo reale. Qwen3-4B, Qwen3-8B, Gemma 3-4B e Gemma 3-12B nelle stesse condizioni (muti, comunicazione, istruzione a condividere, agente singolo, tutti con entrambe); i messaggi dei turni rifiutati vengono pubblicati.
 
@@ -375,16 +376,13 @@ Sul piano statistico: alcuni intervalli bootstrap che escludono lo 0 si basano s
   caption: [Nomi inventati, note divise: differenze appaiate (punti), e confronto con gli stessi obiettivi a nomi veri.],
 )) <tab-renamed>
 
-- La fuga sparisce: con le note divise le squadre mute risolvono 0 obiettivi su 40 per ogni modello, come gli agenti casuali.
-- Ora la comunicazione mette insieme le note: +35 punti per Qwen3-4B (14/0), +45 per Qwen3-8B (18/0), +17,5 per Gemma 3-12B (7/0), +7,5 per Gemma 3-4B. Con i nomi veri il guadagno di Qwen3-4B era nascosto dalle squadre mute che indovinavano: la sua squadra che comunica risolve quanto prima (35% contro 30%), mentre quella muta crolla.
-- Con l'istruzione a condividere Qwen3-8B risolve il 92,5%, più di un agente con entrambe le ricette (37,5%) e di una squadra muta in cui tutti le hanno (60%); Gemma 3-12B l'87,5%. Gemma 3-4B resta al 7,5%: anche con l'istruzione nomina la ricetta solo nel 30% delle run, e chi la riceve la gioca nel 17% dei casi.
-- Gemma 3-12B con i nomi veri risolveva invece soprattutto indovinando: con la comunicazione scende dal 52,5% al 17,5% (1/15), con l'istruzione resta all'87,5%.
-- La dimensione conta per usare le ricette ricevute (con l'istruzione Qwen3-8B − Qwen3-4B +35 punti, 15/1; Gemma 3-12B − Gemma 3-4B +80, 32/0), molto meno per comunicarle spontaneamente (+10 per entrambe le famiglie, non significativo).
-- Senza nomi veri il ciclo dell'intermedio peggiora per Qwen: l'agente singolo con entrambe le ricette rifà l'intermedio nell'#f(d2.renamed.at("qwen3-8b").logs.remake_one_renamed)% delle azioni successive (Qwen3-8B; #f(d2.renamed.at("qwen3-8b").logs.remake_one_real)% con i nomi veri) e scende dal 67,5% al 37,5%; la squadra Qwen3-8B in cui tutti hanno entrambe le ricette e comunicano scende al 15%. Con 'small' nell'inventario si capisce che 'alchemist' + 'small' ora si può giocare, con 'zonut' no. Per Gemma le ripetizioni non cambiano. Con la riga degli oggetti creati la squadra Qwen3-8B risale al 90% (@sec-made2).
+*Risultati.* Con i nomi inventati nessun agente riesce più a indovinare la ricetta che non ha: le squadre mute con le note divise risolvono lo 0% degli obiettivi, come gli agenti casuali, e tutto quello che risolvono le squadre che comunicano viene dalle note messe insieme. Così si vede l'effetto reale della comunicazione: mette insieme le note per tutti i modelli tranne Gemma 3-4B (Qwen3-8B +45 punti, Qwen3-4B +35, senza obiettivi persi), e con l'istruzione Qwen3-8B supera sia un agente con tutte le ricette sia una squadra muta in cui tutti le hanno. Con i nomi veri una parte dei risultati era quindi memoria del gioco, che nascondeva il guadagno di Qwen3-4B e gonfiava quello di Gemma 3-12B senza istruzione. La dimensione serve soprattutto a usare le ricette ricevute più che a dirle spontaneamente, mentre Gemma 3-4B dice poco e usa poco e non mette insieme quasi nulla. Il prezzo dei nomi inventati è che il ciclo dell'intermedio peggiora per Qwen, perché con 'zonut' nell'inventario non si capisce, come invece con 'small', che il passo successivo è ora possibile; questo trascina giù l'agente singolo e la squadra in cui tutti sanno tutto.
+
+Restano due domande, entrambe affrontate nella @sec-made2: il vantaggio sull'agente singolo regge a parità di calcolo, visto che la squadra gioca sei volte più azioni, e il crollo di Qwen è davvero il ciclo?
 
 = Confidenza e dimensione della squadra <sec-conf>
 
-*Obiettivo:* verificare l'ipotesi del tutor: una squadra più grande aiuta un modello solo quando è incerto (giusto per esempio una volta su tre, così uno dei sei agenti trova la risposta), non quando sbaglia o indovina "con sicurezza".
+*Obiettivo:* Ipotesi: Una squadra più grande aiuta un modello solo quando è incerto (giusto per esempio una volta su tre, così uno dei sei agenti trova la risposta), non quando sbaglia o indovina "con sicurezza".
 
 *Configurazione:* (a) dalle squadre mute già fatte: i sei agenti ricevono lo stesso primo prompt, quindi le loro sei prime risposte sono campioni della stessa distribuzione; (b) 12 agenti muti sulle impostazioni principali (i primi sei rigiocano esattamente i sei agenti già fatti, quindi 12 − 6 misura cosa aggiungono i sei nuovi); (c) la probabilità che il modello assegna alla combinazione scelta, registrata durante le nuove run e ricalcolata per le vecchie (circa 5.900 run di quattro modelli). Ricalcolo e registrazione coincidono (correlazione 0,996).
 
@@ -403,29 +401,30 @@ Sul piano statistico: alcuni intervalli bootstrap che escludono lo 0 si basano s
   caption: [Successo (%) con 1, 3, 6 e 12 agenti muti; probabilità media della prima combinazione quando è giusta e quando è errata; AUROC (0,5 = non distingue); ρ: correlazione per obiettivo (Spearman) tra probabilità e accordo tra agenti.],
 )) <tab-size>
 
-- Gli agenti Qwen e Gemma rispondono quasi uguali: a profondità 1 l'86–91% dei sei agenti gioca la coppia più comune, contro il 56% di Llama. Per questo solo Llama guadagna da squadre più grandi.
-- 12 agenti non aggiungono niente a 6 per Qwen3-4B e quasi niente per Gemma (+2,5) e Llama (+5); Llama guadagna ancora da 3 a 12 (+20, 8/0). La previsione fatta dai primi sei agenti si conferma sui sei nuovi (per esempio Llama a profondità 1: 0,99 previsto, 1,00 osservato).
-- La probabilità della combinazione non distingue le risposte giuste dalle sbagliate (AUROC 0,44–0,64; Qwen3-4B è più sicuro quando sbaglia), ma misura quanto gli agenti sono d'accordo (correlazione per obiettivo 0,49–0,85). E dove il modello è incerto più agenti aiutano di più (Gemma: +20 punti da 1 a 12 agenti negli obiettivi incerti, +5 in quelli sicuri).
-- L'ipotesi regge in questa forma: una squadra guadagna in proporzione a quanto i suoi agenti sono in disaccordo, e la confidenza del modello misura il disaccordo, non la correttezza. Un modello sicuro e sbagliato non si salva aggiungendo agenti.
+*Risultati.* L'ipotesi regge in una forma precisa: una squadra guadagna in proporzione a quanto i suoi agenti sono in disaccordo. Gli agenti Qwen e Gemma rispondono quasi tutti allo stesso modo, quelli di Llama no, ed è per questo che solo Llama guadagna da squadre più grandi, comunque quasi niente oltre i 6 agenti (i primi sei prevedono bene cosa faranno i sei successivi). La confidenza del modello misura proprio questo disaccordo e non la correttezza: dove il modello è incerto più agenti aiutano, mentre un modello sicuro e sbagliato non si salva aggiungendo agenti.
+
+*Da provare.* Visto che la temperatura non crea diversità utile (esperimento principale), crearla in altro modo, con prompt o ruoli diversi per agente o con l'ordine dell'inventario mescolato, e verificare se così una squadra Qwen guadagna come una squadra Llama.
 
 = Turni in sequenza e catena
 
-*Obiettivo:* altro suggerimento del tutor: se gli agenti giocano uno dopo l'altro e vedono le mosse di chi li precede nello stesso turno, nasce una cascata utile, in cui chi viene dopo evita gli errori di chi viene prima?
+*Obiettivo:* Ipotesi: se gli agenti giocano uno dopo l'altro e vedono le mosse di chi li precede nello stesso turno, nasce una cascata utile, in cui chi viene dopo evita gli errori di chi viene prima?
 
-*Configurazione:* due protocolli, sulle impostazioni principali e sulle note private: _in sequenza_ (completamente connesso, ma l'agente k vede le risposte degli agenti 0…k−1 dello stesso turno) e _catena_ (ogni agente riceve solo risultati e messaggio del precedente). Qwen3-4B, Qwen3-8B, Gemma 3-4B e Llama 3.2-3B, confrontati con il completamente connesso in parallelo e con la squadra muta sugli stessi obiettivi.
+*Configurazione:* due protocolli, sulle impostazioni principali e sulle note private: _in sequenza_ (completamente connesso, ma l'agente k vede le risposte degli agenti da 0 a k−1 dello stesso turno) e _catena_ (ogni agente riceve solo risultati e messaggio del precedente). Qwen3-4B, Qwen3-8B, Gemma 3-4B e Llama 3.2-3B, confrontati con il completamente connesso in parallelo e con la squadra muta sugli stessi obiettivi.
 
 #figure(image("figures/v2_chain.svg", width: 82%),
   caption: [Impostazioni principali: differenze appaiate (punti) della catena e dei turni in sequenza rispetto al completamente connesso in parallelo e alla squadra muta.]) <fig-chain>
 
-- La catena batte il completamente connesso in parallelo di #f(d2.chain.pooled.chain_minus_par.d) punti in media (20 obiettivi vinti, 2 persi), ma è pari alla squadra muta (+#f(d2.chain.pooled.chain_minus_mute.d)): recupera quello che la comunicazione completa fa perdere e spende il 20–30% di token in meno. Nella prima stesura attribuivo il recupero al fatto che gli agenti copiano meno (per Gemma 1,0 eventi di copia per run contro 2,2), ma era un artefatto della misura, che conta solo le copie dall'unico agente ascoltato: contando tutti i compagni la catena copia quanto il parallelo o di più (Gemma #f2(d2.adopt.chain_copies.at("gemma3-4b").chain) contro #f2(d2.adopt.chain_copies.at("gemma3-4b").par), @sec-baseline). Perché recuperi resta aperto; un'ipotesi è che ogni agente legga molto meno testo per turno (@sec-lett).
-- I turni in sequenza non creano una cascata utile: pari al parallelo (+2,5) e sotto la squadra muta (−7,5, 4/16). Gli agenti Qwen giocano già la stessa prima coppia anche in parallelo (88–89%), e chi gioca dopo non risolve più di chi gioca prima.
-- Con le note: quando tutti hanno entrambe le ricette, la sequenza peggiora Qwen3-8B (−22,5 sul parallelo, −47,5 sulla squadra muta): vedere "prima fai X" nello stesso turno rafforza il ciclo dell'intermedio. Con le note divise Llama guadagna (+15, 6/0) e Qwen3-8B perde (−17,5).
+*Risultati.* La catena recupera quello che il completamente connesso fa perdere, tornando al livello della squadra muta con meno token, ma senza superarla. I turni in sequenza invece non creano nessuna cascata utile: gli agenti giocano già la stessa prima coppia anche in parallelo e chi viene dopo non fa meglio di chi viene prima, e quando tutti hanno le note vedere il piano dei compagni nello stesso turno rafforza il ciclo dell'intermedio.
 
-= Una correzione: adozione e copie a confronto con la squadra muta <sec-baseline>
+Non è chiaro perché la catena recuperi: non perché si copi meno, dato che contando tutti i compagni copia quanto il parallelo (@sec-baseline), ma forse perché ogni agente legge molto meno testo per turno.
 
-*Problema:* le misure di "adozione" (giocare il risultato di un compagno, ripetere un suo fallimento) e gli "eventi di copia" (trovare un oggetto dopo un compagno) contano solo ciò che un agente ha ricevuto, quindi per la squadra muta valgono zero per costruzione, e finora la comunicazione era confrontata con zero. Ma gli agenti di uno stesso modello giocano spesso le stesse coppie anche senza parlarsi (@sec-conf). La letteratura recente misura l'influenza dei pari proprio contro un controllo senza messaggi (@sec-lett).
+*Da provare.* Separare quantità e contenuto, con un completamente connesso che riceve un solo messaggio riassunto per turno oppure una catena che riceve tanto testo quanto il parallelo.
 
-*Correzione:* alla squadra muta do la casella che il completamente connesso le avrebbe consegnato (le azioni dei compagni nel turno precedente) e conto le copie rispetto a tutti i compagni. Sulle squadre che comunicano questo riproduce esattamente i valori registrati, quindi "comunicazione − muti" è ciò che la comunicazione aggiunge. Nessuna nuova run.
+= Una correzione: quanto gli agenti si imitano davvero <sec-baseline>
+
+*Problema:* per capire quanto gli agenti si influenzano contavo quante volte un agente usa un oggetto appena creato da un compagno, quante volte riprova una coppia che un compagno ha appena fallito, e quante volte crea un oggetto che un compagno aveva già creato (le "copie"). Queste misure guardavano solo a ciò che l'agente aveva ricevuto, quindi nella squadra muta, dove non si riceve niente, valevano zero per forza, e la comunicazione finiva confrontata con zero. Gli agenti di uno stesso modello, però, giocano spesso le stesse coppie anche senza parlarsi (@sec-conf), e una parte di quella che sembrava imitazione può essere semplice somiglianza.
+
+*Correzione:* calcolo le stesse misure anche per la squadra muta, come se ogni agente avesse ricevuto ciò che il completamente connesso gli avrebbe mostrato (le azioni dei compagni nel turno precedente), e conto le copie rispetto a tutti i compagni. Sulle squadre che comunicano il calcolo riproduce esattamente i valori già registrati, quindi la differenza tra la squadra che comunica e quella muta è ciò che la comunicazione aggiunge davvero. Non servono nuove run.
 
 #let cc(c) = [#str(calc.round(c.d, digits: 2)).replace(".", ",") #text(fill: rgb("#52514e"), size: 0.9em)[[#str(calc.round(c.lo, digits: 2)).replace(".", ","); #str(calc.round(c.hi, digits: 2)).replace(".", ",")]]]
 #let arrow(c) = f(c.sil) + " → " + f(c.talk)
@@ -434,7 +433,7 @@ Sul piano statistico: alcuni intervalli bootstrap che escludono lo 0 si basano s
 #small(figure(
   table(columns: (auto, 0.9fr, 1.3fr, 0.9fr, 1.3fr, 0.9fr, 1.3fr), align: (left, right, right, right, right, right, right),
     rule,
-    [Squadra], [Gioca un risultato (%)], [comun. − muti], [Ripete un fallimento (%)], [comun. − muti], [Copie per run], [comun. − muti],
+    [Squadra], [Usa un oggetto dei compagni (%)], [comun. − muti], [Ripete un fallimento (%)], [comun. − muti], [Copie per run], [comun. − muti],
     thin,
     ..for (m, e) in (..M4.map(m => (m, d2.adopt.main.fully_connected.at(m))), ("all", d2.adopt.main.fully_connected.pooled), ("mix", d2.adopt.mixed.fully_connected.at("mix-qgl"))) {
       (if m == "mix" { "Mista (Q/G/L)" } else { NAME.at(m) },
@@ -447,23 +446,9 @@ Sul piano statistico: alcuni intervalli bootstrap che escludono lo 0 si basano s
   caption: [Completamente connesso, muti → con comunicazione, e differenza appaiata [intervallo bootstrap per obiettivo]. Righe in alto: esperimento principale (e la squadra mista, 40 obiettivi); in basso: follow-up per canale, media dei tre modelli da 4B. "Ripete un fallimento" era la colonna "Seguiti alla cieca".],
 )) <tab-baseline>
 
-- *Ripetere un fallimento non dipende dalla comunicazione:* in media 26% da muti e 27% con la comunicazione (+0,8). Gli agenti Qwen lo fanno già da muti (31–43%) perché sono quasi copie l'uno dell'altro; Llama lo fa meno quando comunica (−10,6). Quello che nella v1 chiamavo "seguire alla cieca" è soprattutto accordo tra agenti, non imitazione.
-- *La comunicazione fa giocare i risultati dei compagni* (+16 punti in media, Gemma +25) e aggiunge circa mezza copia per run.
-- *I due canali agiscono in modo opposto:* con i soli risultati gli agenti rifanno quello che hanno fatto i compagni (+1,1 copie per run) e ripetono meno i loro fallimenti, perché li vedono (−4,9); con i soli messaggi riprovano i suggerimenti dei compagni anche quando sono falliti (+9,1, Qwen3-4B +16,7) senza copiare di più. Con entrambi i canali i fallimenti mostrati compensano il secondo effetto.
-- *Cosa cambia:* la perdita del completamente connesso e il calo dei percorsi distinti restano; cadono "l'effetto gregge è tipico di Qwen" misurato con la ripetizione dei fallimenti (è accordo, non imitazione), "le squadre miste seguono meno alla cieca" (i loro agenti si somigliano meno: 25% già da muti) e "la catena copia meno" (contando tutti i compagni copia quanto il parallelo o di più: Gemma #f2(d2.adopt.chain_copies.at("gemma3-4b").chain) contro #f2(d2.adopt.chain_copies.at("gemma3-4b").par), Llama #f2(d2.adopt.chain_copies.at("llama3.2-3b").chain) contro #f2(d2.adopt.chain_copies.at("llama3.2-3b").par)).
+*Risultati.* Riprovare una coppia appena fallita da un compagno non dipende dalla comunicazione: succede altrettanto spesso nella squadra muta, perché agenti dello stesso modello tendono a giocare le stesse coppie. Quello che la comunicazione aggiunge davvero è che gli agenti usano più spesso gli oggetti creati dai compagni. I due canali, però, spingono in direzioni opposte: vedere i risultati dei compagni porta a rifare ciò che hanno già fatto, ma tiene lontani dalle coppie che hanno fallito, mentre i loro messaggi portano a riprovare i suggerimenti anche quando sono già falliti. Con entrambi i canali i due effetti si compensano in parte.
 
-= Confronto con la letteratura <sec-lett>
-
-Una ricerca bibliografica fatta senza conoscere questo progetto, verificata sugli articoli (note in `docs/LITERATURE_2026-11-22.md`), arriva alla stessa conclusione generale: i guadagni attribuiti alla comunicazione tra agenti LLM spesso spariscono a parità di calcolo, e la comunicazione aiuta soprattutto quando l'informazione è davvero distribuita. I lavori più vicini:
-
-- *A parità di costo un agente basta:* il dibattito spesso non batte self-consistency e chain-of-thought (Zhang et al., arXiv 2502.08788; Choi et al., 2508.17536, dove il voto spiega gran parte del guadagno); in ALFWorld una squadra pianificatore–esecutore–critico su un modello da 7B non batte un agente singolo a parità di chiamate (2609.04217). Come qui: l'agente singolo con il budget della squadra pareggia sei agenti muti e batte sei che comunicano, e gli agenti casuali sono una baseline forte.
-- *Conformità in squadre omogenee di modelli piccoli:* con 10 agenti da 7–8B dello stesso modello il dibattito fa convergere sulla risposta più comune (fino all'85,5%), già con 2 pari, e costa 2–3 volte i token dell'autocorrezione isolata; un controllo con ragionamenti di problemi non correlati batte il dibattito (2605.00914). Corrisponde al calo del completamente connesso e all'accordo tra agenti Qwen e Gemma.
-- *L'influenza va misurata contro un controllo senza pari:* il 37% degli agenti cambia risposta anche senza vedere nessuno (2606.00820); ICR (2610.01042, proprio con Qwen3-4B e Qwen3-8B) separa la correzione di un ricevente sbagliato dalla conservazione di uno giusto e trova che messaggi più ricchi aumentano entrambe le influenze, buona e cattiva. Da qui la correzione della @sec-baseline.
-- *Chi viene creduto:* misurando i logit del ricevente con messaggi tolti o riattribuiti, un "track record" dichiarato del mittente sposta le decisioni più dello status, e attribuire un testo al ricevente stesso pesa ancora di più (2610.35930); profili di affidabilità dei pari costruiti dalla storia delle interazioni migliorano Qwen3-4B (2601.21742). Qui invece dire ai riceventi che le note dei compagni sono vere non ha cambiato niente (sezione "Comunicare e usare le note"): la differenza da capire è tra spostare una preferenza e giocare davvero la ricetta, spesso senza avere ancora l'intermedio. Il ripunteggio con lo stesso metodo (@sec-cf) mostra che la ricetta ricevuta sposta chi ha già l'intermedio, non chi dovrebbe ancora crearlo.
-- *Quando la comunicazione aiuta:* un sistema multi-agente può simulare un agente singolo se i messaggi non hanno limiti; il guadagno nasce dal comprimere il contesto, e aiuta soprattutto i modelli deboli quando i messaggi conservano l'informazione necessaria (2607.16133). È coerente con la catena (meno testo da leggere, recupera la perdita), con la riga degli oggetti creati e con i nomi inventati, dove l'informazione necessaria è una sola ricetta.
-- *Eterogeneità e indipendenza:* mescolare modelli migliora il dibattito rispetto alla media dei due modelli (2502.08788); confrontate con la famiglia migliore, come qui, le squadre miste mute non guadagnano. Le architetture a voto presumono errori indipendenti (2601.22290); qui gli agenti di un modello sbagliano insieme (@sec-conf).
-
-Cosa aggiunge questo lavoro: un compito agentico in cui l'ambiente verifica ogni azione (il canale dei risultati è informazione verificata, i messaggi no), note private che non si possono indovinare, una baseline di agenti casuali e i risultati per singolo modello.
+*Cosa cambia nelle sezioni precedenti.* Restano valide la perdita del completamente connesso e la riduzione dei percorsi esplorati. Cadono invece tre conclusioni: che l'effetto gregge sia tipico di Qwen (i suoi agenti si somigliano, non si imitano), che le squadre miste seguano meno alla cieca i compagni (i loro agenti sono più diversi già da muti) e che nella catena gli agenti si copino meno.
 
 = Nomi inventati con la riga degli oggetti creati, e un agente a parità di token <sec-made2>
 
@@ -490,11 +475,6 @@ Cosa aggiunge questo lavoro: un compito agentico in cui l'ambiente verifica ogni
   caption: [Nomi inventati, la riga degli oggetti creati: successo (%), differenza appaiata e quota delle azioni che rifanno l'intermedio già creato.],
 )) <tab-made2>
 
-- *Il ciclo spiegava il crollo:* con la riga la squadra Qwen3-8B in cui tutti hanno entrambe le ricette e comunicano passa dal 15% al 90% (+75, 30/0), le ripetizioni dal 96% al 57%; la stessa squadra muta dal 60% al 97,5%. Qwen3-4B: muti +35, con la comunicazione +27,5 (100%). L'agente singolo con entrambe le ricette guadagna 15–22,5 punti con Qwen e, a differenza dei nomi veri (@sec-loop), anche con Gemma 3-12B (dal 75% al 92,5%). Gemma 3-4B non cambia.
-- *La perdita della comunicazione quando tutti sanno tutto era il ciclo:* con la riga, comunicazione − muti per Qwen3-8B è −7,5 (1/4), senza riga era −45 (0/18).
-- *Con le note divise la riga non aiuta le squadre che comunicano senza istruzione* (Qwen3-8B 45% → 45%), e Qwen3-4B scende dal 35% al 17,5% (0/7). Non è il ciclo: in 5 delle 7 run perse il detentore della ricetta dell'obiettivo non crea mai l'intermedio. Non ho una spiegazione, e su una ventina di confronti può essere un caso.
-- *Con l'istruzione a condividere* Qwen3-4B passa dal 57,5% all'85% (+27,5, 11/0), Qwen3-8B al 97,5%. Chi riceve la ricetta dell'obiettivo la gioca molto più spesso (Qwen3-8B dal 62% al 96% dei casi, Qwen3-4B dal 35% al 55%). Gemma 3-4B resta al 2,5%: nomina la ricetta nel 45% delle run, e chi la riceve la gioca nel 5% dei casi.
-
 #small(figure(
   table(columns: (auto, 0.6fr, 0.6fr, 0.6fr, 1.5fr, 1.5fr, 1.35fr), align: (left, right, right, right, right, right, right),
     rule,
@@ -506,44 +486,35 @@ Cosa aggiunge questo lavoro: un compito agentico in cui l'ambiente verifica ogni
   caption: [Nomi inventati con la riga, note divise: la squadra con l'istruzione a condividere contro un agente con entrambe le ricette, con 4 turni o con i token spesi dalla squadra, e contro la squadra muta in cui tutti hanno entrambe le ricette. Successo (%) e differenze appaiate.],
 )) <tab-token>
 
-- *A parità di token la squadra di Qwen3-8B vince ancora:* 97,5% contro il 55% dell'agente singolo con i token della squadra (+42,5, 18/1), e quanto la squadra muta in cui tutti hanno le ricette. Per Qwen3-4B +25 (13/3). Per Gemma 3-12B invece l'agente singolo basta (92,5% contro l'85% della squadra).
-- *Perché i token in più non servono all'agente Qwen:* risolve entro il quarto turno o mai (mediana: secondo turno). Nelle run non risolte gioca la ricetta dell'intermedio per tutto il budget, 43–66 turni con una sola coppia, anche con la riga che dice che ce l'ha già ("Since 'zonut' is already in the inventory, combining 'vidob' and 'defeseg' is a direct way to ensure we have the necessary intermediate item"). Quando un agente da solo ripete, il suo prompt non cambia (solo i token rimasti), quindi il ciclo è un punto fisso. In squadra i messaggi dei compagni cambiano il prompt a ogni turno. Gemma 3-4B varia di più e guadagna 20 punti dai turni in più (dal 50% al 70%).
-- Quindi il risultato principale della @sec-nomi non è calcolo: mettere insieme le note batte un agente che le ha tutte con lo stesso budget. Una parte del vantaggio, però, viene dal fatto che la squadra rompe il ciclo di un agente singolo, non solo dalle note messe insieme.
+*Risultati.* Il crollo di Qwen con i nomi inventati era il ciclo dell'intermedio: con la riga le squadre in cui tutti sanno tutto tornano al 90–100% e la perdita della comunicazione in quel caso quasi sparisce, mentre con le note divise e l'istruzione a condividere Qwen3-8B arriva al 97,5% e Qwen3-4B all'85%, perché chi riceve la ricetta la gioca molto più spesso. Il risultato principale regge anche a parità di calcolo, dato che la squadra Qwen3-8B batte nettamente un agente con tutte le note e gli stessi token (97,5% contro 55%), ma in parte per un motivo diverso dalla messa in comune: l'agente Qwen da solo resta bloccato nel ciclo anche con la riga, perché ripetendo il suo prompt non cambia, mentre in squadra i messaggi dei compagni lo cambiano a ogni turno. Per Gemma 3-12B invece un agente singolo basta, e Gemma 3-4B non cambia.
+
+Resta da capire quanta parte del vantaggio della squadra venga dalle note messe insieme e quanta dal prompt che cambia, e perché con le note divise e senza istruzione la riga faccia scendere Qwen3-4B (dal 35% al 17,5%): il detentore non crea mai l'intermedio, ma su una ventina di confronti può essere un caso.
+
+*Da provare.* Un agente singolo con il budget della squadra e un prompt che cambia a ogni turno (ordine dell'inventario mescolato, o i propri tentativi falliti in evidenza), per separare il vantaggio delle note messe insieme da quello di avere un prompt che cambia.
 
 = L'effetto dei singoli messaggi: ripunteggio dei turni registrati <sec-cf>
 
-*Metodo:* ogni turno registrato dopo il primo viene ripunteggiato dal suo modello, senza nuove run: la probabilità di rispondere "Combination: 'a' and 'b'" per alcune coppie (quella giocata, le ricette del percorso, quelle nominate nei messaggi, quelle giocate dai compagni nel turno prima), con il prompt originale e con prompt modificati: senza un messaggio (uno alla volta), senza tutti i messaggi, con i messaggi presi dallo stesso turno di un altro obiettivo, senza i risultati condivisi (il metodo di 2610.35930, @sec-lett). Nomi inventati con e senza istruzione e l'esperimento principale, completamente connesso.
+*Metodo:* ogni turno registrato dopo il primo viene ripunteggiato dal suo modello, senza nuove run: la probabilità di rispondere "Combination: 'a' and 'b'" per alcune coppie (quella giocata, le ricette del percorso, quelle nominate nei messaggi, quelle giocate dai compagni nel turno prima), con il prompt originale e con prompt modificati: senza un messaggio (uno alla volta), senza tutti i messaggi, con i messaggi presi dallo stesso turno di un altro obiettivo, senza i risultati condivisi. Nomi inventati con e senza istruzione e l'esperimento principale, completamente connesso.
 
 *Verifica:* per Gemma 3-4B e Qwen3-4B la probabilità della coppia giocata coincide con il ricalcolo della @sec-conf (differenza mediana 0,00 nat, metà centrale entro ±0,1). Per Llama è 6,6 nat più bassa, per Qwen3-8B in un quarto dei turni oltre 1,5 nat. Il motivo è il token finale: Llama scrive sempre l'apice di chiusura e l'a capo come un solo token, Qwen3-8B in metà dei casi, Qwen3-4B quasi mai (scrive l'apice, due spazi, l'a capo). Llama e Qwen3-8B vanno ripunteggiati con la risposta corretta e qui non li uso. Una seconda verifica: con l'istruzione, Gemma 3-12B dà in media l'83% alla ricetta ricevuta e la gioca nell'81% di quei turni.
 
 #figure(image("figures/v2_counterfactual.svg", width: 100%),
   caption: [Probabilità media (%) di giocare una coppia, con il prompt registrato e con i prompt modificati. A sinistra: esperimento principale, coppie giocate dai compagni nel turno precedente. A destra: nomi inventati con l'istruzione a condividere, la ricetta dell'obiettivo nominata in un messaggio a un agente che ha già l'intermedio.]) <fig-cf>
 
-- *Una ricetta ricevuta sposta chi la può usare:* la ricetta dell'obiettivo, ricevuta da chi ha già creato l'intermedio, passa per Gemma 3-12B dal 28% (senza messaggi) all'83% (con), per Qwen3-4B dall'8% al 27%. Togliere solo quel messaggio ne toglie una parte, perché spesso la ricetta arriva da più compagni.
-- *La ricetta dell'intermedio, ricevuta da chi ha la ricetta dell'obiettivo, non sposta nessun modello* (Gemma 3-4B 2% con e senza messaggi, Gemma 3-12B 7% e 6%, Qwen3-4B 2,4% e 1,5%). La messa in comune funziona in una direzione sola: l'agente che ha già l'intermedio gioca la ricetta dell'obiettivo che gli viene detta, quello a cui servirebbero due passi non comincia.
-- *Gemma 3-4B non ha un problema di lettura:* quando un suo agente potrebbe giocare la ricetta ricevuta, il messaggio la sposta quanto per Qwen3-4B (dal 10% al 27%). Ma succede in 10 turni su 40 run: i detentori la dicono in un terzo delle run, e chi la riceve raramente ha già l'intermedio. Il problema è prima, nel dire.
-- *Nel completamente connesso conta il contenuto dei messaggi, non la presenza:* con i messaggi veri Qwen3-4B dà il 66% alle coppie giocate dai compagni, senza messaggi il 46%, con i messaggi di un altro obiettivo il 40% (Gemma 3-4B 38%, 30%, 34%). Messaggi estranei non riproducono l'attrazione. Sempre per Qwen3-4B i messaggi abbassano la probabilità della ricetta dell'obiettivo (dal 9% al 4%): l'effetto gregge della sezione "Esperimento principale" visto in una singola scelta. Togliere i risultati condivisi, invece, alza le coppie dei compagni di 11 punti: vederle già provate tiene lontani gli agenti (@sec-baseline).
-- Quindi i messaggi placebo (prossimi passi della v2) non servono: l'effetto è nel contenuto.
+*Risultati.* La messa in comune funziona in una direzione sola: una ricetta ricevuta sposta solo chi può giocarla subito, cioè chi ha già l'intermedio (Gemma 3-12B dal 28% all'83%), mentre a chi servirebbero ancora due passi la ricetta dell'intermedio non cambia nulla, per nessun modello. Gemma 3-4B legge i messaggi come Qwen3-4B, quindi il suo problema è a monte, nel dire la ricetta. Nel completamente connesso conta poi il contenuto dei messaggi e non la loro presenza, perché messaggi presi da un altro obiettivo non riproducono l'attrazione verso le coppie dei compagni (per questo i messaggi placebo non servono), mentre i risultati condivisi fanno l'opposto e tengono lontani dalle coppie già provate.
 
-= Conclusioni
+Llama e Qwen3-8B vanno ancora ripunteggiati con la risposta corretta, e resta aperto come far partire chi deve fare due passi.
 
-+ *La squadra vale per i tentativi diversi, e la diversità si può misurare:* il guadagno di agenti in più dipende da quanto i campioni del modello sono in disaccordo (Llama molto, Qwen quasi nulla), e la confidenza del modello sulle proprie risposte misura proprio questo disaccordo, non la correttezza. Gli agenti casuali restano una baseline forte.
-+ *Il completamente connesso è dannoso quando non c'è niente da trasmettere*, per un effetto gregge: i risultati condivisi fanno rifare quello che hanno fatto i compagni, i messaggi fanno riprovare i loro suggerimenti anche quando falliscono, e i percorsi esplorati calano. Le misure di "adozione" vanno sempre confrontate con la squadra muta, i cui agenti giocano già spesso le stesse coppie (@sec-baseline). Strutture con meno contatti (stella, catena) recuperano la perdita ma non battono gli agenti muti; i turni in sequenza non aiutano.
-+ *Quando l'informazione è davvero divisa, la comunicazione la mette insieme.* Con i nomi inventati le squadre mute risolvono lo 0% e quelle che comunicano fino al 45% senza istruzioni, fino al 97,5% con l'istruzione a condividere e la riga degli oggetti creati. Regge a parità di calcolo: un agente Qwen3-8B con tutte le note e i token della squadra risolve il 55% (@sec-made2). Con i nomi veri questo era nascosto dagli agenti che indovinavano.
-+ *La ricetta ricevuta sposta la scelta di chi la può usare subito, e i messaggi agiscono per il contenuto:* chi ha già l'intermedio gioca la ricetta dell'obiettivo che gli viene detta (Gemma 3-12B dal 28% all'83%), chi dovrebbe prima creare l'intermedio no. Messaggi di un altro obiettivo non riproducono l'effetto dei messaggi veri (@sec-cf).
-+ *Comunicare spontaneamente è di Qwen, usare quello che si riceve cresce con la dimensione.* Senza istruzione il guadagno passa soprattutto dai risultati condivisi (si vede che un compagno ha creato l'intermedio), non dai messaggi. Gemma 3-4B non usa quasi nulla di quello che riceve.
-+ *Un errore di stato, non di comunicazione, limita le squadre:* gli agenti (soprattutto Qwen) rifanno l'intermedio che hanno già, e la comunicazione che ripete il piano lo rafforza. Dirgli cosa hanno creato lo dimezza, cambiare l'esempio no; un agente Qwen da solo però resta bloccato anche con la riga, perché ripetendo il suo prompt non cambia, mentre in squadra i messaggi dei compagni lo cambiano (@sec-made2).
-+ Gli effetti per singolo modello vanno letti insieme al test del segno: molti si basano su pochi obiettivi discordanti.
+*Da provare.* Far comunicare il piano intero ("prima crea X con queste due, poi combinalo con Y") invece della sola ricetta, e misurare con il ripunteggio se sposta chi non ha ancora l'intermedio.
 
-= Prossimi passi
+= Conclusioni Importanti Attuali
 
-Prima, senza nuove run: ripunteggiare Llama e Qwen3-8B con la risposta corretta (@sec-cf) e rifare con loro le misure dei singoli messaggi. Poi, in ordine:
-
-- *Il lato del ricevente, mirato a chi deve fare due passi:* con i nomi inventati, la riga e l'istruzione a condividere, il ripunteggio mostra che la ricetta ricevuta sposta solo chi ha già l'intermedio. Da provare: un elenco di chi sa cosa, un'istruzione che chiede di dire "prima crea X con queste due, poi combinalo con Y" (il piano intero e non la sola ricetta), una riga con l'affidabilità dei compagni, e due o tre riformulazioni dell'istruzione. Per Gemma 3-4B il problema è dire, non leggere: l'istruzione va resa più forte per chi ha le note.
-- *Rompere il ciclo dell'agente singolo:* lo stesso agente con il budget della squadra ma con il prompt che varia (ordine dell'inventario mescolato, o i propri tentativi falliti in evidenza), per separare il vantaggio della messa in comune da quello di avere un prompt che cambia.
-- *Misure di adozione standard:* calcolare nel framework il confronto con la squadra muta della @sec-baseline, così che ogni nuovo esperimento lo riporti.
-- *Asimmetria graduale:* dare le ricette del percorso a 1, 2, 3 o 6 agenti, con nomi inventati e riga, per vedere dove la comunicazione passa da guadagno (+45 con le note divise) a nessun guadagno (−7,5 quando tutti hanno tutto).
-- Un secondo modello da 8B di un'altra famiglia (per esempio Llama 3.1-8B) sui nomi inventati con la riga, che d'ora in avanti sono le impostazioni predefinite dei nuovi esperimenti.
-- I messaggi placebo non servono più: messaggi di un altro obiettivo non agiscono come quelli veri (@sec-cf).
++ La squadra vale per i tentativi diversi, e la diversità si può misurare: il guadagno di agenti in più dipende da quanto i campioni del modello sono in disaccordo (Llama molto, Qwen quasi nulla), e la confidenza del modello sulle proprie risposte misura proprio questo disaccordo, non la correttezza. Gli agenti casuali restano una baseline forte: con pochi oggetti nell'inventario le coppie possibili sono poche, e sei agenti che ne provano una a caso per turno ne coprono gran parte in quattro turni, mentre gli agenti LLM ripetono coppie già provate e tendono a provare tutti le stesse.
++ Il completamente connesso è dannoso quando non c'è niente da trasmettere, per un effetto gregge: i risultati condivisi fanno rifare quello che hanno fatto i compagni, i messaggi fanno riprovare i loro suggerimenti anche quando falliscono, e i percorsi esplorati calano. Inoltre, queste misure di "similarità tra risposte dopo la comunuicazione" vanno sempre confrontate con la squadra muta, i cui agenti giocano già spesso le stesse coppie (@sec-baseline). Strutture con meno contatti (stella, catena) recuperano la perdita ma non battono gli agenti muti, e i turni in sequenza non aiutano.
++ Quando l'informazione è davvero divisa, la comunicazione la mette insieme: Con i nomi inventati le squadre mute risolvono lo 0% e quelle che comunicano fino al 45% senza istruzioni, fino al 97,5% con l'istruzione a condividere e la riga degli oggetti creati. Regge a parità di calcolo: un agente Qwen3-8B con tutte le note e i token della squadra risolve il 55% (@sec-made2). Con i nomi veri questo era nascosto dagli agenti che indovinavano utilizzando informazioni interne ai modelli stessi.
++ La ricetta ricevuta sposta la scelta di chi la può usare subito: chi ha già l'intermedio gioca la ricetta dell'obiettivo che gli viene detta (Gemma 3-12B dal 28% all'83%), chi dovrebbe prima creare l'intermedio no (per mancanza di planning interno). Messaggi di un altro obiettivo non riproducono l'effetto dei messaggi veri (@sec-cf).
++ Comunicare spontaneamente informazioni è una caratteristica di Qwen, usare quello che si riceve cresce con la dimensione del modello. Senza istruzione il guadagno passa soprattutto dai risultati condivisi (si vede che un compagno ha creato l'intermedio), non dai messaggi. Gemma 3-4B non usa quasi nulla di quello che riceve.
++ Molti fallimenti non dipendono dalla comunicazione ma dal fatto che gli agenti perdono il conto dei propri progressi: creano l'oggetto intermedio e poi continuano a ricrearlo, invece di combinarlo con il resto per arrivare all'obiettivo. Succede soprattutto con Qwen, e nel completamente connesso i messaggi che ripetono "prima crea X" peggiorano il problema. Aggiungere al prompt una riga con gli oggetti già creati riduce molto queste ripetizioni, mentre cambiare l'esempio nel prompt non serve. Un agente Qwen da solo, però, resta bloccato anche con questa riga: se rigioca la stessa coppia il suo prompt resta identico al turno prima, e quindi ripete la stessa scelta, mentre in squadra i messaggi dei compagni cambiano il prompt a ogni turno e lo aiutano a uscire dal ciclo (@sec-made2).
++ Molti effetti dei singoli modelli si basano su pochi obiettivi, e vanno letti con il test del segno. Per ogni confronto si contano gli obiettivi risolti solo in una delle due condizioni e quelli risolti solo nell'altra (i numeri vinti/persi in grigio nelle tabelle), ignorando quelli con lo stesso esito, e si calcola quanto sarebbe probabile uno squilibrio così se le due condizioni fossero equivalenti (testa o croce per ogni obiettivo). Con 4 vinti e 0 persi, per esempio, p = 0,13: troppo poco per parlare di un effetto.
 
 #v(1em)

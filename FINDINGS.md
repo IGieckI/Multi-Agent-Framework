@@ -968,8 +968,8 @@ exact sign test's discordant pairs (F54).
   solve, and it works: unprompted through results and Qwen's messages, fully once agents are told to share, given a
   big enough model. F33's "talk does not pool" was the 4B models with real names, where guessing hid it; F43's
   size effect holds for using told recipes (share), much less for unprompted talk (Qwen 4B pools too).
-- Status: **open**: renamed with `mark_made` (F62), and gemma3-4b's failure to tell under the instruction. Being
-  tested (2026-11-22): `renamed_made` / `renamed_made_share` add the made line and one agent holding both notes with
+- Status: **open**: renamed with `mark_made` (F62; done, F65, F66), and gemma3-4b's failure to tell under the
+  instruction (F67). Being tested (2026-11-22): `renamed_made` / `renamed_made_share` add the made line and one agent holding both notes with
   the team's token budget (is qwen3-8b's 92.5% vs 37.5% more than compute?); `scripts/counterfactual.py` scores
   whether a told recipe moves the receiver (gemma3-4b's use failure).
 
@@ -987,7 +987,8 @@ exact sign test's discordant pairs (F54).
 - Changes: with "small" in the inventory a Qwen agent can see that "alchemist + small" is now playable; "zonut"
   carries no such cue. The loop is a failure to match the made item to the next note (F44, F60), which names partly hide. The
   renamed grids' everyone-holds-both and one-agent cells are a lower bound on what the notes allow.
-- Status: **open**. `mark_made` on the renamed grid would test it directly: `renamed_made`, running since 2026-11-22.
+- Status: **closed** (2026-11-26, F65): with `mark_made` on the renamed grid Qwen's single agents gain 15–27.5 points
+  and qwen3-8b's everyone-holds-both talking team 75.
 
 ### F63. A relay chain beats the parallel fully connected team only by talking less; sequential turns do not help
 - `chain` (main's 40 targets, base) against followup / main's fully connected parallel team and its silenced twin.
@@ -1054,6 +1055,103 @@ agents change and agree without peers too. Applied to our herding measures, that
   line 420).
 - Status: **open**. Report talk − silenced with the would-be inbox from now on; a fix in `metrics.py` (log the
   baseline for silenced runs) would make it standard. Whether the herding comes from the messages' content or their
-  presence is being scored on main's logs (`scripts/counterfactual.py`: swapped vs removed messages, 2026-11-22). The report v2 is corrected (2026-11-22: its main table's
+  presence was scored on main's logs: content (F67, 2026-11-26). The report v2 is corrected (2026-11-22: its main table's
   last column, the passages above, a new section with the table by model and channel, `make_data_v2.py` key
   `adopt`).
+
+---
+
+## Renamed items with the made line and a token-matched agent: `runs/renamed_made`, `runs/renamed_made_share`; counterfactual scoring: `runs_counterfactual` (run 2026-11-22 →, analysed 2026-11-26)
+
+Both grids complete: events = distinct runs = rows of `runs.csv` (1,280, 320), `unfinished.json` `[]`, every shard
+log `0 failed runs`, every run on a clean `e8693bc`. The team runs have renamed's / renamed_share's task, notes and
+made-up names run by run (1,120 of 1,120 checked), so every contrast is paired by target with F61 / F62.
+`one_vs_multi_token` is one agent holding both path notes with the token budget the team's run spent (the talk team
+in renamed_made, the share team in renamed_made_share), shown the tokens left. Counterfactual scores (jobs
+76545–76551, `run_counterfactual/`): main fully connected (qwen3-4b, llama3.2-3b, gemma3-4b, qwen3-8b), renamed and
+renamed_share fully connected (qwen3-4b, gemma3-4b, qwen3-8b, gemma3-12b), followup depth 1 for llama, base only.
+Scripts: `docs/analysis/k14.py` (the grids), `k15.py` (the scores).
+
+### F65. With the made line, renamed teams where everyone holds both recover; the talk loss there was the loop
+- Made − not made, renamed items, everyone holds both: qwen3-8b talk 15.0 → 90.0, **+75.0 [+60.0, +87.5]** (30/0),
+  silenced 60.0 → 97.5 (+37.5, 15/0), one agent 27.5 → 50.0 (+22.5, 9/0); qwen3-4b talk 72.5 → 100 (+27.5, 11/0),
+  silenced 60.0 → 95.0 (+35.0, 14/0), one agent +27.5 (12/1); gemma3-12b one agent 70.0 → 95.0 (+25.0, 12/2), teams
+  already 95–97.5%; gemma3-4b −7.5 to +5.0 (no change).
+- Remake share (k12.py's measure), everyone holds both, talk: qwen3-8b 96% → 57%, qwen3-4b 76% → 24%, gemma3-12b
+  46% → 22%; gemma3-4b 43% → 34%, its silenced and single agents remake more (24% → 34%, 18% → 32%).
+- Everyone holds both, talk − silenced with the line: qwen3-8b −7.5 (1/4; without it −45.0, 0/18), qwen3-4b +5.0,
+  gemma3-4b −5.0, gemma3-12b 0. With made-up names the fully connected talk loss when everyone holds the notes (F44,
+  F62) was almost all the loop.
+- One agent holding both, split notes: qwen3-4b 42.5 → 65.0 (+22.5, 11/2), qwen3-8b 37.5 → 52.5 (+15.0, 6/0),
+  gemma3-12b 75.0 → 92.5 (+17.5, 8/1), gemma3-4b 57.5 → 50.0. Unlike real names (F48), Gemma3-12B's single agent
+  gains too; Qwen's single agent stays at 50–65%: the line halves its loop but does not end it (F66).
+- Split teams: silenced 0–2.5% still (no leak); talk qwen3-8b 45.0 → 45.0 (4/4), gemma3-12b 17.5 → 12.5, gemma3-4b
+  7.5 → 2.5, qwen3-4b **35.0 → 17.5 (0/7, p = 0.016)**. Qwen3-4B's drop is not the loop: in 5 of the 7 lost runs the
+  target's holder never makes the intermediate (15 → 10 runs where it does); round 0 is identical, and agents almost
+  never play the off-path items the line lists (0% of actions). Unexplained; one of ~24 contrasts here, so it may be
+  chance.
+- Changes: F62 confirmed: the renamed collapse of Qwen's single agents and of the everyone-holds-both teams was the
+  remake loop, and the line fixes most of it. The cleanest picture of communication is now renamed + made line:
+  split teams silenced 0%, talk 2.5–45%, share 2.5–97.5%, everyone holds both 87.5–100%.
+- Status: **closed**. Use `rename` + `mark_made` as the defaults of new grids (they cost nothing and remove the two
+  confounds, guessing and the loop).
+
+### F66. Qwen3-8B's pooled team is not compute: a single agent with the team's tokens loops on the intermediate
+- Split notes, share instruction, with the made line (renamed_made_share): qwen3-8b **97.5%**, qwen3-4b 85.0%,
+  gemma3-12b 85.0%, gemma3-4b 2.5%. Against renamed_share (no line): qwen3-8b +5.0 (2/0), qwen3-4b **+27.5
+  [+15.0, +42.5]** (11/0), gemma3-12b −2.5, gemma3-4b −5.0. Told receivers play the told target recipe: qwen3-8b
+  62% → 96%, qwen3-4b 35% → 55%, gemma3-12b 79% → 81%, gemma3-4b 17% → 5% (19 chances); holders name it 97.5–100%,
+  gemma3-4b 30% → 45%.
+- The token-matched single agent (both notes, the share team's tokens): qwen3-8b 55.0, qwen3-4b 60.0, gemma3-12b
+  92.5, gemma3-4b 70.0. Share team − token-matched agent: qwen3-8b **+42.5 [+27.5, +60.0]** (18/1, p = 0.0001),
+  qwen3-4b +25.0 [+7.5, +42.5] (13/3), gemma3-12b −7.5 (3/6), gemma3-4b −67.5 (0/27). Share team − one agent with 4
+  steps: qwen3-8b +45.0 (18/0), qwen3-4b +20.0 (12/4), gemma3-12b −7.5. Share team − everyone holds both, silenced:
+  qwen3-8b 0 (1/1), qwen3-4b −10.0, gemma3-12b −15.0 (0/6).
+- Token-matched − one agent: qwen3-8b +2.5, qwen3-4b −5.0, gemma3-12b 0, gemma3-4b **+20.0** (8/0). Why the budget
+  adds nothing for Qwen: all its solves come by step 4 (median step 2), and every unsolved run plays the
+  intermediate's recipe for the rest of the budget (1.0 distinct pairs over 43–66 steps, qwen3-8b 18 of 18 runs,
+  qwen3-4b 15 of 16), with the made line saying it holds the item ("Since 'zonut' is already in the inventory,
+  combining 'vidob' and 'defeseg' is a direct way to ensure we have the necessary intermediate item"). A lone agent's
+  prompt does not change when it repeats (only the token count), so the loop is a fixed point; Gemma3-4B varies more
+  (2.6 distinct pairs) and gains from the extra steps. The token-matched agent spends 14–45% of the team's tokens:
+  it ends by solving early or loops until the budget runs out.
+- Changes: F61's main result stands at equal compute: Qwen3-8B's team that pools split notes beats one agent holding
+  all of them with the same tokens by 42.5 points, and matches a silenced team where everyone holds them. Part of
+  that is the team breaking a single agent's loop (teammates' messages change the prompt), not only the pooling.
+  Gemma3-12B, whose single agent does not loop once told what it made, gains nothing from a team.
+- Status: **open**: gemma3-4b's failure to tell and to use (F67), and whether a single agent with a varied prompt
+  (e.g. shuffled inventory) escapes the loop as a team does.
+
+### F67. A told recipe moves the receiver that can use it, and messages pull through their content, not presence
+- Scores: log P of answering "Combination: 'a' and 'b'" (both orders) for candidate pairs, under the logged prompt
+  and edited ones (no messages, one message dropped, another target's messages, no results). Validation against
+  rescore.py's `combo_logprob` for the same calls (F56): gemma3-4b median 0.00 (IQR −0.00, +0.02), qwen3-4b −0.00
+  (−0.12, +0.10), **llama3.2-3b −6.60** (−7.20, −6.00), **qwen3-8b −0.07 (−1.50, 0.00)**. The cut at the closing
+  quote is right when the model writes "'  \n" (quote token, then spaces): qwen3-4b 87–95% of answers; Llama always
+  writes "'\n", one token, and Qwen3-8B does in 43–66% of answers, so their scores miss that ending. Llama and Qwen3-8B
+  are left out below until rescored. The fix in `0df47e7` (always score "'\n") would have broken Qwen3-4B;
+  `answers()` now sums both endings where they tokenize apart (2026-11-26). A second check: with the share
+  instruction gemma3-12b's average P of the told target recipe is 82.6% and it plays it in 80.5% of those turns.
+- Renamed + share, split: the target recipe named in a message to an agent holding the intermediate. P with the
+  message / without that message / without any message: gemma3-12b **82.6 / 52.2 / 28.4%** (77 turns; played
+  80.5%), qwen3-4b 26.8 / 17.1 / 8.4% (82; played 36.6%), gemma3-4b 26.5 / 20.5 / 10.0% (**10 turns** in 40 runs;
+  played 30%). The intermediate's recipe named to the target recipe's holder moves no model: gemma3-4b 2.0 / 2.0 /
+  1.9% (49), gemma3-12b 6.9 / 11.4 / 6.2% (93), qwen3-4b 2.4 / 1.9 / 1.5% (111). So the pooling that works runs one
+  way: the agent that already made the intermediate plays the target recipe it is told, and the one that would need
+  two steps does not start them.
+- Gemma3-4B's use failure (F45, F61) is upstream of reading: when one of its agents could play a told target recipe,
+  the message moves it as much as Qwen3-4B's (+16.5 points vs no messages), but that happens in 10 turns, since its
+  holders tell the recipe in a third of the runs and its receivers seldom hold the intermediate then.
+- main, fully connected (no notes), P of the pairs teammates played in the previous round with the messages / with
+  another target's messages / without messages: qwen3-4b **65.8 / 39.6 / 46.3%**, gemma3-4b 38.2 / 33.8 / 30.1%;
+  the pair the agent played: qwen3-4b 77.4 / 43.8 / 52.4%, gemma3-4b 85.8 / 67.7 / 61.4%. Messages of another target
+  do not reproduce the pull (for Qwen3-4B they push further away than none): it is the content. Messages also lower
+  Qwen3-4B's P of the target recipe (3.7% with, 9.0% without, +5.3 [+0.9, +10.8] points): the herding of F16 at
+  the level of a single choice. Removing the shared results raises Qwen3-4B's P of teammates' pairs by 10.7 points
+  (seeing them done keeps agents off them, F64's results channel).
+- Qwen3-8B, pending rescoring, points the same way (teammates' pairs 47.0 / 28.6 / 16.8%).
+- Changes: the placebo-message arm (HANDOFF section 7, step 3) is not needed: random messages do not act as real
+  ones. The receiver-side arms should target the agent that needs two steps (told the intermediate's recipe, it does
+  not make it), and Gemma3-4B's telling, not its reading.
+- Status: **open**: rescore llama3.2-3b and qwen3-8b with the corrected `answers()`, then redo k15.py's parts 1–2
+  with them.

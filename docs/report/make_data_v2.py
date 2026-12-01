@@ -217,5 +217,31 @@ D['chain'] = chn
 # ---------------------------------------------------------------- adoption and copies against a silenced baseline: F64
 D['adopt'] = quiet('k13.py')['RESULTS']   # main / followup / mixed -> protocol -> model -> measure; chain_copies
 
+# ---------------------------------------------------------------- renamed + the made line, token-matched agent: F65, F66
+RM_, RMS_ = 'run_renamed_made/renamed_made', 'run_renamed_made_share/renamed_made_share'
+k14 = quiet('k14.py')['RESULTS']   # remakes, token-matched agent's steps, who tells / plays
+rmade = {}
+for m in ['qwen3-4b', 'qwen3-8b', 'gemma3-4b', 'gemma3-12b']:
+    new = {'mute': S(RM_, split(m), 'all_independent'), 'talk': S(RM_, split(m), 'base'), 'share': S(RMS_, split(m), 'base'),
+           'one': S(RM_, split(m), 'one_agent'), 'token': S(RMS_, split(m), 'one_vs_multi_token'),
+           'all_mute': S(RM_, both(m), 'all_independent'), 'all_talk': S(RM_, both(m), 'base'), 'all_one': S(RM_, both(m), 'one_agent')}
+    old = {'mute': S(RN, split(m), 'all_independent'), 'talk': S(RN, split(m), 'base'), 'share': S(RNS, split(m), 'base'),
+           'one': S(RN, split(m), 'one_agent'), 'all_mute': S(RN, both(m), 'all_independent'), 'all_talk': S(RN, both(m), 'base'),
+           'all_one': S(RN, both(m), 'one_agent')}
+    rmade[m] = {'made': {k: rate(v) for k, v in new.items()}, 'renamed': {k: rate(v) for k, v in old.items()},
+                'made_minus_not': {k: pair(new[k], old[k]) for k in old},
+                'share_minus_token': pair(new['share'], new['token']), 'share_minus_one': pair(new['share'], new['one']),
+                'share_minus_all_mute': pair(new['share'], new['all_mute']), 'token_minus_one': pair(new['token'], new['one']),
+                'talk_minus_mute': pair(new['talk'], new['mute']), 'all_talk_minus_mute': pair(new['all_talk'], new['all_mute']),
+                'all_talk_minus_mute_old': pair(old['all_talk'], old['all_mute']),
+                'remake': {h: {v: [k14[m][h][v]['remake_without'], k14[m][h][v]['remake_with']] for v in ['all_independent', 'base', 'one_agent']}
+                           for h in ['split', 'all']},
+                'token_logs': k14[m]['token']['split_share'], 'share_logs': {k: k14[m]['share'][k] for k in
+                    ['named', 'named_old', 'play', 'play_old', 'n_play', 'remake', 'remake_old']}}
+D['rmade'] = rmade
+
+# ---------------------------------------------------------------- counterfactual scores of logged turns: F67
+D['cf'] = quiet('k15.py')['RESULTS']
+
 json.dump(D, open(os.path.join(OUT, 'data_v2.json'), 'w'), indent=1)
 print('wrote', os.path.join(OUT, 'data_v2.json'))
