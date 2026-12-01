@@ -41,6 +41,7 @@ class WordCraftTask:
         self.play_book = book
         self.original: TaskSpec | None = None
         self.names_seed: int | None = None
+        self.seed = 0
         self.envs: dict[AgentId, WordCraftEnv] = {}
 
     @classmethod
@@ -54,6 +55,7 @@ class WordCraftTask:
     def reset(self, seed: int, agents: Sequence[AgentId]) -> None:
         # the open-ended task is the same for every seed, a targeted one is sampled
         rng = random.Random(seed)
+        self.seed = seed
         if self.cfg.type == "open_ended":
             self.spec = open_ended(self.cfg.step_limit())
         else:
@@ -71,7 +73,14 @@ class WordCraftTask:
         self.envs = {a: WordCraftEnv(self.play_book, self.spec, notes=tuple(own)) for a, own in zip(agents, notes)}
 
     def observe(self, agent: AgentId) -> Observation:
-        return self.envs[agent].observation()
+        observation = self.envs[agent].observation()
+        if self.cfg.shuffle_inventory != "none":
+            # each item's place comes from a hash of (task seed, agent[, round], item): reproducible, and the same
+            # within a turn's retries
+            turn = f"/{self.envs[agent].steps}" if self.cfg.shuffle_inventory == "turn" else ""
+            key = lambda item: hashlib.sha256(f"{self.seed}/{agent}{turn}/{item}".encode()).digest()
+            observation["inventory"] = sorted(observation["inventory"], key=key)
+        return observation
 
     def build_prompt(self, view: View, error: str | None) -> Prompt:
         # the rules template depends on the task type, which is static for the run

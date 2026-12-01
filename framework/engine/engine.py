@@ -177,6 +177,10 @@ class Engine:
         self.slot = {a: any(self.structure.receivers(MessageDraft(a, t, {})) for t in AUTHORED) for a in self.agents}
         # role -> (file, text) of its persona, rendered after the rules for every agent of the role
         self.personas = self.load_personas(cfg)
+        # agent -> (file, text) of its own persona (cfg.agent_personas), in place of its role's
+        files = cfg.agent_personas or ()
+        self.agent_personas = {a: (files[i % len(files)], (ROOT / files[i % len(files)]).read_text(encoding="utf-8"))
+                               for i, a in enumerate(self.agents)} if files else {}
         self.sampling = Sampling(**cfg.sampling.model_dump(exclude={"agent_temperatures", "sweep_temperatures"}))
         # each agent samples at its own temperature (logged in the metadata and in every call)
         temperatures = cfg.sampling.agent_temperatures
@@ -210,6 +214,8 @@ class Engine:
             "message_slot": self.slot,
             "personas": {role: {"file": file, "sha256": hashlib.sha256(text.encode("utf-8")).hexdigest()}
                          for role, (file, text) in sorted(self.personas.items())},
+            "agent_personas": {a: {"file": file, "sha256": hashlib.sha256(text.encode("utf-8")).hexdigest()}
+                               for a, (file, text) in self.agent_personas.items()} or None,
             **task.metadata(),
             "sampling": asdict(self.sampling),
             "agent_temperatures": self.temperatures,
@@ -262,7 +268,8 @@ class Engine:
             observation["budget_left"] = (self.budget.remaining(self.shown_budget), self.shown_budget)
         social = {block: [m for m in self.memory[agent] if m.type in types]
                   for block, _, types in self.task.social_blocks if block in self.blocks[agent]}
-        return View(observation, social, self.slot[agent], self.personas.get(self.structure.agents[agent]))
+        persona = self.agent_personas.get(agent) or self.personas.get(self.structure.agents[agent])
+        return View(observation, social, self.slot[agent], persona)
 
     def load_personas(self, cfg: RunConfig) -> dict[str, tuple[str, str]]:
         """Reads the persona file of each role named in the run config"""

@@ -93,6 +93,18 @@ class Grid(Strict):
     versions: tuple[str, ...] = ("base",)
     replicates: int = Field(default=3, ge=1)
     seed: int = 0
+    # named changes to the run config, crossed with the other axes and applied last (over the model's sampling policy
+    # too), e.g. [{name: plain}, {name: t1.5, sampling: {temperature: 1.5}}]. The cell name gets `__<name>`; without
+    # variants cells are named as before
+    variants: tuple[dict[str, Any], ...] = ()
+
+    @field_validator("variants")
+    @classmethod
+    def variants_are_named(cls, variants: tuple[dict[str, Any], ...]) -> tuple[dict[str, Any], ...]:
+        names = [v.get("name") for v in variants]
+        if not all(isinstance(n, str) and n for n in names) or len(set(names)) < len(names):
+            raise ValueError(f"every variant needs its own name: {names}")
+        return variants
 
     @field_validator("models", "protocols", "versions")
     @classmethod
@@ -177,8 +189,16 @@ def load_grid(path: str | Path) -> Grid:
     return Grid.model_validate(yaml.safe_load(Path(path).read_text(encoding="utf-8")))
 
 
-def cell_name(model: str, protocol: str, task: dict[str, Any]) -> str:
-    return "__".join([model, protocol, *(f"{k}{v}" for k, v in task.items())])
+def cell_name(model: str, protocol: str, task: dict[str, Any], variant: str | None = None) -> str:
+    return "__".join([model, protocol, *(f"{k}{v}" for k, v in task.items()), *([variant] if variant else [])])
+
+
+def merged(data: dict[str, Any], changes: dict[str, Any]) -> dict[str, Any]:
+    """`data` with `changes` written over it, nested sections merged key by key"""
+    out = dict(data)
+    for key, value in changes.items():
+        out[key] = merged(out[key], value) if isinstance(value, dict) and isinstance(out.get(key), dict) else value
+    return out
 
 
 def run_key(cfg: RunConfig) -> str:
@@ -199,7 +219,7 @@ def task_settings(grid: Grid) -> list[dict[str, Any]]:
 
 def expand(grid: Grid, models: dict[str, ModelEntry], runs_root: Path = ROOT / "runs",
            teams: dict[str, tuple[str, ...]] | None = None) -> list[Unit]:
-    """Every unit of the grid, in the order models, protocols, task settings, replicates. Each config is validated
+    """Every unit of the grid, in the order models, protocols, task settings, variants, replicates. Each config is validated
     here, so a wrong grid fails before anything runs. A run that an earlier unit already has (run_key) is marked in
     `same_as`: it is run once. A model name may be a mixed team of the registry (load_teams)"""
     teams = load_teams(models=models) if teams is None else teams
@@ -207,8 +227,10 @@ def expand(grid: Grid, models: dict[str, ModelEntry], runs_root: Path = ROOT / "
         raise ValueError(f"models not in the registry: {unknown}; known: {sorted(models)}, teams {sorted(teams)}")
     units = []
     first: dict[str, Path] = {}
-    for model, protocol, task in itertools.product(grid.models, grid.protocols, task_settings(grid)):
-        cell = cell_name(model, protocol.name, task)
+    variants = grid.variants or ({},)
+    for model, protocol, task, variant in itertools.product(grid.models, grid.protocols, task_settings(grid), variants):
+        changes = {k: v for k, v in variant.items() if k != "name"}
+        cell = cell_name(model, protocol.name, task, variant.get("name"))
         team = [models[m] for m in teams.get(model, ())]
         entry = models.get(model) or (team[0] if team else None)
         for replicate in range(grid.replicates):
@@ -227,9 +249,11 @@ def expand(grid: Grid, models: dict[str, ModelEntry], runs_root: Path = ROOT / "
                 data["engine"] = {**data.get("engine", {}), "backend": "hf_local", "model": entry.model,
                                   "revision": entry.revision}
             data["protocol"], data["personas"] = protocol.file, protocol.personas
+            data = merged(data, changes)
             family = "mixed" if team else entry.family if entry else "mock"
             parameters = round(sum(m.parameters for m in team) / len(team)) if team else entry.parameters if entry else 0
-            attrs = {"model": model, "family": family, "parameters": parameters, "protocol": protocol.name, **task}
+            attrs = {"model": model, "family": family, "parameters": parameters, "protocol": protocol.name, **task,
+                     **({"variant": variant["name"]} if variant else {})}
             unit = Unit(cell, replicate, attrs, RunConfig.model_validate(data), runs_root / grid.name / cell)
             if unknown := set(protocol.personas) - set(unit.cfg.resolved_protocol().roles):
                 raise ValueError(f"protocol {protocol.name!r} has personas for roles it does not have: {sorted(unknown)}")

@@ -57,7 +57,7 @@ def derive(cfg: RunConfig, baseline: str, reference: str | None = None) -> RunCo
     elif baseline in ("one_agent", "one_agent_scaled_steps"):
         agents = len(compile_protocol(protocol, message_types(cfg.task.name))[0].agents)
         data["protocol"] = NEUTRAL_AGENT.model_dump(mode="json", by_alias=True)
-        data["personas"] = {}
+        data["personas"], data["agent_personas"] = {}, None
         if baseline == "one_agent_scaled_steps":
             data["task"] = cfg.task.scale_horizon(agents).model_dump(mode="json")
         # only the task's own step limit (and the wall clock, a safety cap) bounds the single agent
@@ -66,7 +66,7 @@ def derive(cfg: RunConfig, baseline: str, reference: str | None = None) -> RunCo
         agents = len(compile_protocol(protocol, message_types(cfg.task.name))[0].agents)
         match = BudgetMatch(reference=reference or f"runs/{cfg.run.name}/base", unit=BUDGET_UNITS[baseline])
         data["protocol"] = NEUTRAL_AGENT.model_dump(mode="json", by_alias=True)
-        data["personas"] = {}
+        data["personas"], data["agent_personas"] = {}, None
         data["task"] = cfg.task.scale_horizon(SAFETY_FACTOR * agents).model_dump(mode="json")
         # only the matched budget (and the wall clock, a safety cap) bounds the single agent
         data["budget"] = BudgetConfig(match=match, wall_clock_s=cfg.budget.wall_clock_s,

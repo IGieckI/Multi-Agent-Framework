@@ -184,6 +184,9 @@ class RunConfig(Strict):
     # role -> text file (path from the repo root) with that role's persona, goal or behaviour. It is rendered right
     # after the rules for every agent of the role; a role without an entry gets no such block
     personas: dict[str, str] = {}
+    # a persona per agent instead of per role: text files (paths from the repo root) the agents take in turn (sorted
+    # agent ids, cycling through the list), rendered where a role's persona would be. Not with `personas`
+    agent_personas: tuple[str, ...] | None = None
 
     @field_validator("task", mode="before")
     @classmethod
@@ -198,6 +201,20 @@ class RunConfig(Strict):
         if missing := [path for path in personas.values() if not (ROOT / path).is_file()]:
             raise ValueError(f"persona files not found: {missing}")
         return personas
+
+    @field_validator("agent_personas")
+    @classmethod
+    def agent_persona_files_exist(cls, files: tuple[str, ...] | None) -> tuple[str, ...] | None:
+        """Reject an empty list and paths that do not point to a file under the repo root"""
+        if files is not None and (not files or (missing := [f for f in files if not (ROOT / f).is_file()])):
+            raise ValueError(f"agent_personas needs at least one file, all under the repo root: {files}")
+        return files
+
+    @model_validator(mode="after")
+    def one_kind_of_persona(self) -> "RunConfig":
+        if self.personas and self.agent_personas:
+            raise ValueError("set personas (per role) or agent_personas (per agent), not both")
+        return self
 
     def resolved_protocol(self) -> ProtocolConfig:
         """The protocol as a config object: loads the YAML file if 'protocol' is a path"""

@@ -43,6 +43,10 @@ class WordCraftConfig(TaskConfig):
     # show every item under a made-up name, drawn per task, so that no recipe can be known or guessed (F52). The task
     # and its notes are drawn as without it: the same seed gives the same target under other names
     rename: bool = False
+    # the order the inventory is shown in (the starting items are sorted, made items follow in the order made):
+    # none keeps it; agent gives each agent its own fixed order (agents of one model then see different prompts);
+    # turn draws a new order every round (the prompt of an agent that repeats itself still changes)
+    shuffle_inventory: Literal["none", "agent", "turn"] = "none"
 
     def step_limit(self) -> int:
         """Crafting steps per agent: `max_steps`, or SPEC §3.2's 6 (targeted) and 200 (open-ended)"""
