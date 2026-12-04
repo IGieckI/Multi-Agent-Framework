@@ -1,0 +1,31 @@
+# S4a of docs/STEERING_2026-12-04.md: communication by activation vector only. Main's 40 targets, six agents with no
+# text channel (isolated), each steered every round with the pairs its teammates played in the round before: away
+# from them (repel; repel_failed: only those that failed), toward them (attract), or a random direction of the same
+# norm on the same turns (random). all_independent drops the steering: the silenced team, which should replay
+# followup's / main's silenced runs (F3, F23). The text arms are followup's fully_connected and
+# fully_connected_results on the same targets. Question: does a repelling channel beat the silenced team (F16, F69:
+# text talk converges and loses), and does it use teammates' failures (F35)?
+# SET layer AND alpha from k18.py (repel, dev replicates) BEFORE SUBMITTING: the values below are placeholders.
+# SWEEP_SHARDS=3 gives one model per block: 0-1 (qwen3-4b, llama3.2-3b) on rtx2080, 2 (gemma3-4b) on L40
+name: steer_repel
+replicates: 20
+seed: 0
+versions: [base, all_independent]
+models: [qwen3-4b, llama3.2-3b, gemma3-4b]
+protocols:
+  - {name: isolated, file: configs/protocols/isolated.yaml}
+task:
+  - {depth: 1, distractors: 3}
+  - {depth: 2, distractors: 0}
+variants:
+  - {name: repel, steering: {source: mates_actions, sign: -1, layer: &layer 0.5, alpha: &alpha 0.25}}
+  - {name: repel_failed, steering: {source: mates_failed, sign: -1, layer: *layer, alpha: *alpha}}
+  - {name: attract, steering: {source: mates_actions, sign: 1, layer: *layer, alpha: *alpha}}
+  - {name: random, steering: {source: mates_actions, control: random, layer: *layer, alpha: *alpha}}
+base:
+  task: {name: wordcraft, type: targeted, max_steps: 4, repeat_consumes_step: true, prompts: v2}
+  engine: {max_concurrency: 1}
+  sampling: {temperature: 1.0}   # max_tokens, reasoning, top_p and top_k come from configs/models/models.yaml
+  context: {max_prompt_tokens: 6000, truncation: oldest_first}
+  retries: {max_parse_attempts: 3, max_attempts: 3}
+  budget: {wall_clock_s: 3600}

@@ -22,6 +22,9 @@ Run from the repo root with the system python (needs numpy; no networkx, no venv
 | `k13.py` | adoption and copy measures against a silenced baseline (would-be inbox: teammates' previous-round actions; copies against every teammate), talk − silenced for main, followup, mixed; chain6 vs parallel copies | F64 |
 | `k14.py` | renamed_made(_share) vs renamed(_share): made − not made by model, cell and version, remake share; the token-matched single agent (steps, distinct pairs, when it solves); share − one agent / − token-matched; who tells and plays | F65, F66 |
 | `k15.py` | counterfactual scores (`run_counterfactual/`): validation against the rescore and the line ending; a told path recipe, orig / drop / no messages; main: orig vs another target's messages vs none vs no results | F67 |
+| `k16.py` | diversity_screen, diversity: first-round agreement and accuracy per variant, silenced gain vs F55, talk − silenced, replay check | F68, F69 |
+| `k17.py` | renamed_made_shuffle against renamed_made(_share): success, remakes, the single agents' play | F70 |
+| `k18.py` | steering scores (`run_steer/`, scripts/steer_score.py): a told pair's vector vs its controls and the text, a teammate's state added or replacing, repel / attract / random on teammates' pairs; strength chosen on even replicates, reported on odd | S0-S3 (docs/STEERING_2026-12-04.md) |
 | `pagedata.py` | chart data for the results page (writes `pagedata.json`) | page |
 
 `short200.json` keys are `"depth,distractors,replicate"` → whether the target has a shortcut (F32); use it to report

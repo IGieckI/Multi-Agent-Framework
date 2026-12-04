@@ -1,0 +1,28 @@
+# S5 of docs/STEERING_2026-12-04.md: diversity by a random steering direction per agent, no communication.
+# diversity_screen's design (first round only, 12 silenced agents, main's 40 targets): each agent gets its own fixed
+# random direction at mid depth, at four strengths. Per target: modal share (disagreement), share of agents right,
+# parse failures; pairs by target with diversity_screen's t1.0, shuffle and personas cells (F68). Question: does a
+# steering knob trade accuracy for disagreement more cheaply than temperature, and where does the format break?
+# SWEEP_SHARDS=3 gives one model per block: 0-1 (qwen3-4b, llama3.2-3b) on rtx2080, 2 (gemma3-4b) on L40
+name: steer_noise_screen
+replicates: 20
+seed: 0
+versions: [all_independent]
+models: [qwen3-4b, llama3.2-3b, gemma3-4b]
+protocols:
+  - {name: fully_connected12, file: configs/protocols/fully_connected12.yaml}
+task:
+  - {depth: 1, distractors: 3}
+  - {depth: 2, distractors: 0}
+variants:
+  - {name: noise0.1, steering: {source: noise, layer: 0.5, alpha: 0.1}}
+  - {name: noise0.2, steering: {source: noise, layer: 0.5, alpha: 0.2}}
+  - {name: noise0.4, steering: {source: noise, layer: 0.5, alpha: 0.4}}
+  - {name: noise0.8, steering: {source: noise, layer: 0.5, alpha: 0.8}}
+base:
+  task: {name: wordcraft, type: targeted, max_steps: 4, repeat_consumes_step: true, prompts: v2}
+  engine: {max_concurrency: 1}
+  sampling: {temperature: 1.0}   # max_tokens, reasoning, top_p and top_k come from configs/models/models.yaml
+  context: {max_prompt_tokens: 6000, truncation: oldest_first}
+  retries: {max_parse_attempts: 3, max_attempts: 3}
+  budget: {steps: 1, wall_clock_s: 3600}

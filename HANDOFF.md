@@ -4,6 +4,22 @@ For a new Claude session picking up this work. Read this file, then `FINDINGS.md
 evidence and status), then `docs/LITERATURE_2026-11-22.md` (the related work checked so far) and
 `docs/HYPOTHESES_2026-12-01.md` (what the next grids test).
 
+**State on 2026-12-04.** Prepared (not run): communication by activation steering, `docs/STEERING_2026-12-04.md`.
+Scoring of logged turns with vectors (S0–S3: `scripts/steer_score.py`, output `runs_steer/` in MAF-tools, analysis
+`docs/analysis/k18.py` on the downloaded `run_steer/`), the run config's `steering` (engine, hf_local,
+`framework/agents/backends/steering.py`) and five grids: `steer_noise_screen` (S5, can run now), `steer_repel`,
+`steer_attract`, `steer_notes` (S4: set layer and alpha from k18 first), `steer_noise` (set alpha from the screen).
+`scripts/counterfactual.py` now imports its log helpers from `scripts/turnlog.py` (dry output identical); `--cells`
+takes comma-separated alternatives. The puzzle_main decision (below) is still open.
+
+**State on 2026-12-03.** The four grids of 2026-12-01 ran on `776e84b` (array jobs, gates first: puzzle_calibration
+77687, 77689, 77690; diversity_screen 77691–77693; diversity 77694–77696; renamed_made_shuffle 77697–77699), were
+downloaded and analysed: F68–F71 (`k16.py`, `k17.py`). The counterfactual rescore ran
+(llama 77684, 77685; qwen3-8b 77686; qwen3-4b 76907 used the superseded `0df47e7` and is not used) and F67 is closed.
+The corrected scores are in `run_counterfactual_new/`; `run_counterfactual/` still holds the old Llama and Qwen3-8B
+ones until they are copied over. **Next**: choose `puzzle_main`'s size and models (F71: re-measure 3×3 / 4×3 with a
+larger `max_tokens` first), then the report sections for F68–F71.
+
 **State on 2026-12-01.** The tutor (reply to the v2 report) agreed to induce diversity as a control (same prompt vs
 different prompts per agent, temperatures, watching the output's randomness) and asked for a second task to see
 whether the conclusions generalise. Prepared (section 7, "Prepared on 2026-12-01"): per-agent personas, inventory
