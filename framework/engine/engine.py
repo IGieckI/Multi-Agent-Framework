@@ -17,7 +17,7 @@ import numpy as np
 
 from framework import provenance
 from framework.agents import persona_host
-from framework.agents.backends.base import Sampling
+from framework.agents.backends.base import Sampling, SteerRequest
 from framework.agents.parse import ParseError, output_parts
 from framework.agents.persona_host import PersonaHost
 from framework.agents.prompt import Prompt, View, render
@@ -186,6 +186,8 @@ class Engine:
         temperatures = cfg.sampling.agent_temperatures
         self.temperatures = {} if temperatures is None else {a: temperatures[i % len(temperatures)]
                                                               for i, a in enumerate(self.agents)}
+        if cfg.steering is not None and cfg.steering.source != "noise" and not hasattr(task, "actions"):
+            raise ValueError(f"steering source {cfg.steering.source!r} needs a task that lists its actions")
         self.usage = Usage()
         caps, budget_info = resolve_budget(cfg)
         self.budget = BudgetEnforcer(caps, self.usage, cfg.budget.step_reserve)
@@ -338,6 +340,9 @@ class Engine:
         turn.inbox = self.bus.deliver(agent, tick)
         self.memory[agent] += turn.inbox
 
+        # the same steering for every attempt of the turn
+        steer = self.steer_request(agent, t, turn.inbox)
+        steer_kw = {"steer": steer} if steer is not None else {}
         error = None
         parse_failures = 0
         for attempt in range(self.cfg.retries.max_attempts):
@@ -362,9 +367,9 @@ class Engine:
                     if self.stream:
                         self.stream(agent, t, attempt, "")
                         completion = await self.agent_backends[agent].generate(
-                            prompt, sampling, on_text=lambda text: self.stream(agent, t, attempt, text))
+                            prompt, sampling, on_text=lambda text: self.stream(agent, t, attempt, text), **steer_kw)
                     else:
-                        completion = await self.agent_backends[agent].generate(prompt, sampling)
+                        completion = await self.agent_backends[agent].generate(prompt, sampling, **steer_kw)
             except Exception as e:
                 self.budget.release(tokens, sampling.max_tokens)
                 turn.status = "failed"
@@ -403,6 +408,7 @@ class Engine:
                 sampling=asdict(sampling), completion=asdict(completion),
                 parts=parts, action=action, error=error,
                 usage=self.usage.report(),
+                **({"steering": steer_record(steer)} if self.cfg.steering is not None else {}),
             )
             if error is None:
                 turn.status, turn.action, turn.message, turn.reasoning = "acted", action, message, reasoning
@@ -413,6 +419,31 @@ class Engine:
             # no answer had a usable action: keep the last message written, apply() still sends it
             turn.message = next((a.message for a in reversed(turn.attempts) if a.message), None)
         return turn
+
+    def steer_request(self, agent: AgentId, t: int, inbox: list[Message]) -> SteerRequest | None:
+        """What the agent's calls of round t are steered with (cfg.steering), None when its source gives nothing"""
+        s = self.cfg.steering
+        if s is None:
+            return None
+        seed = call_seed(self.cfg.run.seed, self.cfg.run.replicate, f"steer:{agent}",
+                         0 if s.source == "noise" and s.redraw == "agent" else t, 0)
+        if s.source == "noise":
+            return SteerRequest(s.layer, s.alpha, random=True, seed=seed)
+        if s.source in ("mates_actions", "mates_failed"):
+            actions = [turn.action for turn in self.turns if turn.t == t - 1 and turn.agent != agent
+                       and turn.action is not None and (s.source == "mates_actions" or self.task.failed(turn.result))]
+        elif s.source == "told":
+            actions = [a for m in inbox if m.type == "message"
+                       for a in self.task.named_actions(agent, m.payload.get("text", ""))]
+        else:
+            actions = self.task.mate_note_actions(agent)
+        space = self.task.actions(agent)
+        toward = sorted({self.task.canonical(a) for a in actions} & set(space))
+        if not toward:
+            return None
+        line = self.task.action_line
+        return SteerRequest(s.layer, s.alpha, [line(a) for a in toward], [line(a) for a in space], s.sign,
+                            random=s.control == "random", seed=seed)
 
     def apply(self, turn: Turn) -> None:
         """Steps the agent's environment and publishes its outcome and shared parts"""
@@ -595,6 +626,14 @@ class Engine:
             "t": self.t, "tick": self.tick, "ended_by": self.ended_by, "usage": self.usage.report(),
             "agents": {a: {"role": self.structure.agents[a], **self.task.state(a)} for a in self.agents},
         }
+
+
+def steer_record(steer: SteerRequest | None) -> dict | None:
+    """A call's steering as logged: the lines steered toward or away from, not the whole reference list"""
+    if steer is None:
+        return None
+    return {"layer": steer.layer, "alpha": steer.alpha, "sign": steer.sign, "random": steer.random,
+            "toward": steer.toward, "reference": len(steer.reference), "seed": steer.seed}
 
 
 def drop_oldest(view: View, task: Task) -> str | None:

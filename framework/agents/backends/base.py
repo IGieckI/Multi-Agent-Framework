@@ -25,6 +25,20 @@ class Sampling:
 
 
 @dataclass
+class SteerRequest:
+    """One call's steering (the run config's `steering`, built by the engine): a vector toward (sign 1) or away from
+    (sign -1) the answer lines `toward`, centred on the mean of `reference`; or, with `random`, a random direction
+    drawn from `seed`. Applied by hf_local at `layer` with norm alpha x the residual's"""
+    layer: float
+    alpha: float
+    toward: list[str] = field(default_factory=list)
+    reference: list[str] = field(default_factory=list)
+    sign: int = 1
+    random: bool = False
+    seed: int = 0
+
+
+@dataclass
 class Completion:
     # the answer, without the reasoning
     text: str

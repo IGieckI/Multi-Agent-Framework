@@ -5,7 +5,7 @@ summarizer)
 
 from typing import Callable
 
-from framework.agents.backends.base import Completion, Sampling, TextListener
+from framework.agents.backends.base import Completion, Sampling, SteerRequest, TextListener
 from framework.agents.prompt import Prompt, render
 
 Answer = Callable[[Prompt, Sampling], str]
@@ -23,7 +23,9 @@ class MockBackend:
     def engine_info(self) -> dict:
         return {"backend": "mock", "model_id": self.name, "context_window": None}
 
-    async def generate(self, prompt: Prompt, sampling: Sampling, on_text: TextListener | None = None) -> Completion:
+    async def generate(self, prompt: Prompt, sampling: Sampling, on_text: TextListener | None = None,
+                       steer: SteerRequest | None = None) -> Completion:
+        # a random agent ignores steering
         text = self.answer(prompt, sampling)
         if on_text:
             on_text(text)

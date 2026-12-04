@@ -167,6 +167,27 @@ class BudgetConfig(Strict):
         return self
 
 
+class SteeringConfig(Strict):
+    """Steers each agent's calls with a vector in one decoder layer's residual stream (hf_local only, a mock agent
+    ignores it; framework/agents/backends/steering.py). The vector of a set of actions is built by the agent's own
+    model in its own prompt: their answer lines' mean activation minus the mean over every action it can take now.
+    A turn whose source gives no action is not steered. The silencing baselines drop it, except for noise"""
+    # the pairs teammates played in the round before (mates_actions) or only those that failed (mates_failed), pairs
+    # named in the messages the agent just received (told), the recipes in teammates' notes it can play now
+    # (mates_notes), or a random direction (noise: diversity, not communication)
+    source: Literal["mates_actions", "mates_failed", "told", "mates_notes", "noise"]
+    # toward the actions (1) or away from them (-1)
+    sign: Literal[-1, 1] = 1
+    # the decoder layer: an index, or a fraction of the depth when below 1
+    layer: float = Field(default=0.5, gt=0)
+    # the vector's norm, as a multiple of the residual's norm at the prompt's last token
+    alpha: float = Field(default=0.25, gt=0)
+    # random: a random direction instead, on the same turns and with the same norm (the control)
+    control: Literal["none", "random"] = "none"
+    # noise only: one direction per agent for the whole run (agent), or a new one every round (turn)
+    redraw: Literal["agent", "turn"] = "agent"
+
+
 class RunConfig(Strict):
     """Top level of a run config file: every setting of one run, validated on load"""
     run: RunSection = RunSection()
@@ -187,6 +208,8 @@ class RunConfig(Strict):
     # a persona per agent instead of per role: text files (paths from the repo root) the agents take in turn (sorted
     # agent ids, cycling through the list), rendered where a role's persona would be. Not with `personas`
     agent_personas: tuple[str, ...] | None = None
+    # steer the agents' calls with activation vectors (None = off)
+    steering: SteeringConfig | None = None
 
     @field_validator("task", mode="before")
     @classmethod

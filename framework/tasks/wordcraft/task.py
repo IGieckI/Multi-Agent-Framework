@@ -4,6 +4,7 @@ WordCraft behind the Task interface
 
 import hashlib
 import random
+import re
 from dataclasses import asdict
 from typing import Sequence
 
@@ -19,6 +20,8 @@ from framework.tasks.wordcraft.prompt import FIELDS, SOCIAL_BLOCKS, build_prompt
 from framework.tasks.wordcraft.recipes import Combo, RecipeBook
 from framework.tasks.wordcraft.tasks import (TaskSpec, deal_notes, open_ended, pseudo_names, rename_spec,
                                              sample_targeted)
+
+NAMED_PAIR = re.compile(r"'([^']+)' and '([^']+)'")
 
 
 class WordCraftTask:
@@ -183,6 +186,32 @@ class WordCraftTask:
             # the task under the book's own names, and what rebuilds the made-up ones (tasks.pseudo_names)
             meta |= {"task_original": asdict(self.original), "names_seed": self.names_seed}
         return meta
+
+    # steering (run config `steering`): the pairs an agent can play now, and how an answer writes one
+    def actions(self, agent: AgentId) -> list[Combo]:
+        items = self.envs[agent].inventory
+        return sorted({self.canonical((a, b)) for i, a in enumerate(items) for b in items[i:]})
+
+    @staticmethod
+    def canonical(action: Combo) -> Combo:
+        return tuple(sorted(action))
+
+    @staticmethod
+    def action_line(action: Combo) -> str:
+        return f"Combination: '{action[0]}' and '{action[1]}'"
+
+    def named_actions(self, agent: AgentId, text: str) -> list[Combo]:
+        """pairs a text names ('a' and 'b') that the agent can play"""
+        items = set(self.envs[agent].inventory)
+        return [self.canonical(p) for p in NAMED_PAIR.findall(text) if p[0] in items and p[1] in items]
+
+    def mate_note_actions(self, agent: AgentId) -> list[Combo]:
+        """the recipes in teammates' notes (the agent's playable ones are kept by the caller)"""
+        return [self.canonical((a, b)) for other, env in self.envs.items() if other != agent for a, b, _ in env.notes]
+
+    @staticmethod
+    def failed(result: StepResult) -> bool:
+        return not result.results
 
     def mock_answer(self, prompt: Prompt, sampling: Sampling, repeats: bool = True) -> str:
         return random_answer(prompt, sampling, repeats)

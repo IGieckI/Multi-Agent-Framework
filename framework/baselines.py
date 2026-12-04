@@ -43,6 +43,9 @@ def derive(cfg: RunConfig, baseline: str, reference: str | None = None) -> RunCo
     protocol = cfg.resolved_protocol()
     data = cfg.model_dump(mode="json", by_alias=True)
     data["run"]["baseline"] = baseline
+    if cfg.steering is not None and cfg.steering.source != "noise":
+        # steering from teammates is a channel: silenced and single agents do not get it
+        data["steering"] = None
 
     if baseline in ("all_independent", "all_independent_temp_sweep"):
         # constraints are about the links, which are gone (e.g. `connected` would reject the structure)

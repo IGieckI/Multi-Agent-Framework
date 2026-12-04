@@ -22,3 +22,5 @@ __pycache__/
 /runs_confidence
 # turns of finished runs scored under edited prompts (scripts/counterfactual.py)
 /runs_counterfactual
+# logged turns scored again with steering vectors (scripts/steer_score.py)
+/runs_steer

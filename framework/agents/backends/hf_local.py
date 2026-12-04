@@ -3,6 +3,7 @@ Run a model locally through HuggingFace transformers
 """
 
 import asyncio
+import contextlib
 import threading
 import time
 from pathlib import Path
@@ -13,8 +14,9 @@ from huggingface_hub import try_to_load_from_cache
 from transformers import AutoModelForCausalLM, AutoTokenizer, GenerationConfig, LogitsProcessor, LogitsProcessorList
 from transformers.generation.streamers import BaseStreamer
 
-from framework.agents.backends.base import (Completion, Sampling, TextListener, confidence_summary, split_reasoning,
-                                            to_chat_messages)
+from framework.agents.backends import steering as st
+from framework.agents.backends.base import (Completion, Sampling, SteerRequest, TextListener, confidence_summary,
+                                            split_reasoning, to_chat_messages)
 from framework.agents.prompt import Prompt
 
 
@@ -177,8 +179,9 @@ class HFLocalBackend:
             "log_confidence": self.confidence,
         }
 
-    async def generate(self, prompt: Prompt, sampling: Sampling, on_text: TextListener | None = None) -> Completion:
-        return await asyncio.to_thread(self._generate, prompt, sampling, on_text)
+    async def generate(self, prompt: Prompt, sampling: Sampling, on_text: TextListener | None = None,
+                       steer: SteerRequest | None = None) -> Completion:
+        return await asyncio.to_thread(self._generate, prompt, sampling, on_text, steer)
 
     def chat_text(self, prompt: Prompt, reasoning: bool) -> str:
         return self.tokenizer.apply_chat_template(
@@ -192,7 +195,26 @@ class HFLocalBackend:
         """Count prompt tokens before the call"""
         return len(self.tokenizer(self.chat_text(prompt, reasoning), add_special_tokens=False)["input_ids"])
 
-    def _generate(self, prompt: Prompt, sampling: Sampling, on_text: TextListener | None) -> Completion:
+    def steering(self, ids: list[int], req: SteerRequest) -> tuple[st.Steer, dict]:
+        """The hook for one call: the direction of the request's lines in this prompt (or a random one), applied from
+        the prompt's last token on"""
+        layers = st.decoder_layers(self.model)
+        i = st.layer_index(self.model, req.layer)
+        if req.random:
+            vector = st.random_direction(self.model.config.get_text_config().hidden_size, req.seed)
+            info = {"layer": i, "random": True}
+        else:
+            lines = list(dict.fromkeys(req.reference + req.toward))
+            cache = st.prefix_cache(self.model, ids, self.device)
+            # 4 cache copies at a time: Qwen3-4B with a 2k-token prompt fits the rtx2080's 11 GB
+            acts = st.line_activations(self.model, self.tokenizer, cache, ids[-1], lines, layers, [i], self.device,
+                                       batch=4)[0][i]
+            vector = req.sign * (acts[[lines.index(x) for x in req.toward]].mean(0) - acts.mean(0))
+            info = {"layer": i, "random": False, "lines": len(lines)}
+        return st.Steer(layers[i], vector, req.alpha, start=len(ids) - 1), info
+
+    def _generate(self, prompt: Prompt, sampling: Sampling, on_text: TextListener | None,
+                  steer: SteerRequest | None = None) -> Completion:
         text = self.chat_text(prompt, sampling.reasoning)
         inputs = self.tokenizer(text, add_special_tokens=False, return_tensors="pt").to(self.device)
         prompt_tokens = inputs["input_ids"].shape[1]
@@ -200,9 +222,11 @@ class HFLocalBackend:
         stats = TokenStats() if self.confidence else None
         with self.lock:
             started = time.perf_counter()
+            # the vector first: building it runs the model, and must not touch the sampling seed's stream
+            hook, steer_info = self.steering(inputs["input_ids"][0].tolist(), steer) if steer else (None, None)
             if sampling.seed is not None:
                 torch.manual_seed(sampling.seed)
-            with torch.inference_mode():
+            with torch.inference_mode(), hook or contextlib.nullcontext():
                 output = self.model.generate(
                     **inputs, generation_config=generation_config(sampling, self.use_model_sampling),
                     streamer=LiveText(self.tokenizer, on_text) if on_text else None,
@@ -217,6 +241,8 @@ class HFLocalBackend:
         if stats is not None:
             stats.finish(generated)
             meta = confidence_meta(self.tokenizer, generated, raw, stats.logprobs, stats.entropies)
+        if hook is not None:
+            meta["steering"] = {**steer_info, "scale": round(hook.scale, 4)}
         return Completion(
             text=answer,
             reasoning=reasoning,

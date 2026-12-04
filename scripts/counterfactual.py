@@ -23,20 +23,18 @@ import argparse
 import copy
 import json
 import math
-import re
 import time
 from collections import defaultdict
 from pathlib import Path
 
 from framework import experiment
-from framework.engine.config import ROOT
-from framework.tasks.wordcraft.recipes import RecipeBook
+from turnlog import PAIR, edit, grid_runs, inventory, join, kind_of, load_run, pair, path_recipes, spans
 
 parser = argparse.ArgumentParser()
 parser.add_argument("model", help="a model of configs/models/models.yaml")
 parser.add_argument("grids", nargs="+", type=Path, help="grid folders, e.g. runs/renamed_share")
 parser.add_argument("--versions", default="base", help="comma-separated versions to score (default: base)")
-parser.add_argument("--cells", help="score only cells whose name contains this text")
+parser.add_argument("--cells", help="score only cells whose name contains this text (comma-separated: any of them)")
 parser.add_argument("--limit", type=int, help="stop after this many runs (a quick test)")
 # next to this script's checkout, not ROOT: the venv's editable install points ROOT at the main checkout, and output
 # there while a grid runs would make its runs "dirty" (F41); run it from a second clone (HANDOFF, section 3)
@@ -47,8 +45,6 @@ args = parser.parse_args()
 
 entry = experiment.load_models()[args.model]
 versions = set(args.versions.split(","))
-PAIR = re.compile(r"'([^']+)' and '([^']+)'")
-QUOTED = re.compile(r"'([^']+)'")
 
 if not args.dry:
     import torch
@@ -105,69 +101,6 @@ def full_forward(prompt: str, answer: str, reasoning: bool) -> float:
         return float(logp.gather(1, torch.tensor(c, device=backend.device)[:, None]).sum())
 
 
-def spans(d: dict) -> list[dict]:
-    """the logged prompt cut into its segments: source, ref and text"""
-    pos, out = 0, []
-    for s in d["segments"]:
-        out.append({"source": s["source"], "ref": s["ref"], "text": d["prompt"][pos:pos + s["chars"]]})
-        pos += s["chars"]
-    assert pos == len(d["prompt"]), "segments do not cover the prompt"
-    return out
-
-
-def join(segs: list[dict]) -> str:
-    """the prompt from segments; when a results list lost its first entry, the new first one's ', ' becomes ' '"""
-    text, first = "", False
-    for s in segs:
-        t = s["text"]
-        if s["source"] == "message" and first and t.startswith(", "):
-            t = " " + t[2:]
-        first = s["source"] == "template" and t.endswith("combinations:")
-        text += t
-    return text
-
-
-def edit(segs: list[dict], kinds: dict, drop=(), drop_kind=None, replace_msgs=None) -> str:
-    """drop: refs to remove; drop_kind: remove every segment of that kind ('message' or 'result');
-    replace_msgs: segment texts that take the place of the text messages"""
-    out, placed = [], False
-    for s in segs:
-        if s["source"] == "message":
-            kind = kinds.get(s["ref"])
-            if s["ref"] in drop or kind == drop_kind:
-                continue
-            if replace_msgs is not None and kind == "message":
-                if not placed:
-                    out += [{"source": "message", "ref": None, "text": t} for t in replace_msgs]
-                    placed = True
-                continue
-        out.append(s)
-    if replace_msgs is not None and not placed:
-        raise ValueError("no text message to replace")
-    return join(out)
-
-
-_books = {}
-
-
-def path_recipes(meta: dict) -> list[tuple]:
-    """the path's recipes (a, b, result): logged since hints; for older runs (main) every recipe of the target or an
-    intermediate made of the starting items and intermediates, from the recipe book"""
-    task = meta["task"]
-    if task.get("path"):
-        return [tuple(r) for r in task["path"]]
-    data = meta["config"]["task"]["data"]
-    if data not in _books:
-        _books[data] = RecipeBook.load(ROOT / data)
-    book, items = _books[data], [*task["initial"], *task.get("intermediate", [])]
-    wanted = {task["target"], *task.get("intermediate", [])}
-    return [(a, b, r) for i, a in enumerate(items) for b in items[i:] for r in sorted(book.combine(a, b) & wanted)]
-
-
-def pair(a: str, b: str) -> tuple:
-    return tuple(sorted((a, b)))
-
-
 _nested = {}
 
 
@@ -193,26 +126,6 @@ def answers(p: tuple) -> list[str]:
     return out
 
 
-def load_run(run: Path) -> dict:
-    """the first-attempt calls by (agent, t), the published messages and the env steps of a run"""
-    calls, msgs, steps = {}, {}, defaultdict(dict)
-    for line in (run / "events.jsonl").open(encoding="utf-8"):
-        e = json.loads(line)
-        d = e["data"]
-        if e["kind"] == "llm_call" and d["attempt"] == 0 and e["t"] is not None:
-            calls[(d["agent"], e["t"])] = d
-        elif e["kind"] == "msg_published":
-            msgs[d["message"]["id"]] = d["message"]
-        elif e["kind"] == "env_step":
-            steps[e["t"]][d["agent"]] = d
-    return {"calls": calls, "msgs": msgs, "steps": steps,
-            "meta": json.loads((run / "meta.json").read_text(encoding="utf-8"))}
-
-
-def kind_of(m: dict) -> str:
-    return "message" if m["type"] == "message" else "result"
-
-
 def turn(run: dict, agent: str, t: int, swap_from: list[dict]) -> dict | None:
     d = run["calls"][(agent, t)]
     segs = spans(d)
@@ -221,7 +134,7 @@ def turn(run: dict, agent: str, t: int, swap_from: list[dict]) -> dict | None:
         return None
     kinds = {r: kind_of(run["msgs"][r]) for r in refs}
     texts = [s["text"] for s in segs if s["source"] == "message" and kinds[s["ref"]] == "message"]
-    inventory = set(QUOTED.findall(next(s["text"] for s in segs if s["ref"] == "inventory")))
+    items = set(inventory(segs))
     cands = defaultdict(set)
     if m := PAIR.search(d.get("parts", {}).get("combination") or ""):
         cands[pair(*m.groups())].add("played")
@@ -230,7 +143,7 @@ def turn(run: dict, agent: str, t: int, swap_from: list[dict]) -> dict | None:
         cands[pair(a, b)].add("path_target" if r == target else "path_inter")
     for text in texts:
         for a, b in PAIR.findall(text):
-            if a in inventory and b in inventory:
+            if a in items and b in items:
                 cands[pair(a, b)].add("told")
     for other, s in run["steps"].get(t - 1, {}).items():
         if other != agent:
@@ -282,14 +195,7 @@ def turn(run: dict, agent: str, t: int, swap_from: list[dict]) -> dict | None:
 
 done, started, checks = 0, time.time(), []
 for grid in args.grids:
-    cells = defaultdict(list)
-    for events in sorted(grid.glob("*/*/seed*_rep*/events.jsonl")):
-        run = events.parent
-        version, cell = run.parent.name, run.parent.parent.name
-        if version in versions and (not args.cells or args.cells in cell):
-            cells[(cell, version)].append(run)
-    for (cell, version), runs in sorted(cells.items()):
-        runs.sort(key=lambda r: int(r.name.split("rep")[1]))
+    for (cell, version), runs in grid_runs(grid, versions, args.cells).items():
         loaded = {}
         for i, run in enumerate(runs):
             meta = json.loads((run / "meta.json").read_text(encoding="utf-8"))
