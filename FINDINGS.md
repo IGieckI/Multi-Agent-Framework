@@ -1149,9 +1149,96 @@ Scripts: `docs/analysis/k14.py` (the grids), `k15.py` (the scores).
   Qwen3-4B's P of the target recipe (3.7% with, 9.0% without, +5.3 [+0.9, +10.8] points): the herding of F16 at
   the level of a single choice. Removing the shared results raises Qwen3-4B's P of teammates' pairs by 10.7 points
   (seeing them done keeps agents off them, F64's results channel).
-- Qwen3-8B, pending rescoring, points the same way (teammates' pairs 47.0 / 28.6 / 16.8%).
+- Qwen3-8B, pending rescoring, points the same way (teammates' pairs 47.0 / 28.6 / 16.8%). **Superseded by the
+  rescore (2026-12-03, below)**: it does not.
+- **Rescored 2026-12-03** (llama3.2-3b jobs 77684, 77685; qwen3-8b 77686; `answers()` of `ad06cea`). Validation
+  median against rescore.py: llama3.2-3b **+0.19** (IQR +0.05, +0.61), qwen3-8b **+0.20** (+0.08, +0.58), slightly
+  above 0 as expected from summing both endings. Qwen3-4B's 76907 rescore ran the superseded `0df47e7` (always "'\n",
+  median −1.74) and is not used: its cut-at-quote scores stand (median −0.00).
+  - Renamed + share, split, the target recipe told to an agent holding the intermediate: qwen3-8b **64.9 / 48.4 /
+    43.0%** (160 turns; played 65.0%; with − without that message +16.5 [+10.3, +23.4]), between qwen3-4b and
+    gemma3-12b. The intermediate's recipe told to the target holder: 20.1 / 22.0 / 4.9% (103; − drop −1.9 [−7.0,
+    +3.1]). The one-way pooling holds for Qwen3-8B too.
+  - main, fully connected: Qwen3-8B is nearly deterministic (P of the pair it played 99.7%, without messages
+    94.9%): messages move it little (teammates' pairs 90.8 / 84.0 / 86.9%, real / another target's / none). Llama
+    is not pulled by messages either (teammates' pairs 34.2 / 32.4 / 37.4%; the told pair 34.0 / 26.0 / 32.8%:
+    another target's messages lower it, removing all messages does not); results move it more (the pair played
+    −8.7 [−11.7, −6.0] without them). So the pull of real messages is Qwen3-4B's (and less Gemma3-4B's), not general.
 - Changes: the placebo-message arm (HANDOFF section 7, step 3) is not needed: random messages do not act as real
   ones. The receiver-side arms should target the agent that needs two steps (told the intermediate's recipe, it does
   not make it), and Gemma3-4B's telling, not its reading.
-- Status: **open**: rescore llama3.2-3b and qwen3-8b with the corrected `answers()`, then redo k15.py's parts 1–2
-  with them.
+- Status: **closed** (2026-12-03): parts 1–2 cover all five models. The local `run_counterfactual/` still holds the
+  old Llama and Qwen3-8B scores until they are replaced from `run_counterfactual_new/` (downloaded 2026-12-03).
+
+## Induced diversity, a shuffled single agent, the puzzle calibration: `runs/diversity_screen`, `runs/diversity`, `runs/renamed_made_shuffle`, `runs/puzzle_calibration` (run 2026-12-01 → 12-03 on `776e84b`, analysed 2026-12-03)
+
+All four grids: 960 + 960 + 240 + 320 runs, 0 unfinished, 0 failed, clean `776e84b`. Scripts `docs/analysis/k16.py`
+(diversity), `k17.py` (shuffle); the calibration numbers below were computed inline.
+
+### F68. Varying the prompt per agent makes Qwen and Gemma agents disagree, and their silenced teams gain as F55 predicts; temperature does little, and Llama gains nothing
+- `diversity_screen` (12 silenced agents, first action only, main's 40 targets). Raising the temperature from 0.7 to
+  2.0 lowers the share of agents on the modal pair slowly and leaves accuracy flat: depth 1 qwen3-4b 0.93 → 0.83
+  (right 0.45 → 0.49), gemma3-4b 0.92 → 0.75 (0.20 → 0.21). A per-agent inventory order or strategy persona lowers it
+  more than any temperature and raises accuracy too: qwen3-4b shuffle 0.78 (right 0.57), personas + shuffle 0.79
+  (0.61); gemma3-4b shuffle **0.61**, personas + shuffle 0.58 (0.23–0.28). The gain of 6 independent agents over one
+  that the per-target rates predict (F55): qwen3-4b +12.3 (t1.0) → +22 to +26 with shuffle / personas, gemma3-4b +9.5
+  → **+33**. At depth 2 Qwen stays agreed (modal 0.83–0.97 in every variant). Llama stops answering at high
+  temperature: 35% of agents give a parseable answer at t1.6, none at t2.0 (the tutor's worry, for Llama only).
+- `diversity` (6 agents, 4 rounds, silenced), variant − plain, both depths pooled: qwen3-4b + gemma3-4b t1.5 +6.2
+  [+1.2, +11.2] (5/0), shuffle **+8.8 [+3.8, +15.0]** (7/0, p = 0.016), personas **+11.2 [+5.0, +18.8]** (9/0, p =
+  0.004); no induced variant lost a target plain solved. Biggest cells: gemma3-4b shuffle depth 1 75 → 95% (team −
+  agent gap +7.5 → +38.3, while its agents solve less: −10.8 [−25.0, +5.0]); qwen3-4b personas 80 → 95% (depth 1),
+  25 → 40% (depth 2). The seen gaps track F55's prediction from the same runs' per-agent rates (e.g. +38.3 seen, +29.9
+  predicted). llama3.2-3b, whose agents already disagree (modal 0.55), gains nothing: t1.5 −2.5, shuffle −2.5,
+  personas −5.0; t1.5 lowers its agents' solve rate (−13.3 [−21.7, −5.0] at depth 1).
+- So H1 holds on WordCraft: a silenced team's gain over one agent is disagreement times accuracy, and it can be put
+  there on purpose for the models whose agents agree. Varying what each agent sees beats varying how it samples.
+- Status: **open**: the same test on puzzles (H1, `puzzle_main` clues all).
+
+### F69. Talk still costs success with induced diversity, and pulls the agents back together
+- `diversity`, talk − silenced, paired by target: all 480 pairs **−7.9 [−11.7, −4.4]** (14/52, p < 0.0001): F16
+  again, on new runs. qwen3-4b + gemma3-4b: plain −11.2 [−20.0, −3.8] (2/11), t1.5 −15.0 [−22.5, −8.8] (0/12),
+  personas −10.0 [−18.8, −1.2] (2/10), shuffle **−5.0 [−12.5, +1.2]** (2/6); llama3.2-3b −5.0 / −12.5 / 0.0 / +5.0.
+- Induced diversity lifts talk teams too (qwen3-4b + gemma3-4b, variant − plain: shuffle **+15.0 [+5.0, +25.0]**,
+  15/3; personas +12.5 [+3.8, +22.5], 12/2; t1.5 +2.5), but not past the silenced team of the same variant.
+- Talk makes the six agents' actions converge after round 0, where silenced agents drift apart: qwen3-4b depth 1
+  plain, share on the modal pair by round, talk 0.88 / 0.97 / 1.00 / 0.95, silenced 0.86 / 0.77 / 0.85 / 0.79;
+  gemma3-4b t1.5 talk 0.77 → 0.94 by round 3, silenced 0.79 → 0.76. Personas resist it at depth 1 for Qwen (talk
+  0.85 / 0.75 / 0.77 / 0.77).
+- So H2 holds: talk erases induced diversity as it erased the natural one. Shuffle is the variant where talk costs
+  least, on 20 targets per cell: not yet a finding.
+- Check: plain replays followup's (qwen3-4b) and main's (gemma3-4b) runs exactly (80/80 each, F23). Llama's do not
+  (0/80 identical; first completions share a median 133 characters, then drift: float16, as in F23) but the
+  outcomes agree: silenced −2.5 [−7.5, 0.0], talk +2.5 [−10.0, +15.0] points against followup.
+- Status: **open** (puzzles, H2).
+
+### F70. Shuffling the inventory every round frees Qwen3-4B's token-matched single agent from the loop, not Qwen3-8B's; Qwen3-8B's pooling stands
+- `renamed_made_shuffle` against renamed_made / renamed_made_share (same targets, notes, made-up names), shuffled −
+  not shuffled: the token-matched single agent (both notes, the team's tokens) qwen3-4b 60.0 → **87.5%** (+27.5
+  [+15.0, +42.5], 11/0, p = 0.001), qwen3-8b 55.0 → 65.0% (+10.0 [+2.5, +20.0], 4/0); one agent with 4 rounds
+  qwen3-4b +12.5 (9/4), qwen3-8b +2.5; the share team qwen3-4b 85.0 → 70.0% (−15.0 [−30.0, 0.0], 2/8, p = 0.11),
+  qwen3-8b 97.5 → 92.5%.
+- The loop is weakened, not broken: the token-matched agent's runs that stay unsolved still play ~1 distinct pair
+  (qwen3-4b 1.2, qwen3-8b 1.0), remakes stay at 92–97% of its steps, and most solves still come by step 4 (qwen3-4b
+  28 of 35, qwen3-8b 20 of 26). Shuffling rescues a few runs late and helps the first steps a little.
+- F66 revisited: share team − token-matched agent, both shuffled, qwen3-8b **+27.5 [+10.0, +45.0]** (13/2, p =
+  0.007): Qwen3-8B's pooling is not the loop breaking. Qwen3-4B's is gone: −17.5 [−35.0, 0.0] (3/10); its unshuffled
+  team (85%) only ties the shuffled agent (87.5%). So for Qwen3-4B, F66's 85 vs 60 was mostly the single agent's loop.
+- Status: **open**: why shuffling costs the qwen3-4b share team (−15, 2/8) is not looked at yet (logs).
+
+### F71. Puzzle calibration: the 768-token cap cuts the 3-category puzzles, Qwen solves the rest, and no size fits all four models
+- `puzzle_calibration` (6 silenced agents holding every clue, first answer, 20 puzzles per size). First answers cut
+  by `max_tokens` 768 before "Answer:" (`finish_reason: length`, a no-op turn; not counted by `truncation_events`,
+  which counts prompts cut to fit): 3×2 4–18%, 3×3 17–30%, 4×2 8–25%, **4×3 34–85%** (both Qwens 83–85%). Llama also
+  writes no "Answer:" in 7–15% of its uncut turns.
+- Share of agents right (no answer = wrong) / right among those that answered, 3×2, 3×3, 4×2, 4×3:
+  qwen3-4b 99/99, 69/91, 95/95, 24/61; qwen3-8b 97/97, 72/89, 82/82, 18/51; gemma3-4b 39/39, 17/29, 20/24, 2/8;
+  llama3.2-3b 18/20, 1/3, 5/5, 0/0 (chance 2.8%, 0.5%, 0.2%, 0.01%).
+- Agreement (share on the modal answer): Qwen 0.84–0.99 at every size, Gemma 0.46–0.58, Llama 0.27–0.31 at two
+  categories, as in WordCraft (F55).
+- So no size puts all four models at 30–60%: the two Qwens are at ceiling up to 4×2 and are cut at 4×3; Gemma and
+  Llama are below it everywhere but 3×2. The 3-category sizes must be measured again with a larger `max_tokens`
+  before choosing (the answered accuracy is biased: the cut turns are probably the harder ones). A single call at
+  4×3 takes 50–110 s on the rtx2080 for qwen3-4b, so `puzzle_main`'s `budget.wall_clock_s: 3600` would stop 3-round
+  runs at 4×3 with longer answers.
+- Status: **open**: decide the size (and the models) for `puzzle_main`.
