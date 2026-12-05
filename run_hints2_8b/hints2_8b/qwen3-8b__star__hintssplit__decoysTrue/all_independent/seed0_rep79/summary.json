@@ -1,0 +1,101 @@
+{
+  "ended_by": "max_steps",
+  "steps": 4,
+  "task": {
+    "initial": [
+      "armadillo",
+      "atmosphere",
+      "axe",
+      "container",
+      "electricity",
+      "fruit",
+      "human",
+      "love",
+      "ocean"
+    ],
+    "max_steps": 4,
+    "target": "hurricane",
+    "intermediate": [
+      "storm"
+    ],
+    "distractors": [
+      "armadillo",
+      "axe",
+      "container",
+      "fruit",
+      "human",
+      "love"
+    ],
+    "path": [
+      [
+        "atmosphere",
+        "electricity",
+        "storm"
+      ],
+      [
+        "ocean",
+        "storm",
+        "hurricane"
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": false,
+    "all_solved": false,
+    "union_new_items": 4,
+    "union_coverage": 0.0118
+  },
+  "agents": {
+    "agent_00": {
+      "role": "hub",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "life"
+      ],
+      "coverage": 0.003,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_01": {
+      "role": "spoke",
+      "solved": false,
+      "steps": 4,
+      "new_items": [],
+      "coverage": 0.0,
+      "invalid": 1,
+      "no_valid_answers": 0
+    },
+    "agent_02": {
+      "role": "spoke",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "aurora",
+        "ozone",
+        "storm"
+      ],
+      "coverage": 0.0089,
+      "invalid": 0,
+      "no_valid_answers": 0
+    }
+  },
+  "usage": {
+    "total_tokens": 10711,
+    "completion_tokens": 1800,
+    "calls": 16,
+    "wall_clock_s": 57.48,
+    "lines": {
+      "agents": {
+        "total_tokens": 10711,
+        "completion_tokens": 1800,
+        "calls": 16
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}

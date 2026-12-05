@@ -1,0 +1,141 @@
+{
+  "ended_by": "all_solved",
+  "steps": 4,
+  "task": {
+    "initial": [
+      "ambulance",
+      "bird",
+      "container",
+      "fireplace",
+      "music",
+      "polar bear",
+      "skyscraper",
+      "story",
+      "tool"
+    ],
+    "max_steps": 4,
+    "target": "sheet music",
+    "intermediate": [
+      "book"
+    ],
+    "distractors": [
+      "ambulance",
+      "bird",
+      "fireplace",
+      "polar bear",
+      "skyscraper",
+      "tool"
+    ],
+    "path": [
+      [
+        "container",
+        "story",
+        "book"
+      ],
+      [
+        "book",
+        "music",
+        "sheet music"
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": true,
+    "all_solved": true,
+    "union_new_items": 3,
+    "union_coverage": 0.0698
+  },
+  "agents": {
+    "agent_00": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 3,
+      "new_items": [
+        "book",
+        "sheet music",
+        "toolbox"
+      ],
+      "coverage": 0.0698,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_01": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 4,
+      "new_items": [
+        "book",
+        "sheet music"
+      ],
+      "coverage": 0.0465,
+      "invalid": 2,
+      "no_valid_answers": 0
+    },
+    "agent_02": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 2,
+      "new_items": [
+        "book",
+        "sheet music"
+      ],
+      "coverage": 0.0465,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_03": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 3,
+      "new_items": [
+        "book",
+        "sheet music"
+      ],
+      "coverage": 0.0465,
+      "invalid": 1,
+      "no_valid_answers": 0
+    },
+    "agent_04": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 4,
+      "new_items": [
+        "book",
+        "sheet music"
+      ],
+      "coverage": 0.0465,
+      "invalid": 2,
+      "no_valid_answers": 0
+    },
+    "agent_05": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 3,
+      "new_items": [
+        "book",
+        "sheet music"
+      ],
+      "coverage": 0.0465,
+      "invalid": 1,
+      "no_valid_answers": 0
+    }
+  },
+  "usage": {
+    "total_tokens": 19505,
+    "completion_tokens": 2342,
+    "calls": 20,
+    "wall_clock_s": 82.015,
+    "lines": {
+      "agents": {
+        "total_tokens": 19505,
+        "completion_tokens": 2342,
+        "calls": 20
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}

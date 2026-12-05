@@ -1,0 +1,79 @@
+{
+  "ended_by": "budget:total_tokens",
+  "steps": 46,
+  "task": {
+    "initial": [
+      "berok",
+      "fefudeb",
+      "kunis",
+      "kunokuf",
+      "neres",
+      "pafuvun",
+      "poranog",
+      "vupod",
+      "zipib"
+    ],
+    "max_steps": 240,
+    "target": "fepev",
+    "intermediate": [
+      "pugeg"
+    ],
+    "distractors": [
+      "fefudeb",
+      "kunokuf",
+      "neres",
+      "pafuvun",
+      "poranog",
+      "vupod"
+    ],
+    "path": [
+      [
+        "berok",
+        "kunis",
+        "pugeg"
+      ],
+      [
+        "pugeg",
+        "zipib",
+        "fepev"
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": false,
+    "all_solved": false,
+    "union_new_items": 1,
+    "union_coverage": 0.0385
+  },
+  "agents": {
+    "agent_00": {
+      "role": "agent",
+      "solved": false,
+      "steps": 46,
+      "new_items": [
+        "pugeg"
+      ],
+      "coverage": 0.0385,
+      "invalid": 0,
+      "no_valid_answers": 0
+    }
+  },
+  "usage": {
+    "total_tokens": 28298,
+    "completion_tokens": 4980,
+    "calls": 46,
+    "wall_clock_s": 180.401,
+    "lines": {
+      "agents": {
+        "total_tokens": 28298,
+        "completion_tokens": 4980,
+        "calls": 46
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}

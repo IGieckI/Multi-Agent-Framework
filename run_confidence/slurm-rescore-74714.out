@@ -1,0 +1,5 @@
+node=slurmng-n1 job=74714 model=gemma3-4b grids=runs/followup runs/hints2
+name, memory.total [MiB]
+NVIDIA L40, 46068 MiB
+gemma3-4b: google/gemma-3-4b-it on cuda:0 in torch.bfloat16
+gemma3-4b: 0 runs scored in 39 s

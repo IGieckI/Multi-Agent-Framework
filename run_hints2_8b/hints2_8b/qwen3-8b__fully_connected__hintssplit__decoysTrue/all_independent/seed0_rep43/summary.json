@@ -1,0 +1,136 @@
+{
+  "ended_by": "max_steps",
+  "steps": 4,
+  "task": {
+    "initial": [
+      "bird",
+      "fish",
+      "human",
+      "land",
+      "mountain range",
+      "sea",
+      "sun",
+      "surfer",
+      "sword"
+    ],
+    "max_steps": 4,
+    "target": "current",
+    "intermediate": [
+      "cold"
+    ],
+    "distractors": [
+      "bird",
+      "fish",
+      "land",
+      "sun",
+      "surfer",
+      "sword"
+    ],
+    "path": [
+      [
+        "human",
+        "mountain range",
+        "cold"
+      ],
+      [
+        "cold",
+        "sea",
+        "current"
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": false,
+    "all_solved": false,
+    "union_new_items": 8,
+    "union_coverage": 0.1333
+  },
+  "agents": {
+    "agent_00": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "continent"
+      ],
+      "coverage": 0.0167,
+      "invalid": 2,
+      "no_valid_answers": 0
+    },
+    "agent_01": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "idea"
+      ],
+      "coverage": 0.0167,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_02": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "sailor"
+      ],
+      "coverage": 0.0167,
+      "invalid": 1,
+      "no_valid_answers": 0
+    },
+    "agent_03": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "salt"
+      ],
+      "coverage": 0.0167,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_04": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "cold",
+        "skier"
+      ],
+      "coverage": 0.0333,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_05": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "family",
+        "love"
+      ],
+      "coverage": 0.0333,
+      "invalid": 0,
+      "no_valid_answers": 0
+    }
+  },
+  "usage": {
+    "total_tokens": 15066,
+    "completion_tokens": 2652,
+    "calls": 25,
+    "wall_clock_s": 87.159,
+    "lines": {
+      "agents": {
+        "total_tokens": 15066,
+        "completion_tokens": 2652,
+        "calls": 25
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "ended_by": "max_steps",
+  "steps": 4,
+  "task": {
+    "initial": [
+      "bobared",
+      "kigik",
+      "segis",
+      "sidugan",
+      "sovipit",
+      "sufik",
+      "zagor",
+      "zemiz",
+      "zezef"
+    ],
+    "max_steps": 4,
+    "target": "bevapes",
+    "intermediate": [
+      "rufipoz"
+    ],
+    "distractors": [
+      "bobared",
+      "segis",
+      "sidugan",
+      "sufik",
+      "zagor",
+      "zemiz"
+    ],
+    "path": [
+      [
+        "kigik",
+        "zezef",
+        "rufipoz"
+      ],
+      [
+        "rufipoz",
+        "sovipit",
+        "bevapes"
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": false,
+    "all_solved": false,
+    "union_new_items": 8,
+    "union_coverage": 0.0348
+  },
+  "agents": {
+    "agent_00": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "gakiv",
+        "nunup"
+      ],
+      "coverage": 0.0087,
+      "invalid": 1,
+      "no_valid_answers": 0
+    },
+    "agent_01": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "mivaniv",
+        "tirot"
+      ],
+      "coverage": 0.0087,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_02": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "fozis",
+        "tirot"
+      ],
+      "coverage": 0.0087,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_03": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "gupek",
+        "tirot"
+      ],
+      "coverage": 0.0087,
+      "invalid": 1,
+      "no_valid_answers": 0
+    },
+    "agent_04": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "sutab"
+      ],
+      "coverage": 0.0043,
+      "invalid": 1,
+      "no_valid_answers": 0
+    },
+    "agent_05": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "gofik"
+      ],
+      "coverage": 0.0043,
+      "invalid": 1,
+      "no_valid_answers": 0
+    }
+  },
+  "usage": {
+    "total_tokens": 14131,
+    "completion_tokens": 1229,
+    "calls": 26,
+    "wall_clock_s": 46.216,
+    "lines": {
+      "agents": {
+        "total_tokens": 14131,
+        "completion_tokens": 1229,
+        "calls": 26
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "ended_by": "budget:total_tokens",
+  "steps": 20,
+  "task": {
+    "initial": [
+      "bumob",
+      "fagor",
+      "feded",
+      "mebevor",
+      "nufevun",
+      "reviv",
+      "rigifis",
+      "rurop",
+      "zarot"
+    ],
+    "max_steps": 240,
+    "target": "mivug",
+    "intermediate": [
+      "mekasap"
+    ],
+    "distractors": [
+      "fagor",
+      "feded",
+      "mebevor",
+      "nufevun",
+      "rurop",
+      "zarot"
+    ],
+    "path": [
+      [
+        "reviv",
+        "bumob",
+        "mekasap"
+      ],
+      [
+        "rigifis",
+        "mekasap",
+        "mivug"
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": false,
+    "all_solved": false,
+    "union_new_items": 1,
+    "union_coverage": 0.0286
+  },
+  "agents": {
+    "agent_00": {
+      "role": "agent",
+      "solved": false,
+      "steps": 19,
+      "new_items": [
+        "mekasap"
+      ],
+      "coverage": 0.0286,
+      "invalid": 0,
+      "no_valid_answers": 0
+    }
+  },
+  "usage": {
+    "total_tokens": 11015,
+    "completion_tokens": 1488,
+    "calls": 19,
+    "wall_clock_s": 98.324,
+    "lines": {
+      "agents": {
+        "total_tokens": 11015,
+        "completion_tokens": 1488,
+        "calls": 19
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}

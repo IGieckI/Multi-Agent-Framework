@@ -1,0 +1,151 @@
+{
+  "ended_by": "all_solved",
+  "steps": 4,
+  "task": {
+    "initial": [
+      "animal",
+      "bread",
+      "grass",
+      "island",
+      "pressure",
+      "space",
+      "star",
+      "time",
+      "volcano"
+    ],
+    "max_steps": 4,
+    "target": "supernova",
+    "intermediate": [
+      "explosion"
+    ],
+    "distractors": [
+      "animal",
+      "bread",
+      "grass",
+      "island",
+      "space",
+      "time"
+    ],
+    "path": [
+      [
+        "pressure",
+        "volcano",
+        "explosion"
+      ],
+      [
+        "explosion",
+        "star",
+        "supernova"
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": true,
+    "all_solved": true,
+    "union_new_items": 4,
+    "union_coverage": 0.0164
+  },
+  "agents": {
+    "agent_00": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 4,
+      "new_items": [
+        "black hole",
+        "eruption",
+        "explosion",
+        "supernova"
+      ],
+      "coverage": 0.0164,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_01": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 4,
+      "new_items": [
+        "black hole",
+        "eruption",
+        "explosion",
+        "supernova"
+      ],
+      "coverage": 0.0164,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_02": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 4,
+      "new_items": [
+        "black hole",
+        "eruption",
+        "explosion",
+        "supernova"
+      ],
+      "coverage": 0.0164,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_03": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 4,
+      "new_items": [
+        "black hole",
+        "eruption",
+        "explosion",
+        "supernova"
+      ],
+      "coverage": 0.0164,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_04": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 2,
+      "new_items": [
+        "eruption",
+        "explosion",
+        "supernova"
+      ],
+      "coverage": 0.0123,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_05": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 4,
+      "new_items": [
+        "black hole",
+        "eruption",
+        "explosion",
+        "supernova"
+      ],
+      "coverage": 0.0164,
+      "invalid": 0,
+      "no_valid_answers": 0
+    }
+  },
+  "usage": {
+    "total_tokens": 21662,
+    "completion_tokens": 2649,
+    "calls": 22,
+    "wall_clock_s": 94.296,
+    "lines": {
+      "agents": {
+        "total_tokens": 21662,
+        "completion_tokens": 2649,
+        "calls": 22
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}

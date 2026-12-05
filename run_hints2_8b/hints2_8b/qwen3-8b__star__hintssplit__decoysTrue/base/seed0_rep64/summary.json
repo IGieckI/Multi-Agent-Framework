@@ -1,0 +1,105 @@
+{
+  "ended_by": "all_solved",
+  "steps": 4,
+  "task": {
+    "initial": [
+      "air",
+      "cat",
+      "donut",
+      "fabric",
+      "glass",
+      "motion",
+      "snow",
+      "steel",
+      "wire"
+    ],
+    "max_steps": 4,
+    "target": "armadillo",
+    "intermediate": [
+      "armor"
+    ],
+    "distractors": [
+      "air",
+      "donut",
+      "glass",
+      "motion",
+      "snow",
+      "wire"
+    ],
+    "path": [
+      [
+        "fabric",
+        "steel",
+        "armor"
+      ],
+      [
+        "armor",
+        "cat",
+        "armadillo"
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": true,
+    "all_solved": true,
+    "union_new_items": 3,
+    "union_coverage": 0.1364
+  },
+  "agents": {
+    "agent_00": {
+      "role": "hub",
+      "solved": true,
+      "steps": 2,
+      "new_items": [
+        "armadillo",
+        "armor"
+      ],
+      "coverage": 0.0909,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_01": {
+      "role": "spoke",
+      "solved": true,
+      "steps": 3,
+      "new_items": [
+        "armadillo",
+        "armor"
+      ],
+      "coverage": 0.0909,
+      "invalid": 1,
+      "no_valid_answers": 0
+    },
+    "agent_02": {
+      "role": "spoke",
+      "solved": true,
+      "steps": 4,
+      "new_items": [
+        "armadillo",
+        "armor",
+        "blizzard"
+      ],
+      "coverage": 0.1364,
+      "invalid": 0,
+      "no_valid_answers": 0
+    }
+  },
+  "usage": {
+    "total_tokens": 7726,
+    "completion_tokens": 1159,
+    "calls": 11,
+    "wall_clock_s": 39.997,
+    "lines": {
+      "agents": {
+        "total_tokens": 7726,
+        "completion_tokens": 1159,
+        "calls": 11
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}

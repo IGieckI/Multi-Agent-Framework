@@ -1,0 +1,108 @@
+{
+  "ended_by": "all_solved",
+  "steps": 4,
+  "task": {
+    "initial": [
+      "bacteria",
+      "fire",
+      "human",
+      "juice",
+      "land",
+      "life",
+      "snow",
+      "stream",
+      "swimming pool"
+    ],
+    "max_steps": 4,
+    "target": "beaver",
+    "intermediate": [
+      "animal"
+    ],
+    "distractors": [
+      "bacteria",
+      "fire",
+      "human",
+      "juice",
+      "snow",
+      "swimming pool"
+    ],
+    "path": [
+      [
+        "land",
+        "life",
+        "animal"
+      ],
+      [
+        "animal",
+        "stream",
+        "beaver"
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": true,
+    "all_solved": true,
+    "union_new_items": 4,
+    "union_coverage": 0.0078
+  },
+  "agents": {
+    "agent_00": {
+      "role": "hub",
+      "solved": true,
+      "steps": 3,
+      "new_items": [
+        "animal",
+        "beaver",
+        "soil"
+      ],
+      "coverage": 0.0059,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_01": {
+      "role": "spoke",
+      "solved": true,
+      "steps": 3,
+      "new_items": [
+        "animal",
+        "beaver",
+        "soil"
+      ],
+      "coverage": 0.0059,
+      "invalid": 1,
+      "no_valid_answers": 0
+    },
+    "agent_02": {
+      "role": "spoke",
+      "solved": true,
+      "steps": 4,
+      "new_items": [
+        "animal",
+        "beaver",
+        "horse",
+        "soil"
+      ],
+      "coverage": 0.0078,
+      "invalid": 1,
+      "no_valid_answers": 0
+    }
+  },
+  "usage": {
+    "total_tokens": 7090,
+    "completion_tokens": 890,
+    "calls": 10,
+    "wall_clock_s": 28.999,
+    "lines": {
+      "agents": {
+        "total_tokens": 7090,
+        "completion_tokens": 890,
+        "calls": 10
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}

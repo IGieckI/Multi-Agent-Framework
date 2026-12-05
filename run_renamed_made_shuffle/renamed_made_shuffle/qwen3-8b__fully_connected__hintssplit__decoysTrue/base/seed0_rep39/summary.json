@@ -1,0 +1,153 @@
+{
+  "ended_by": "all_solved",
+  "steps": 4,
+  "task": {
+    "initial": [
+      "gapak",
+      "kidib",
+      "kigem",
+      "metod",
+      "mubifez",
+      "pipaz",
+      "setoron",
+      "tazoros",
+      "zozep"
+    ],
+    "max_steps": 4,
+    "target": "teranov",
+    "intermediate": [
+      "sotar"
+    ],
+    "distractors": [
+      "gapak",
+      "kidib",
+      "kigem",
+      "metod",
+      "mubifez",
+      "tazoros"
+    ],
+    "path": [
+      [
+        "setoron",
+        "pipaz",
+        "sotar"
+      ],
+      [
+        "sotar",
+        "zozep",
+        "teranov"
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": true,
+    "all_solved": true,
+    "union_new_items": 9,
+    "union_coverage": 0.3
+  },
+  "agents": {
+    "agent_00": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 4,
+      "new_items": [
+        "dobus",
+        "nufef",
+        "sotar",
+        "tafanor",
+        "teranov"
+      ],
+      "coverage": 0.1667,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_01": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 4,
+      "new_items": [
+        "gorer",
+        "sotar",
+        "tafanor",
+        "teranov"
+      ],
+      "coverage": 0.1333,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_02": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 2,
+      "new_items": [
+        "sotar",
+        "tafanor",
+        "teranov"
+      ],
+      "coverage": 0.1,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_03": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 4,
+      "new_items": [
+        "nufef",
+        "sotar",
+        "tafanor",
+        "teranov"
+      ],
+      "coverage": 0.1333,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_04": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 4,
+      "new_items": [
+        "fanubav",
+        "sotar",
+        "tafanor",
+        "teranov",
+        "verugif"
+      ],
+      "coverage": 0.1667,
+      "invalid": 1,
+      "no_valid_answers": 0
+    },
+    "agent_05": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 3,
+      "new_items": [
+        "sotar",
+        "tafanor",
+        "teranov",
+        "vebogun"
+      ],
+      "coverage": 0.1333,
+      "invalid": 0,
+      "no_valid_answers": 0
+    }
+  },
+  "usage": {
+    "total_tokens": 28494,
+    "completion_tokens": 3708,
+    "calls": 23,
+    "wall_clock_s": 132.784,
+    "lines": {
+      "agents": {
+        "total_tokens": 28494,
+        "completion_tokens": 3708,
+        "calls": 23
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}

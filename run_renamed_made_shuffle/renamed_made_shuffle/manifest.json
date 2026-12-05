@@ -1,0 +1,2845 @@
+{
+  "experiment": "renamed_made_shuffle",
+  "grid": {
+    "name": "renamed_made_shuffle",
+    "base": {
+      "task": {
+        "name": "wordcraft",
+        "type": "targeted",
+        "max_steps": 4,
+        "repeat_consumes_step": true,
+        "prompts": "v2r",
+        "depth": 2,
+        "distractors": 6,
+        "notes": 2,
+        "allow_shortcuts": false,
+        "rename": true,
+        "mark_made": true,
+        "share_notes": true,
+        "shuffle_inventory": "turn"
+      },
+      "engine": {
+        "max_concurrency": 1,
+        "publish_on_no_op": true
+      },
+      "sampling": {
+        "temperature": 1.0
+      },
+      "context": {
+        "max_prompt_tokens": 6000,
+        "truncation": "oldest_first"
+      },
+      "retries": {
+        "max_parse_attempts": 3,
+        "max_attempts": 3
+      },
+      "budget": {
+        "wall_clock_s": 3600,
+        "show_matched_budget": true
+      }
+    },
+    "models": [
+      "qwen3-4b",
+      "qwen3-8b"
+    ],
+    "protocols": [
+      {
+        "name": "fully_connected",
+        "file": "configs/protocols/fully_connected.yaml",
+        "personas": {}
+      }
+    ],
+    "task": [
+      {
+        "hints": "split",
+        "decoys": true
+      }
+    ],
+    "versions": [
+      "base",
+      "one_agent",
+      "one_vs_multi_token"
+    ],
+    "replicates": 40,
+    "seed": 0,
+    "variants": []
+  },
+  "grid_sha256": "a462b9f5d478cd3fd2af9ee71e3ba375b4db6c488f5a74e892ec6b86d80fcc97",
+  "models": {
+    "qwen3-4b": {
+      "family": "qwen3",
+      "model": "Qwen/Qwen3-4B",
+      "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "parameters": 4022468096,
+      "link": "https://huggingface.co/Qwen/Qwen3-4B",
+      "gated": false,
+      "native_reasoning": true,
+      "sampling": {
+        "max_tokens": 256,
+        "reasoning": false,
+        "top_p": 1.0,
+        "top_k": 0
+      }
+    },
+    "qwen3-8b": {
+      "family": "qwen3",
+      "model": "Qwen/Qwen3-8B",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "parameters": 8190735360,
+      "link": "https://huggingface.co/Qwen/Qwen3-8B",
+      "gated": false,
+      "native_reasoning": true,
+      "sampling": {
+        "max_tokens": 256,
+        "reasoning": false,
+        "top_p": 1.0,
+        "top_k": 0
+      }
+    }
+  },
+  "teams": {},
+  "units": [
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep0",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 0,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep0",
+          "config_sha256": "82f816ead99cae78bec3f728c61f41f5b19f112357295a9c92354dfdcdc84e0d",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep0",
+          "config_sha256": "dca3c583df57424857d98eaf713fd2b26e4840bd57aee5f6a85ba321cea60d83",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep0",
+          "config_sha256": "c3f84d1024d1f7f5330bdcd91ad06c2f62e57e5fff6512e66bdbdb2e82d48cd3",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep1",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 1,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep1",
+          "config_sha256": "38f4758a5aac914d4e3e230dded4c4842793c8309dcbf28f62e149dbc8484099",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep1",
+          "config_sha256": "36b9e69e802495316c9f932bbbdcf31cb06b44da3197103b1399427e00ff337a",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep1",
+          "config_sha256": "0b04d97e8bc9b258ca1ba7dffc6f7df697d20c281496c278b7a0743d85b922a7",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep2",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 2,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep2",
+          "config_sha256": "e46ad26b08cbc039242039b58a34b482409cfb7d04f434dfe1ea473013d19659",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep2",
+          "config_sha256": "e12846c0f723263b9c903eda5252d205d3030e0c66631ca0af85d6444dc3f1bf",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep2",
+          "config_sha256": "29217fff5b3dbe3c8c63a3fd3fc323c9ea9d94b6dbaf8d99ff04dff407295f2c",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep3",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 3,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep3",
+          "config_sha256": "16c2d0c5ffc7ab895fa93f8d79cca3aa39773b9d19c51d8e66765d22e374a6fa",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep3",
+          "config_sha256": "d565d5a3b029634764e4338c9291ae15b967907a42f1a0c412e5bcdf808c0119",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep3",
+          "config_sha256": "f2ccb405fdaa47203ee58f63c5c3630ee50b5feb3f7a9b48b36fbd9db2119b92",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep4",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 4,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep4",
+          "config_sha256": "12434cc4717d59405700f7ec303acc0fef608c7e5bbf0a45a37466358d64103d",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep4",
+          "config_sha256": "a88fbee16b16e340de5ad09d5e38247275eb0db27fbbf1e8f446b921ee7b1186",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep4",
+          "config_sha256": "84a2ad652c1696a77abf0fec5a3cb9efa9a1cd8450adb9051fd83ab248a17dc4",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep5",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 5,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep5",
+          "config_sha256": "bab698e4c67138098968f1c863ee3d4cf9ea64986364514eda61ce9af1bb41ec",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep5",
+          "config_sha256": "080e73524544dbf2b2cc71b86cb61c220b026375355f0142f51f619bfb214df5",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep5",
+          "config_sha256": "aa93321e81900a9423c2281092c9570273b9d0cdec22716a351821e3eb6c5c80",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep6",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 6,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep6",
+          "config_sha256": "e9cf199eb3ad5cb5f3b7955ec425adb5d8f8465799dc629caa3768c70caec31f",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep6",
+          "config_sha256": "0d61676fd39e75e5bb89471514b65ca9d798016efcc4b5f92d0344ff0478392b",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep6",
+          "config_sha256": "d4e3933259fcc9971fe7effeb2e0e19072c2024f41e55b7c864c093ae2ed62b9",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep7",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 7,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep7",
+          "config_sha256": "5c28bdcb09d8892697dac03e73a9bb88138c7e3d589d1711ee3a46639dad7852",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep7",
+          "config_sha256": "9d325d826e64d96bec6bd751cdd73ef1158c5c4a23cc1ebad73a4865b27c457f",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep7",
+          "config_sha256": "b5add146db15554fc86ac34f508f0ae0bece461199e1086442c155642b79b2a1",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep8",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 8,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep8",
+          "config_sha256": "448b975abde3ac3fc99bb02127f0933c7d7c757876f84190dea8a55b8a981de5",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep8",
+          "config_sha256": "171f0a652ec5b068b4dd8b9b34c56bc766eaacea53cac6b0ff08debb3c5d3339",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep8",
+          "config_sha256": "61eda4d6d0f12bf43347148129d2bd53691cd79b687af902cbd56fba114a496e",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep9",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 9,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep9",
+          "config_sha256": "6a6b650f5045787e1f2b857317c890c6789a9f2eba8e2619ee5927f60fa56ddb",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep9",
+          "config_sha256": "30afa95ef475288009531628d7b183f8e90ecb8e5237b0876504ebbb414c8d44",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep9",
+          "config_sha256": "f74978374ce7d645746026b66fca3bca4d06737bd5a33ca7a3204c50cf618ef4",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep10",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 10,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep10",
+          "config_sha256": "f4c1b31375c01b5ef343ed4b418d1221141900c639010a8c452075dd2b6b1753",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep10",
+          "config_sha256": "0ca576c955aed04556a85a5de8372f54e8f8f110c3f4c9c8262ede98cdb515c3",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep10",
+          "config_sha256": "7cf4fe021256c4cc046a97dd8be0b1ccc76485c910e3ed344b760bfc4c6d9ad4",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep11",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 11,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep11",
+          "config_sha256": "4391d35f9941c311866839724e837f4ddda6f3311c3e11959cdf84e56d0a7078",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep11",
+          "config_sha256": "5b1a7fb7aa21619db5ed4798de302833cd523404ad100208c61550f2881a945d",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep11",
+          "config_sha256": "78c66928a87792819893124f30331a949da5a7a88c871e0c1f38348734ed24d6",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep12",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 12,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep12",
+          "config_sha256": "dfbf60bd1176918c2bcef59050170dcf9f0260b21638f6af7c64377245244541",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep12",
+          "config_sha256": "5a5c69b70db01a5a2ae106ff44d318355f47823a6d57398cb5c8efbb97dfdf08",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep12",
+          "config_sha256": "7206a3a2253f37ad7766817035d81ed6111cdf4f997312220f3a878a79b7d63b",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep13",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 13,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep13",
+          "config_sha256": "e2e8de3a00c75b9021a16a9fd3a2789a1bdf8faab143bf73e6ed62520e33846b",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep13",
+          "config_sha256": "693000834b00447888dc7f1b000a3f222145c89d2770b65ccc1416c5b04bedb2",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep13",
+          "config_sha256": "5e9b0c807bac39ba08d81920fda5dd6d40503128174d7e24483bb5c1c56c48d0",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep14",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 14,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep14",
+          "config_sha256": "939b8c4db0a0e553b9ce5b80d178bae5b315f2d4a36a0bd11b5521147265e90b",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep14",
+          "config_sha256": "59f3509bee1e0a31e042d5d5851a752204a6b8034c5d5018396fda145bf2f3ed",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep14",
+          "config_sha256": "cc072a07920615d16cceaf7b519e97df208af96b85d32b2a38f3849ac0c87eb8",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep15",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 15,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep15",
+          "config_sha256": "a75e9858f5fcdc797c98f897698f43a5c185c65f858e2e179c8d48bb2bc658ba",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep15",
+          "config_sha256": "b0a2a0406c3b0b864de67fd547de57a707a904d65428bcefc2d4a4667993698e",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep15",
+          "config_sha256": "7c85cc16910116a76026c578468cebd32f98e50da58ac00e56ffdaf2b882a670",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep16",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 16,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep16",
+          "config_sha256": "8db1af59cc8c47812b409e1a1a5fd6fb232125f06f2c55cb5ae46ea1cf9814f5",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep16",
+          "config_sha256": "0e501a1360a190f42ff7ddf0ca2dc821fe52a6d6faa3e8913d2c6b81075c7a2e",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep16",
+          "config_sha256": "44df4cbc2db6eb8de0303269a46e6e9848b04d28df857a3d9b1643a5cbfce824",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep17",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 17,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep17",
+          "config_sha256": "1fd1fb196c69228abb8265a3592a00e012a3a3370c3b18c5a7216d734f3e7854",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep17",
+          "config_sha256": "18fb5dc11dd2d8aeba881a81777476614622f83ed83d347947efedba089f12ac",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep17",
+          "config_sha256": "210db86260a8daf2c0cd9a8a8e1356edb7b2677d6d45824654367a3f56e17753",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep18",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 18,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep18",
+          "config_sha256": "cb20707af1bd76da2b82b80ac9556e5a7dc641912f83b32e3383a3eb52a52afa",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep18",
+          "config_sha256": "22482f464550a0e9c7b634c3a3e76a80aae29bdef761a1daa222ed045bb14d96",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep18",
+          "config_sha256": "5ed527b4729bb7d76891b14d1cd593de0494fbd37ab84279d4e1651abdb63797",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep19",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 19,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep19",
+          "config_sha256": "b8e5f49c2f39da87088ec5dfbef38344caf447d6b5925342d405b45ab1b35916",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep19",
+          "config_sha256": "a4ac96f9f1431a84601cd943cd691a3cf40786ab61c9fe3a1e9633f54a0050e4",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep19",
+          "config_sha256": "db058b36a1c6bcb8d0a195f431326482dc7d961f8f656063b20c07d6162683d1",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep20",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 20,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep20",
+          "config_sha256": "c73fcc78618c182c64693f2160e192cd88df28be88950c831b7e2a857eb71c42",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep20",
+          "config_sha256": "d4a00af4bfb84cf7392c7313aeb9de9865c5f363b18d0115c54b324acea6e68e",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep20",
+          "config_sha256": "ff69e0aee9d6b0fb9680d40a80c3eb31b8ee135e5395e96b128d87dd4381e4cc",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep21",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 21,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep21",
+          "config_sha256": "3ae198ee27293aed94725630cd708c295fd96a5c9a949db56c6c16d9ae282b22",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep21",
+          "config_sha256": "3ee3a6e3f36125807049d53997b91477a6fbde9f4818c91a758995c746a1b9bf",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep21",
+          "config_sha256": "ac6be25b42ca6af84d1cc9e65e6fae879fdb605594a0b0024ae93d9bc6a3eedb",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep22",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 22,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep22",
+          "config_sha256": "37cdb59787f93f9238c4a0f52446a64f04b2deba52b62db897af2a331148d054",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep22",
+          "config_sha256": "9eeb55a4949397311da8bf46c8df6399f265c77baf4fa08eadcdbaaf23cdc1db",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep22",
+          "config_sha256": "01231d9fc12ee012a74986077fbe7ac55c71e65792a2cb99517ee125c35b6f8b",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep23",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 23,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep23",
+          "config_sha256": "a9b4f2cc85a6f813b461b58cd51942c41541c37f2d397b9158bb1ab7ae1b1c62",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep23",
+          "config_sha256": "749186435dc1c28f4bdc7db97ce4dc2a0d923fd8d7e22af5421edd533553de3c",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep23",
+          "config_sha256": "d8afcd82b9572efe3359097e70fd9f402548738d31d47955aa1e8f0c1f7b5a9a",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep24",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 24,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep24",
+          "config_sha256": "89f5570fe5191cca5c1e4a9639aa43da276063cf4e106c0e9ff551afd058b54d",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep24",
+          "config_sha256": "ef825ead8f346c4b72ab0c625a0a6895fff1a9b57b8a64482c2003f6947d9ead",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep24",
+          "config_sha256": "cc5993a16e15188b785f4d1c5c7a6556517e7218d4adaade005ebbe71fa128a6",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep25",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 25,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep25",
+          "config_sha256": "575c1783d1cd841d8c638e718b96186649754f0f8bcacada87058d1cf3d1285e",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep25",
+          "config_sha256": "faae33641b0efbd453e5f971243be99da4f54d88010fac0fa403a59537b618d3",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep25",
+          "config_sha256": "8fa52bb02776a7c68c2a4feaa2085d416552c2eff4477f3c125dc5e52370adaa",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep26",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 26,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep26",
+          "config_sha256": "a0abc830fad8f87601bb11739ebb4a0857f0315b67158db249aaf0ea5980a86c",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep26",
+          "config_sha256": "2368ac39b657c34e38dbb4e673ba9dc693345371b546032f92a0fe06ee6535d3",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep26",
+          "config_sha256": "3c2b964d8c9289ad5ab22c236f39d5bc4272c000f4d80752daa827bd0d1cdbdb",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep27",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 27,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep27",
+          "config_sha256": "7c5c9a538c2d6646c01cccd6b8d2e53de62d7dc927497819084998848104f409",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep27",
+          "config_sha256": "680bf446694e730b9fefc4e66e0b4f352da9e8ed2874f0c1ffb531ca71b8c66d",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep27",
+          "config_sha256": "b5f77e3fe74fd7adabb854c7967a01af599b44e64da9c73a8769df924c5f25da",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep28",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 28,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep28",
+          "config_sha256": "89dece2928fb7d9e26e2dee1899cb8cb1f8f7475db0dfc32c587f4a19b4e8ddc",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep28",
+          "config_sha256": "4f40794aadf6206eba683528beb866272483690fbe3e394c747c022e5463b1d1",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep28",
+          "config_sha256": "ce02d7cf1c221838d6fc18bd6afece7e303afa9224c35423baf4ff8557c9aeba",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep29",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 29,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep29",
+          "config_sha256": "0643fd811e6630839be9ac5f8664d270e23eb7ead2aa293a613d32fe7a9fe0fb",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep29",
+          "config_sha256": "a5448cf7a2086257401069bde63eda12eb1097265a591b0afc7838073328f9ab",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep29",
+          "config_sha256": "27c1eac1d13d0bf0dc6f9a6229d16a733fd6328a652611e0927d2254449fc312",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep30",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 30,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep30",
+          "config_sha256": "619a05b5035d0c06c330e5ddaef374b465719f3470d880a6878720f1e083fb5b",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep30",
+          "config_sha256": "9a6385c193a735d43f20bdc9e9e8645a9d8c8d677a606eeabfe8e6290a91e92f",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep30",
+          "config_sha256": "4a72e135455ef92109ccfc69497aa391364c0c6e0ba495042cb17b72a342b35b",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep31",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 31,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep31",
+          "config_sha256": "506015168563cd94a178ab78b6a8222bec50440648e9aab90b9cf4366372d86b",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep31",
+          "config_sha256": "e0b1cef5646429f25ca774ddd9da2b21fa445a08bfeb4420a9836d1b5db1b488",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep31",
+          "config_sha256": "b8748cce1437dd9c6d217ae631292b2bbd57e9c1c262136ffe13f3f61e1c6e80",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep32",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 32,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep32",
+          "config_sha256": "dc336e8905a90e959db324447503d74756e8f48adaa3bb82ef1af96e945fccf6",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep32",
+          "config_sha256": "1743d0eae27b011d2a89fb9338879daa06979b7000324ecab922848f80ebaf18",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep32",
+          "config_sha256": "b7427fc2443a69eeee787eed27470762bd754c7581e1af4d347b84a509d0c5b2",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep33",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 33,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep33",
+          "config_sha256": "4ad2f52dd09fea7ff996fb7997c25c403964f077f26fe19c2dbbf013ebe31cf6",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep33",
+          "config_sha256": "7d6b3a40fec1824320ea5f409efbbe66ce694111513d641bb58daf677a54ee54",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep33",
+          "config_sha256": "275cca0191c22d0166987c4d8ec8ce34d5891e6f37432901ab39cb553b2453f0",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep34",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 34,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep34",
+          "config_sha256": "35be31f4c6a294268d7b803bda57e78c84887cee8e0843d3f98f453dba1600db",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep34",
+          "config_sha256": "21ce274e37149c8f2683bba89e781cde818bf247e58ea1a2e8653753f942f4e8",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep34",
+          "config_sha256": "c15f8a0699cf384a13a108c93cb8628c8e567a4d0d35fc56aec101ca6668b18d",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep35",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 35,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep35",
+          "config_sha256": "53643d84790c148f233cfdb84270dbde0032d9a4f43695ed232c931d55b9d284",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep35",
+          "config_sha256": "652e46bef8d138c255616cf5aa7e330c01c4c5c31072f8ff1a80ce26cb87563c",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep35",
+          "config_sha256": "02620aff1d3ba1b924a89f2ec6bb5e3f6e1b2f2eb6dc8f4ad9374ac84d400f4e",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep36",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 36,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep36",
+          "config_sha256": "97106f07b0c514ac7c38b322700b2a9f7b964bad5e69afc96c5d96f38e065078",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep36",
+          "config_sha256": "bc9dbf65824b592c0a88fd6ee8cd9588dda48eaf5184b175aa1a89a43542e9cd",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep36",
+          "config_sha256": "7a53db3cee70c21b9c8181293f9aa39d70a79b56f2cbb8ff63d7463e238c60f8",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep37",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 37,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep37",
+          "config_sha256": "c896aaa9d801bce4e2164960039d07ff6b342235897431641df850683be97ebe",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep37",
+          "config_sha256": "1ab1399988e666419e9e2e734d68bd23cc1e88d086cf0590ffde911c30e3f956",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep37",
+          "config_sha256": "6f460e7790e8150b8828e838612c9a674a3f4fba8651e02bb9c25d9fd404bedd",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep38",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 38,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep38",
+          "config_sha256": "b0895bb725e900e09655762e2be887331a43edda28aebea33e6a85d9dfe1a91b",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep38",
+          "config_sha256": "65067031c3b3307e2efbf5a9af171efbdbd3319f7d1c1ebd927f90bd29b474fb",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep38",
+          "config_sha256": "4131fdb1d13d73290b64fbbee8e18a5b72c9a96706320f8b92edbc96769376ed",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep39",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 39,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep39",
+          "config_sha256": "c1d0eba5e13bb180762147e5381a1c029e39851678051bcd724dd2ace4ad3f94",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep39",
+          "config_sha256": "ae3e6a1256961c053a043734c6a5868d32a285bf21a99899919148bdf4001ac9",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep39",
+          "config_sha256": "7b0605586c7d2c22244535ccd892d80cd566af6a06e3f28e9901c4c0f5a8e3cf",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep0",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 0,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep0",
+          "config_sha256": "e5fcccf33aa41e49a7e5b7142b3a821c1403129745cfdacbfc6b49d931ddfc3f",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep0",
+          "config_sha256": "09c8bd34f795c8e69178d4829e8eb8f9e012b20410376290b43f1cd708447360",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep0",
+          "config_sha256": "dd01245a26152a5d9461d00839276b2aa57fac8c27967d992c2f02b7489432e5",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep1",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 1,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep1",
+          "config_sha256": "53cad6a66c21eae3ae78e2bf342dd3d8ebfb30b589675707339a4a9e3e619bda",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep1",
+          "config_sha256": "348976676b48ab64015543a9ebcb01af54566c5ba4b4f95ae4a64d704a6139d5",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep1",
+          "config_sha256": "1d0c7757850b3b3ff3f9c54da4dc3bb7bebee7270decd9bca8c58cfc872bacd5",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep2",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 2,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep2",
+          "config_sha256": "eca88674c8827b7c3fda86d956d84983c24d3224723fff5759c732946079d6b4",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep2",
+          "config_sha256": "955c372d0b5be4f3ed5057b91e1e175a1d3851518f917613521cf0fa401ea871",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep2",
+          "config_sha256": "1dd7c41f937ff5dc9d3a0bd36f44a4f519bb86c6958b7cea0b6602c857c55cf1",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep3",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 3,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep3",
+          "config_sha256": "bc58b33a1de90174f1e3909b05f46ead01771c44954e5a52e005884f6540fc91",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep3",
+          "config_sha256": "f6b95e8435d85ee294a8a00bfc91bc0c3de4b786fba686b5e6203e77d3db309a",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep3",
+          "config_sha256": "4c8850606950b91a338f830946d16e9593aa31ae35f0941bce094a6b0162c499",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep4",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 4,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep4",
+          "config_sha256": "6bc7270026cf552307de98beb68aff44626f194cd1d564358f47391e1ac95e9d",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep4",
+          "config_sha256": "5a44948685f32930bf1f43f5a339e408cb98ed9ee3776c908803472f09a9d820",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep4",
+          "config_sha256": "627142fc01ae8a340792f4d648eb462629056fa8e61cde511b1d0fe8ab998481",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep5",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 5,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep5",
+          "config_sha256": "e196104e3af182738ddfa28459cad474bd0c7508dd0ceed423bdb01ed3a0c1a5",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep5",
+          "config_sha256": "8fdf196f8627f5fc26247af802fbb5c0f5de780229bbc229bd12dee15873592b",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep5",
+          "config_sha256": "b314063031a5acc6d12639f229480656c62c69dc5da352de9e2921c1f6219d6b",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep6",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 6,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep6",
+          "config_sha256": "a6651a4c43165cf04621b19ff2793e930463869d3a14ba6a9ce45fd904b42359",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep6",
+          "config_sha256": "58396d86093303f8a171bd40fcf1cce240e2ba13d711f8eef0237cc202ec0a8f",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep6",
+          "config_sha256": "0a5b239b9705c25e4884d0a1656babfe869f9c2549bbfa7f2df733d3ed68b198",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep7",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 7,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep7",
+          "config_sha256": "98bfb6721b03d348994a63b822124ffd0ee7c1c1ec0186c34464273cc6b25287",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep7",
+          "config_sha256": "3ec3c104ed90b1db45b2e6c68dfe50fc9eacd88d1b3969e95b02ec912b8b1dc7",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep7",
+          "config_sha256": "657e3a7e79389ad5fefb061e1984dc4b3a3ab3e119a8b39ae1dccd06203900a0",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep8",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 8,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep8",
+          "config_sha256": "a47d124e91a4d1ec762d46f11a1bded33d3e0238bb2385a47798016e3f9499d7",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep8",
+          "config_sha256": "dd7f21861d73e8876b99c4136a5f87f0597bdc7810d49eecc841d6735ea70641",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep8",
+          "config_sha256": "aebc37833c361177f4ec7e46a5e4a44e696a4943d1240318b83c3f2c1090ce5d",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep9",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 9,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep9",
+          "config_sha256": "8c9b06ca0674da078e05aa2d734f3c6875b6045969b5efc35cd87149e7ea4301",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep9",
+          "config_sha256": "6bed520905074752ecbe119982f5449eb2ddda5031b9a3f38db9782207e04c55",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep9",
+          "config_sha256": "a4a82a4a34f5ad233b1a74d36f84c97b080c873bfec6284b3580cc78d1c43a4d",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep10",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 10,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep10",
+          "config_sha256": "6a491d16942d6118b558ccf4ac9d5c590cfed4a74ce725d56911ff72e9b07b80",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep10",
+          "config_sha256": "0b1c23812143a6c9bb2b84fe066d6edd86999de53a30cccf6aaca5aef4ab548c",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep10",
+          "config_sha256": "fcce7b83517033620b2738e3a26187446b4ba07a0ab6abf62a4756271289345f",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep11",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 11,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep11",
+          "config_sha256": "0c169d47ac678f0fa693236bf286e3bf127a6ee7a0a08a8b00337e929567b8d0",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep11",
+          "config_sha256": "8d0d3494a68d89dbd426402d1a4c98a2817672552fd0f7e8cb7e536e17d124c3",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep11",
+          "config_sha256": "a30252c4159cdcbb15cf3e33d398ffce0d9878a176ca5469d88d468ad0352d4a",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep12",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 12,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep12",
+          "config_sha256": "1048eeec1ad68b62cb1dfd9e930f514a5b2d3e83dafebb5e0d82059e874fab46",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep12",
+          "config_sha256": "b9bad38e4832a022039ef5ab72baa01ec2d6cf88f3dc5f587e230f2176574370",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep12",
+          "config_sha256": "20537fe3d10974d5e9c8af82024f61a022285451273923e3183507e8dc0f3b9e",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep13",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 13,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep13",
+          "config_sha256": "0cdfabff8e87e2be7597bd249b19641c56a617a8e37eaea3a5fa82d92a3d98b0",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep13",
+          "config_sha256": "d3d7e756efeaec141085bcbfa5e80fc1d2953a3faeb81858461610620ad3bd7d",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep13",
+          "config_sha256": "16dde8e0558e3dc2c86073f50eebf6912f4c828f181de9cc2e9562570b1c7666",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep14",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 14,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep14",
+          "config_sha256": "d32ec8b288f337f91b7029620a4ba2cb9049967cb49da7c9d2609620fed09465",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep14",
+          "config_sha256": "fe659f7bf7340bc5e1ae9f4bfbde0440a9cb14710d281c10ce79806229f5671c",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep14",
+          "config_sha256": "b5df3db801e2331f99c285ffc9d2d82c884eca8860603a1d8f10e02a9a0effd8",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep15",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 15,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep15",
+          "config_sha256": "cb08e0c6e08d42f3627da8f8be9d804ea7f4502738ac9cdc62d2ed2e8e1fb7d1",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep15",
+          "config_sha256": "e4143390dc23c4f9690e11af0b43671af1ff6c9010946384eaa7fdef2fc28aaf",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep15",
+          "config_sha256": "8bb6f549683755ca72813f90ae1c3d377052b19953372b8a5ad77d3260f22939",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep16",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 16,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep16",
+          "config_sha256": "068c248e438dbc00d59b75920e89100f98c6440077e1602bd890fab052cbe46c",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep16",
+          "config_sha256": "014ea78f4fec723b3125aedfbd352d8d496cf75ec3f1539d541a488ff19dea8e",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep16",
+          "config_sha256": "9ea7f865a883e8770044fcb9542a9738a8ab9ccf7f2814c2081c1db4931137f2",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep17",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 17,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep17",
+          "config_sha256": "4a331f1b05764c45a7a54341cfcce084c02ba443c7c992576e3506d86e4e289c",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep17",
+          "config_sha256": "ba6de72c09f3fa5187b1d91ef1fb6d16d9b2f300b88cb8059c083a4b24085b33",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep17",
+          "config_sha256": "9b56b2851e29a2d429f7443545aeee0fe60f74631fbf24c01a64a7db91a3bdb7",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep18",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 18,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep18",
+          "config_sha256": "cd47583b6c066749aa9ba8c7678e93d5684c13e52dad46afdf72ece8c0f908d2",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep18",
+          "config_sha256": "ed8b0b17e6e793d9f42b28b7b8e86f5fa5f7561c1f763d67a8844c659096b341",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep18",
+          "config_sha256": "8635cde1734ac897aa95cbad003171df25be84f15985c88c49e5a7f5fd42c0e6",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep19",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 19,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep19",
+          "config_sha256": "5fe61e115b80f5dd801dbbe54878eb31940d4ed3aeef5f3631f043a71db53a42",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep19",
+          "config_sha256": "fcd8ffb83238b46c8f8d0c48c146e25e445bccc6125e9602f5f3ac5e5128320e",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep19",
+          "config_sha256": "7608aea62878bf24a369eb1e3313cae1dfa1e5dcfc1c409d9a775b431aa8241c",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep20",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 20,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep20",
+          "config_sha256": "027ae89acf730e1c0570f5e03521cc5cab576727dfffeec732efab961f9a127d",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep20",
+          "config_sha256": "6e833f8c6d9555e89b2f29f49562511a231a35a287d1a9cd758cf44dd16dd710",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep20",
+          "config_sha256": "9a6f9e48d209c2411f0ef31dbbcb6074005b28f2d8877ea2b401f13dc76ebc4b",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep21",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 21,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep21",
+          "config_sha256": "848a90739d5c34d00c0f83fbae03fbb914e81a86f16062e2c02f00fc520f0020",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep21",
+          "config_sha256": "1e3041c40420e047d780ab9ef595423c9fd6cf6d62ab63fbda3b32c44eea9ea7",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep21",
+          "config_sha256": "1c1893f44a8ca75f83909f5bb18401ce98ae5d7f3202a2c5ed3b53ee8fae7f52",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep22",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 22,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep22",
+          "config_sha256": "3a79b01ca8ec3a68d656c108b3d3471f2a67e5a82a0a91695ae462e2456f9207",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep22",
+          "config_sha256": "45c2a7bd42ad9278c4456fb348c0f8432272801650792097aa5d39b466c6e16a",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep22",
+          "config_sha256": "7a1b59bf3201f82f8b5ea8565e5a86c2fe85a633bd9d05ad0b476fdde3527f4b",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep23",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 23,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep23",
+          "config_sha256": "f6d790ae5e2c260bc40a279830293ebec8cd0c0700d474449cc44649f00fa834",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep23",
+          "config_sha256": "e5d17993c67da5af19cabef78aee3f58737f588c351ebd94122d0b21eb21b139",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep23",
+          "config_sha256": "0a626436a82864af7ed374ba73fc0173e2c65192fa104a4d13991edb160187f3",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep24",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 24,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep24",
+          "config_sha256": "9c2a6460a651a71e22fc73c6734c658fbac1dfedabea40903f87a65549900473",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep24",
+          "config_sha256": "c04b195e2eb6660d2f512010a6926bd6f46e4539ac26f827a2838bb2f9ebd577",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep24",
+          "config_sha256": "fa27d89776b43e5b5e144ac950e326253affd3e6ef667a2a319b38d63398fd18",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep25",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 25,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep25",
+          "config_sha256": "6d54136de91b7ad1d0bd4f224ef344aa33dc5bc49e7b175bcaad6959ff697549",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep25",
+          "config_sha256": "c18ab9cb143fee5ead4d9fa05dc1b14e6363e5ccf50ab77f97c0a9f94d6a2f58",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep25",
+          "config_sha256": "a79d419f6340b48a11b1b76713c4fcb33cc85cfe2b839cf538c49cad0089764a",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep26",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 26,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep26",
+          "config_sha256": "0f5cdc7d7f5ff4c6f5e4681736abf090e30677299b11700253f1ee9437cb8ca0",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep26",
+          "config_sha256": "45c59c9a36a06e6ce7c1e71390de8e5c91a6cdde60d252d4f83eb53cf0074e68",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep26",
+          "config_sha256": "1a206882302e6d1f234a664416ab021732cbfd6b21f3e9a1c217d6daeda1f89e",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep27",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 27,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep27",
+          "config_sha256": "feeb5c6430ad6312a5d1c8aede31c3896571bcfdd9c7af7b77d12cdcd32f9504",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep27",
+          "config_sha256": "7df8c15caeeb3f4cb3652ce3c5e62cde39cc33ec7d19e00f35909d904c027085",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep27",
+          "config_sha256": "ad7a3c3fca19ebc3f4d8973f69f6c2151ed08758eb6fa3efcbd08301854df0ba",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep28",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 28,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep28",
+          "config_sha256": "4a19163d5f7dc5666a207a9e22fc8612f2906618dd80e0fe65b44c42841e8bfd",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep28",
+          "config_sha256": "7a5b4daa7885a1c8999b32a4166814b2bc19a5b704b799b7cd7a7dcff54e3d5e",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep28",
+          "config_sha256": "439d115123eccd28a010fb61c76fa429cb2c9fd5fe6811ac80542125f192eea5",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep29",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 29,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep29",
+          "config_sha256": "45e2eaf5efbbd67160788f815e408c8f03933715f194954038145d0afe3278d4",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep29",
+          "config_sha256": "32b85443ae8de22b6361aebb3bdf0da14dae80bffb11abf8216c6ee5f7bbcb57",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep29",
+          "config_sha256": "3ee6511c20c2ba023db41b51642feab87160065aa71c26cbb7730a6e847321e7",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep30",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 30,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep30",
+          "config_sha256": "5a8fda5628b7d0ecda5415a02b3d5462a41e4bcbdcf1a9a934dbeb410be529d9",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep30",
+          "config_sha256": "e410c16b5a1c1ec4723277efe697ab5abe24229ac1b65b9b1655fa3685330205",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep30",
+          "config_sha256": "af2a1bb0357d16271cc6025bf20d8cddbe878a6d0a3452b3df74ab61e7c1483a",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep31",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 31,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep31",
+          "config_sha256": "76a31fc107812962640f0bd955a2cd1824ba1fef8bde5f1efe73e1b9e6bbf0fb",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep31",
+          "config_sha256": "080b08166f86e7fa7b4e98ef550a2865f2fff9d6b4316be99ef4ef6e6882f616",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep31",
+          "config_sha256": "0f20b02c359f3aeb7a53b384607d848f46e6f0971a7de1e97c9d3cbd86adcc2d",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep32",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 32,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep32",
+          "config_sha256": "50109acb6cf0028b15a26319698546170f798bfd8f37b721e121357ba01cf60a",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep32",
+          "config_sha256": "2a3da62065223d38cba34741f6cf68386f0f7b447f810876fc58f873e4cfbe2a",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep32",
+          "config_sha256": "962a2b9f8307588e9f6cd9b236c60f6f074440776f385395356ddc27b50af17f",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep33",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 33,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep33",
+          "config_sha256": "d1e10ae53780776dc0b685daa07b9bfb7e1c8e13b1f500ebefcb02ca6ce721cf",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep33",
+          "config_sha256": "b33a2e74b14728fcfb72ed591af46f38058cf7eacf35ce9f6019f05e178e2898",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep33",
+          "config_sha256": "8980a9c309604583f04c04f784ec17fb1067ec009c5a5aeed36c1675d048aaf6",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep34",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 34,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep34",
+          "config_sha256": "87d5b49c7d734c586be20a76e70220a107217026efb37360d733ff478753efef",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep34",
+          "config_sha256": "6dee16e6033f31eba2ad0767379256273a7186ef6e30c93685cc4c9a2204c11b",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep34",
+          "config_sha256": "d6a8720c08f1cafafc6ebc8b436f5cfb2a21c461c8511dd9ca996b49988bfe62",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep35",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 35,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep35",
+          "config_sha256": "9c5f53a2341cedb05e4e4f44f8e604fe49b23f5ffe9be08f31801af92c944b71",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep35",
+          "config_sha256": "6a6ea3271e1205852dfeb42c8dd82529b2dccf19fb4623d51b35684e5f21b90b",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep35",
+          "config_sha256": "2e29257e803119ce9269020d13df76a09095106dbae5d722b1faca17ed6482d3",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep36",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 36,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep36",
+          "config_sha256": "4dabfbe53726ee2049c68fb29ec28062f754eb17586f976644b8319f61ad0004",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep36",
+          "config_sha256": "b9f11d67fd54b60f425de95a0ac37932d7f014390279887275190f52e0decfec",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep36",
+          "config_sha256": "006cb4b61bf8962088aa64b65cc2d1b60838faf2abfcabbb9a89fc57e069aaa6",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep37",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 37,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep37",
+          "config_sha256": "8711a4190b855f9108fcbdd7c4a8494ddc07d6f88546772cc53082129933e93f",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep37",
+          "config_sha256": "590ec28418ac5da8460b4df186f3049d10153e84e201a5b8ec3a03a11bb86c99",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep37",
+          "config_sha256": "0e2b29ffd565692d932ba403ea19c153e15567885bf533265d5f3585ae52f678",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep38",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 38,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep38",
+          "config_sha256": "4af7d66328d9ecf3ffc804f4069e98c9c8fb304c090f93bdda36e4f2e0c2d71d",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep38",
+          "config_sha256": "26d490192a40910fcdd0bc682741253872e766fa3723e00019ff3029451afa02",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep38",
+          "config_sha256": "f412dfcbf409db92abaa9b1fbc6d85ed11d9cb4ab9b9208974d7f8bf3c33db3f",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep39",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 39,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/renamed_made_shuffle/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep39",
+          "config_sha256": "51674bdacaf352fb3dfb218b66885bda01b4a1e63a27891b26a7dfbc0dbc37a0",
+          "same_as": null
+        },
+        {
+          "version": "one_agent",
+          "dir": "seed0_rep39",
+          "config_sha256": "7f51b33ee4192d25d2a36732f06ff24bca7c9f98015ffdb9f63bf63c8154318c",
+          "same_as": null
+        },
+        {
+          "version": "one_vs_multi_token",
+          "dir": "seed0_rep39",
+          "config_sha256": "106da345afe60a9714aac7dd29f9be5551df29a16f8c6e210751352c4660f6fc",
+          "same_as": null
+        }
+      ]
+    }
+  ],
+  "created_at": "2026-12-01T19:06:33",
+  "environment": {
+    "git": {
+      "commit": "776e84b15c05f8cac421c990b015dfe5b087760e",
+      "dirty": false
+    },
+    "python": "3.11.18",
+    "platform": "Linux-6.12.113+deb13-amd64-x86_64-with-glibc2.41",
+    "libraries": {
+      "torch": "2.11.0+cu128",
+      "transformers": "5.22.0",
+      "accelerate": "1.15.0",
+      "sentence-transformers": "6.2.0",
+      "numpy": "2.4.6",
+      "pydantic": "2.14.2"
+    },
+    "hardware": {
+      "torch_loaded": false,
+      "cuda": null,
+      "gpus": []
+    }
+  }
+}

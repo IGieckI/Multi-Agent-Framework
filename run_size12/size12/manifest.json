@@ -1,0 +1,2773 @@
+{
+  "experiment": "size12",
+  "grid": {
+    "name": "size12",
+    "base": {
+      "task": {
+        "name": "wordcraft",
+        "type": "targeted",
+        "max_steps": 4,
+        "repeat_consumes_step": true,
+        "prompts": "v2"
+      },
+      "engine": {
+        "max_concurrency": 1,
+        "log_confidence": true
+      },
+      "sampling": {
+        "temperature": 1.0
+      },
+      "context": {
+        "max_prompt_tokens": 6000,
+        "truncation": "oldest_first"
+      },
+      "retries": {
+        "max_parse_attempts": 3,
+        "max_attempts": 3
+      },
+      "budget": {
+        "wall_clock_s": 3600
+      }
+    },
+    "models": [
+      "qwen3-4b",
+      "llama3.2-3b",
+      "gemma3-4b"
+    ],
+    "protocols": [
+      {
+        "name": "fully_connected12",
+        "file": "configs/protocols/fully_connected12.yaml",
+        "personas": {}
+      }
+    ],
+    "task": [
+      {
+        "depth": 1,
+        "distractors": 3
+      },
+      {
+        "depth": 2,
+        "distractors": 0
+      }
+    ],
+    "versions": [
+      "all_independent"
+    ],
+    "replicates": 20,
+    "seed": 0
+  },
+  "grid_sha256": "4de75e1e77a819abed93880f98746d99ba87b561717001e6a5d36b355258eec7",
+  "models": {
+    "qwen3-4b": {
+      "family": "qwen3",
+      "model": "Qwen/Qwen3-4B",
+      "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "parameters": 4022468096,
+      "link": "https://huggingface.co/Qwen/Qwen3-4B",
+      "gated": false,
+      "native_reasoning": true,
+      "sampling": {
+        "max_tokens": 256,
+        "reasoning": false,
+        "top_p": 1.0,
+        "top_k": 0
+      }
+    },
+    "llama3.2-3b": {
+      "family": "llama3.2",
+      "model": "meta-llama/Llama-3.2-3B-Instruct",
+      "revision": "0cb88a4f764b7a12671c53f0838cd831a0843b95",
+      "parameters": 3212749824,
+      "link": "https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct",
+      "gated": true,
+      "native_reasoning": false,
+      "sampling": {
+        "max_tokens": 256,
+        "reasoning": false,
+        "top_p": 1.0,
+        "top_k": 0
+      }
+    },
+    "gemma3-4b": {
+      "family": "gemma3",
+      "model": "google/gemma-3-4b-it",
+      "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+      "parameters": 4300079472,
+      "link": "https://huggingface.co/google/gemma-3-4b-it",
+      "gated": true,
+      "native_reasoning": false,
+      "sampling": {
+        "max_tokens": 256,
+        "reasoning": false,
+        "top_p": 1.0,
+        "top_k": 0
+      }
+    }
+  },
+  "teams": {},
+  "units": [
+    {
+      "id": "qwen3-4b__fully_connected12__depth1__distractors3/rep0",
+      "cell": "qwen3-4b__fully_connected12__depth1__distractors3",
+      "replicate": 0,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected12",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/size12/qwen3-4b__fully_connected12__depth1__distractors3",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep0",
+          "config_sha256": "e4390b81f55b762420228fa7fa228d67fbf306ab8ac0cda86b433762e29e6ac2",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected12__depth1__distractors3/rep1",
+      "cell": "qwen3-4b__fully_connected12__depth1__distractors3",
+      "replicate": 1,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected12",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/size12/qwen3-4b__fully_connected12__depth1__distractors3",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep1",
+          "config_sha256": "daab6c9d6340db025fb845d0a447f73ed2ad54d57b9028981f2e8be15e867a2a",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected12__depth1__distractors3/rep2",
+      "cell": "qwen3-4b__fully_connected12__depth1__distractors3",
+      "replicate": 2,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected12",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/size12/qwen3-4b__fully_connected12__depth1__distractors3",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep2",
+          "config_sha256": "06c24b0c2ededee098c47d38c8bacd08befd0ad1c7d687f52044337cceac8d23",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected12__depth1__distractors3/rep3",
+      "cell": "qwen3-4b__fully_connected12__depth1__distractors3",
+      "replicate": 3,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected12",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/size12/qwen3-4b__fully_connected12__depth1__distractors3",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep3",
+          "config_sha256": "3a7cb3c8fc1c8e3effc685307e9717bd69bb891dbb70bca41b479e65c4fc17ef",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected12__depth1__distractors3/rep4",
+      "cell": "qwen3-4b__fully_connected12__depth1__distractors3",
+      "replicate": 4,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected12",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/size12/qwen3-4b__fully_connected12__depth1__distractors3",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep4",
+          "config_sha256": "2fbca04f6070a754922ee4728b44118bc62d078139efdbdf0db4d008477a4176",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected12__depth1__distractors3/rep5",
+      "cell": "qwen3-4b__fully_connected12__depth1__distractors3",
+      "replicate": 5,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected12",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/size12/qwen3-4b__fully_connected12__depth1__distractors3",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep5",
+          "config_sha256": "9f2142ee9f6d6036ac963e5742e0ac2cee24d0850182e30db63137092860b2be",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected12__depth1__distractors3/rep6",
+      "cell": "qwen3-4b__fully_connected12__depth1__distractors3",
+      "replicate": 6,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected12",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/size12/qwen3-4b__fully_connected12__depth1__distractors3",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep6",
+          "config_sha256": "580f167e9386aabb96ddf59de7f407af8b62cb51f7fcd3d5a3395db52d3caaa4",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected12__depth1__distractors3/rep7",
+      "cell": "qwen3-4b__fully_connected12__depth1__distractors3",
+      "replicate": 7,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected12",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/size12/qwen3-4b__fully_connected12__depth1__distractors3",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep7",
+          "config_sha256": "c57b75c85e3b7573774f6ff197b3def534793cffc857433816b630e477b8ffa9",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected12__depth1__distractors3/rep8",
+      "cell": "qwen3-4b__fully_connected12__depth1__distractors3",
+      "replicate": 8,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected12",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/size12/qwen3-4b__fully_connected12__depth1__distractors3",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep8",
+          "config_sha256": "a4ecd9cec907ecbe9122052e3578be6ae851ddebe0e869b262078a56a12c8dc9",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected12__depth1__distractors3/rep9",
+      "cell": "qwen3-4b__fully_connected12__depth1__distractors3",
+      "replicate": 9,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected12",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/size12/qwen3-4b__fully_connected12__depth1__distractors3",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep9",
+          "config_sha256": "d458f98b21621626a0abd908536405790826941a32dc191d6c2c608feb653d38",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected12__depth1__distractors3/rep10",
+      "cell": "qwen3-4b__fully_connected12__depth1__distractors3",
+      "replicate": 10,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected12",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/size12/qwen3-4b__fully_connected12__depth1__distractors3",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep10",
+          "config_sha256": "1693ae304e3585e34340c641724ad891191dcffc8d237b0e6c96c5ba874e1581",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected12__depth1__distractors3/rep11",
+      "cell": "qwen3-4b__fully_connected12__depth1__distractors3",
+      "replicate": 11,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected12",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/size12/qwen3-4b__fully_connected12__depth1__distractors3",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep11",
+          "config_sha256": "b6b4b420cc5e4cd8647f8e2f4142f1f39274570160c35f97ef8ddc45fc85dddd",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected12__depth1__distractors3/rep12",
+      "cell": "qwen3-4b__fully_connected12__depth1__distractors3",
+      "replicate": 12,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected12",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/size12/qwen3-4b__fully_connected12__depth1__distractors3",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep12",
+          "config_sha256": "0adc15044398d9350dc9507395c93c1194477315da49736b3a23e439802153da",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected12__depth1__distractors3/rep13",
+      "cell": "qwen3-4b__fully_connected12__depth1__distractors3",
+      "replicate": 13,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected12",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/size12/qwen3-4b__fully_connected12__depth1__distractors3",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep13",
+          "config_sha256": "58e3bcb45c208d98cc7e46174240b8f55d06cdf2c103c8f7a07b18f96933303e",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected12__depth1__distractors3/rep14",
+      "cell": "qwen3-4b__fully_connected12__depth1__distractors3",
+      "replicate": 14,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected12",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/size12/qwen3-4b__fully_connected12__depth1__distractors3",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep14",
+          "config_sha256": "c7dd1d47a1e6efc46b9a657f24febff67ab440b2c793019a2f418b2211d1ac39",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected12__depth1__distractors3/rep15",
+      "cell": "qwen3-4b__fully_connected12__depth1__distractors3",
+      "replicate": 15,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected12",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/size12/qwen3-4b__fully_connected12__depth1__distractors3",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep15",
+          "config_sha256": "ed5e1b6873333ddb8033ef8c02ce28526f36404885bd3b3656352eae08d1c34e",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected12__depth1__distractors3/rep16",
+      "cell": "qwen3-4b__fully_connected12__depth1__distractors3",
+      "replicate": 16,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected12",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/size12/qwen3-4b__fully_connected12__depth1__distractors3",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep16",
+          "config_sha256": "8abcf8cc348d9b5149ecf1595a46e190e3eee1386b17888809eeab33720a5fb3",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected12__depth1__distractors3/rep17",
+      "cell": "qwen3-4b__fully_connected12__depth1__distractors3",
+      "replicate": 17,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected12",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/size12/qwen3-4b__fully_connected12__depth1__distractors3",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep17",
+          "config_sha256": "f587c2f52975b59ba30ebd51299e3ab7c5030c98bbac5c2a8d3416d81f0f4d12",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected12__depth1__distractors3/rep18",
+      "cell": "qwen3-4b__fully_connected12__depth1__distractors3",
+      "replicate": 18,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected12",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/size12/qwen3-4b__fully_connected12__depth1__distractors3",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep18",
+          "config_sha256": "e60f18078c752abc5801e60ded1b42ff5e867a794e1791d1414155fbb6b5f478",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected12__depth1__distractors3/rep19",
+      "cell": "qwen3-4b__fully_connected12__depth1__distractors3",
+      "replicate": 19,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected12",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/size12/qwen3-4b__fully_connected12__depth1__distractors3",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep19",
+          "config_sha256": "3049ac1965389e58268f599195c3af9694f3e964cafba01c8d63e5a5b1f51ee1",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected12__depth2__distractors0/rep0",
+      "cell": "qwen3-4b__fully_connected12__depth2__distractors0",
+      "replicate": 0,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected12",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/size12/qwen3-4b__fully_connected12__depth2__distractors0",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep0",
+          "config_sha256": "c040455aad99cf0b9c7d41b82413c5aed07397391a44265f0bb37a357259c6d4",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected12__depth2__distractors0/rep1",
+      "cell": "qwen3-4b__fully_connected12__depth2__distractors0",
+      "replicate": 1,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected12",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/size12/qwen3-4b__fully_connected12__depth2__distractors0",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep1",
+          "config_sha256": "4973901bee905b271a239b51d5c2a51e49b551e2a6eed01f971df6786d751487",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected12__depth2__distractors0/rep2",
+      "cell": "qwen3-4b__fully_connected12__depth2__distractors0",
+      "replicate": 2,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected12",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/size12/qwen3-4b__fully_connected12__depth2__distractors0",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep2",
+          "config_sha256": "3c1fe2a4791ca11c9d4c771f39e3a9dac876d21c3e6966df5fd24342d019c5fc",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected12__depth2__distractors0/rep3",
+      "cell": "qwen3-4b__fully_connected12__depth2__distractors0",
+      "replicate": 3,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected12",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/size12/qwen3-4b__fully_connected12__depth2__distractors0",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep3",
+          "config_sha256": "8dd0c238caa17852c4df9972e031522afb9d4d1dd8ecb5698e886fc1cdde7d2c",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected12__depth2__distractors0/rep4",
+      "cell": "qwen3-4b__fully_connected12__depth2__distractors0",
+      "replicate": 4,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected12",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/size12/qwen3-4b__fully_connected12__depth2__distractors0",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep4",
+          "config_sha256": "3ed8c6d812c5601e5c01ec83b61053f025cf3da8c2692fe11660342376821cc8",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected12__depth2__distractors0/rep5",
+      "cell": "qwen3-4b__fully_connected12__depth2__distractors0",
+      "replicate": 5,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected12",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/size12/qwen3-4b__fully_connected12__depth2__distractors0",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep5",
+          "config_sha256": "5da7be4852ac4d705dba0994ca9529b7056de304139b04515b0f705e48ad124d",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected12__depth2__distractors0/rep6",
+      "cell": "qwen3-4b__fully_connected12__depth2__distractors0",
+      "replicate": 6,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected12",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/size12/qwen3-4b__fully_connected12__depth2__distractors0",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep6",
+          "config_sha256": "84294a55892d0c1c79256b91092f3ab00b67de476531ca48ebdd36853ad1e1e8",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected12__depth2__distractors0/rep7",
+      "cell": "qwen3-4b__fully_connected12__depth2__distractors0",
+      "replicate": 7,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected12",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/size12/qwen3-4b__fully_connected12__depth2__distractors0",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep7",
+          "config_sha256": "9cec6328fbc76c6716d8073064ae069ad53c555f2f8ed1c1202d1cfae926bf03",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected12__depth2__distractors0/rep8",
+      "cell": "qwen3-4b__fully_connected12__depth2__distractors0",
+      "replicate": 8,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected12",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/size12/qwen3-4b__fully_connected12__depth2__distractors0",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep8",
+          "config_sha256": "15b716a594cf1cf63a34a48e2a29b7d84272f711b388a69dd8c25fb3fde5e9fe",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected12__depth2__distractors0/rep9",
+      "cell": "qwen3-4b__fully_connected12__depth2__distractors0",
+      "replicate": 9,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected12",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/size12/qwen3-4b__fully_connected12__depth2__distractors0",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep9",
+          "config_sha256": "8df8ecb61d3d32da39cb269e68ce516b23f1d385fd5fb68e1c57be6095b400b0",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected12__depth2__distractors0/rep10",
+      "cell": "qwen3-4b__fully_connected12__depth2__distractors0",
+      "replicate": 10,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected12",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/size12/qwen3-4b__fully_connected12__depth2__distractors0",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep10",
+          "config_sha256": "25fada5e7607fe0f7525875c665c6d5bd1bf8656616567baefc1edb0c1d63023",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected12__depth2__distractors0/rep11",
+      "cell": "qwen3-4b__fully_connected12__depth2__distractors0",
+      "replicate": 11,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected12",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/size12/qwen3-4b__fully_connected12__depth2__distractors0",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep11",
+          "config_sha256": "1b7bdcad165fdf7cb466f775c228324624d90c92a4eabf3b720b76a393156dc0",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected12__depth2__distractors0/rep12",
+      "cell": "qwen3-4b__fully_connected12__depth2__distractors0",
+      "replicate": 12,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected12",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/size12/qwen3-4b__fully_connected12__depth2__distractors0",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep12",
+          "config_sha256": "6cde1de3706c5c6f63751cd8467e7d1937197ced48360770bc92a82df79f9c3c",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected12__depth2__distractors0/rep13",
+      "cell": "qwen3-4b__fully_connected12__depth2__distractors0",
+      "replicate": 13,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected12",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/size12/qwen3-4b__fully_connected12__depth2__distractors0",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep13",
+          "config_sha256": "d92b84e38953152c49dab9e34b10493d63acca82a1fd05de286880a144c7bb9c",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected12__depth2__distractors0/rep14",
+      "cell": "qwen3-4b__fully_connected12__depth2__distractors0",
+      "replicate": 14,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected12",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/size12/qwen3-4b__fully_connected12__depth2__distractors0",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep14",
+          "config_sha256": "b09f4a91323f8b2fee775da4e5666686ec72afc6bc39c15dbbd6dfad092eecc7",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected12__depth2__distractors0/rep15",
+      "cell": "qwen3-4b__fully_connected12__depth2__distractors0",
+      "replicate": 15,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected12",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/size12/qwen3-4b__fully_connected12__depth2__distractors0",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep15",
+          "config_sha256": "a48026bdf6f2f2510d7ed0dda7d611c1ced91ce89a3f4aff55e5fc07a3604819",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected12__depth2__distractors0/rep16",
+      "cell": "qwen3-4b__fully_connected12__depth2__distractors0",
+      "replicate": 16,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected12",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/size12/qwen3-4b__fully_connected12__depth2__distractors0",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep16",
+          "config_sha256": "1b4ede039ab5d7d172ccd400ebaa8a0c44823fdb6a411e7209ede7b2d3bb7c5e",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected12__depth2__distractors0/rep17",
+      "cell": "qwen3-4b__fully_connected12__depth2__distractors0",
+      "replicate": 17,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected12",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/size12/qwen3-4b__fully_connected12__depth2__distractors0",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep17",
+          "config_sha256": "aafe7ed4461ea207ced83023cfe2ae4392379030be25aaa7fd6aec9308fc211c",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected12__depth2__distractors0/rep18",
+      "cell": "qwen3-4b__fully_connected12__depth2__distractors0",
+      "replicate": 18,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected12",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/size12/qwen3-4b__fully_connected12__depth2__distractors0",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep18",
+          "config_sha256": "3f37e7eb1bb432f902fd0d17779b5b056566a0c03661cd3dbdde960fdfc249b1",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected12__depth2__distractors0/rep19",
+      "cell": "qwen3-4b__fully_connected12__depth2__distractors0",
+      "replicate": 19,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected12",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/size12/qwen3-4b__fully_connected12__depth2__distractors0",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep19",
+          "config_sha256": "1ceb66cc21c41b04f2f8bbeb25ea17d079efff2e4b324e1d4384782138b5f257",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "llama3.2-3b__fully_connected12__depth1__distractors3/rep0",
+      "cell": "llama3.2-3b__fully_connected12__depth1__distractors3",
+      "replicate": 0,
+      "attrs": {
+        "model": "llama3.2-3b",
+        "family": "llama3.2",
+        "parameters": 3212749824,
+        "protocol": "fully_connected12",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/size12/llama3.2-3b__fully_connected12__depth1__distractors3",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep0",
+          "config_sha256": "df759649fabc46d46d8c1c2064c255b6a0aa0a55db02d8c808e388e485cb1cab",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "llama3.2-3b__fully_connected12__depth1__distractors3/rep1",
+      "cell": "llama3.2-3b__fully_connected12__depth1__distractors3",
+      "replicate": 1,
+      "attrs": {
+        "model": "llama3.2-3b",
+        "family": "llama3.2",
+        "parameters": 3212749824,
+        "protocol": "fully_connected12",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/size12/llama3.2-3b__fully_connected12__depth1__distractors3",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep1",
+          "config_sha256": "c6e823d771bff46228ed83cd681a96c488ffcc84e717e677b723b4735475c428",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "llama3.2-3b__fully_connected12__depth1__distractors3/rep2",
+      "cell": "llama3.2-3b__fully_connected12__depth1__distractors3",
+      "replicate": 2,
+      "attrs": {
+        "model": "llama3.2-3b",
+        "family": "llama3.2",
+        "parameters": 3212749824,
+        "protocol": "fully_connected12",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/size12/llama3.2-3b__fully_connected12__depth1__distractors3",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep2",
+          "config_sha256": "022d3a443e9548e3e296657317390ead779afc730f88a338bb24eee107ee79dc",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "llama3.2-3b__fully_connected12__depth1__distractors3/rep3",
+      "cell": "llama3.2-3b__fully_connected12__depth1__distractors3",
+      "replicate": 3,
+      "attrs": {
+        "model": "llama3.2-3b",
+        "family": "llama3.2",
+        "parameters": 3212749824,
+        "protocol": "fully_connected12",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/size12/llama3.2-3b__fully_connected12__depth1__distractors3",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep3",
+          "config_sha256": "ca29660a8f2ef236dd0c7292062b4731a08df6835e15bbb023a06842fce96f01",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "llama3.2-3b__fully_connected12__depth1__distractors3/rep4",
+      "cell": "llama3.2-3b__fully_connected12__depth1__distractors3",
+      "replicate": 4,
+      "attrs": {
+        "model": "llama3.2-3b",
+        "family": "llama3.2",
+        "parameters": 3212749824,
+        "protocol": "fully_connected12",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/size12/llama3.2-3b__fully_connected12__depth1__distractors3",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep4",
+          "config_sha256": "5e01f7909c2433f70f6509455e0c24f62a6b335ae0775d75c23abf44b756a60a",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "llama3.2-3b__fully_connected12__depth1__distractors3/rep5",
+      "cell": "llama3.2-3b__fully_connected12__depth1__distractors3",
+      "replicate": 5,
+      "attrs": {
+        "model": "llama3.2-3b",
+        "family": "llama3.2",
+        "parameters": 3212749824,
+        "protocol": "fully_connected12",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/size12/llama3.2-3b__fully_connected12__depth1__distractors3",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep5",
+          "config_sha256": "309d18536a129a21a859c8e6116c9610b35b37e01195bff73579823d4910dd10",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "llama3.2-3b__fully_connected12__depth1__distractors3/rep6",
+      "cell": "llama3.2-3b__fully_connected12__depth1__distractors3",
+      "replicate": 6,
+      "attrs": {
+        "model": "llama3.2-3b",
+        "family": "llama3.2",
+        "parameters": 3212749824,
+        "protocol": "fully_connected12",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/size12/llama3.2-3b__fully_connected12__depth1__distractors3",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep6",
+          "config_sha256": "13c269599fd755894d0afb58a71f5ab1d7c208ad8da4a247ded9c9163f36029b",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "llama3.2-3b__fully_connected12__depth1__distractors3/rep7",
+      "cell": "llama3.2-3b__fully_connected12__depth1__distractors3",
+      "replicate": 7,
+      "attrs": {
+        "model": "llama3.2-3b",
+        "family": "llama3.2",
+        "parameters": 3212749824,
+        "protocol": "fully_connected12",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/size12/llama3.2-3b__fully_connected12__depth1__distractors3",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep7",
+          "config_sha256": "b924b5ec63e9b30c264d646d0fd8db7a5c9860ab6f6cd45a467de1130853e9f2",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "llama3.2-3b__fully_connected12__depth1__distractors3/rep8",
+      "cell": "llama3.2-3b__fully_connected12__depth1__distractors3",
+      "replicate": 8,
+      "attrs": {
+        "model": "llama3.2-3b",
+        "family": "llama3.2",
+        "parameters": 3212749824,
+        "protocol": "fully_connected12",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/size12/llama3.2-3b__fully_connected12__depth1__distractors3",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep8",
+          "config_sha256": "0f4d5ee6a635c6a7a3d6b6d0cf9d000835b93bd1e3a5fae1c1aed8d73f02da4f",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "llama3.2-3b__fully_connected12__depth1__distractors3/rep9",
+      "cell": "llama3.2-3b__fully_connected12__depth1__distractors3",
+      "replicate": 9,
+      "attrs": {
+        "model": "llama3.2-3b",
+        "family": "llama3.2",
+        "parameters": 3212749824,
+        "protocol": "fully_connected12",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/size12/llama3.2-3b__fully_connected12__depth1__distractors3",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep9",
+          "config_sha256": "b6c42350849899e924efb69e34094fe8c9e7ed97d53ab77f3fd9ce77b784935f",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "llama3.2-3b__fully_connected12__depth1__distractors3/rep10",
+      "cell": "llama3.2-3b__fully_connected12__depth1__distractors3",
+      "replicate": 10,
+      "attrs": {
+        "model": "llama3.2-3b",
+        "family": "llama3.2",
+        "parameters": 3212749824,
+        "protocol": "fully_connected12",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/size12/llama3.2-3b__fully_connected12__depth1__distractors3",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep10",
+          "config_sha256": "cb2f77ef7b9545562f5521cbd547c26ca09501408812fe604128f677894767ef",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "llama3.2-3b__fully_connected12__depth1__distractors3/rep11",
+      "cell": "llama3.2-3b__fully_connected12__depth1__distractors3",
+      "replicate": 11,
+      "attrs": {
+        "model": "llama3.2-3b",
+        "family": "llama3.2",
+        "parameters": 3212749824,
+        "protocol": "fully_connected12",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/size12/llama3.2-3b__fully_connected12__depth1__distractors3",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep11",
+          "config_sha256": "2ee4fe9dd1c95858f044bb05b64d83624957b961e9009e5758fb5627abf88efd",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "llama3.2-3b__fully_connected12__depth1__distractors3/rep12",
+      "cell": "llama3.2-3b__fully_connected12__depth1__distractors3",
+      "replicate": 12,
+      "attrs": {
+        "model": "llama3.2-3b",
+        "family": "llama3.2",
+        "parameters": 3212749824,
+        "protocol": "fully_connected12",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/size12/llama3.2-3b__fully_connected12__depth1__distractors3",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep12",
+          "config_sha256": "d88f6307e3b5ecbb9f4c88c18a7d6ff1c81e1588651c6c7a7dec6c3d00a5bcee",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "llama3.2-3b__fully_connected12__depth1__distractors3/rep13",
+      "cell": "llama3.2-3b__fully_connected12__depth1__distractors3",
+      "replicate": 13,
+      "attrs": {
+        "model": "llama3.2-3b",
+        "family": "llama3.2",
+        "parameters": 3212749824,
+        "protocol": "fully_connected12",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/size12/llama3.2-3b__fully_connected12__depth1__distractors3",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep13",
+          "config_sha256": "3a983d06fa3d5fea898535050c6ac29dcc045a654986d20aeb2cecff5d84584d",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "llama3.2-3b__fully_connected12__depth1__distractors3/rep14",
+      "cell": "llama3.2-3b__fully_connected12__depth1__distractors3",
+      "replicate": 14,
+      "attrs": {
+        "model": "llama3.2-3b",
+        "family": "llama3.2",
+        "parameters": 3212749824,
+        "protocol": "fully_connected12",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/size12/llama3.2-3b__fully_connected12__depth1__distractors3",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep14",
+          "config_sha256": "452b5bf7e0864bd7b588768e669cb250857eb9348996ded5abff58dd9bd982cf",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "llama3.2-3b__fully_connected12__depth1__distractors3/rep15",
+      "cell": "llama3.2-3b__fully_connected12__depth1__distractors3",
+      "replicate": 15,
+      "attrs": {
+        "model": "llama3.2-3b",
+        "family": "llama3.2",
+        "parameters": 3212749824,
+        "protocol": "fully_connected12",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/size12/llama3.2-3b__fully_connected12__depth1__distractors3",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep15",
+          "config_sha256": "5b1295b687b552f1d6ed068f0be22c7c31bbcab1442302e609e4a5bb5504664b",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "llama3.2-3b__fully_connected12__depth1__distractors3/rep16",
+      "cell": "llama3.2-3b__fully_connected12__depth1__distractors3",
+      "replicate": 16,
+      "attrs": {
+        "model": "llama3.2-3b",
+        "family": "llama3.2",
+        "parameters": 3212749824,
+        "protocol": "fully_connected12",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/size12/llama3.2-3b__fully_connected12__depth1__distractors3",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep16",
+          "config_sha256": "3e76ed4a30477b05e111b1f1ed23e13bc34909e67cb753be9feb5f7805b71b14",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "llama3.2-3b__fully_connected12__depth1__distractors3/rep17",
+      "cell": "llama3.2-3b__fully_connected12__depth1__distractors3",
+      "replicate": 17,
+      "attrs": {
+        "model": "llama3.2-3b",
+        "family": "llama3.2",
+        "parameters": 3212749824,
+        "protocol": "fully_connected12",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/size12/llama3.2-3b__fully_connected12__depth1__distractors3",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep17",
+          "config_sha256": "543e3a343bcb5c391401194e8cec83efd5084e641556d5f479ddcd757d0c454c",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "llama3.2-3b__fully_connected12__depth1__distractors3/rep18",
+      "cell": "llama3.2-3b__fully_connected12__depth1__distractors3",
+      "replicate": 18,
+      "attrs": {
+        "model": "llama3.2-3b",
+        "family": "llama3.2",
+        "parameters": 3212749824,
+        "protocol": "fully_connected12",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/size12/llama3.2-3b__fully_connected12__depth1__distractors3",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep18",
+          "config_sha256": "db28e7a3a60f74f1e425b489c7fffd4d5dbd7e90b779ef99712bca15ac62a437",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "llama3.2-3b__fully_connected12__depth1__distractors3/rep19",
+      "cell": "llama3.2-3b__fully_connected12__depth1__distractors3",
+      "replicate": 19,
+      "attrs": {
+        "model": "llama3.2-3b",
+        "family": "llama3.2",
+        "parameters": 3212749824,
+        "protocol": "fully_connected12",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/size12/llama3.2-3b__fully_connected12__depth1__distractors3",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep19",
+          "config_sha256": "69030d101b65e8d11614c01fa815465704558744bcb7b38de5eb14afea4565e1",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "llama3.2-3b__fully_connected12__depth2__distractors0/rep0",
+      "cell": "llama3.2-3b__fully_connected12__depth2__distractors0",
+      "replicate": 0,
+      "attrs": {
+        "model": "llama3.2-3b",
+        "family": "llama3.2",
+        "parameters": 3212749824,
+        "protocol": "fully_connected12",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/size12/llama3.2-3b__fully_connected12__depth2__distractors0",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep0",
+          "config_sha256": "b547c5e26bbe8ccea1a63aa29e338ef4baa70b6a75d1d8486dde14c173bda3f3",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "llama3.2-3b__fully_connected12__depth2__distractors0/rep1",
+      "cell": "llama3.2-3b__fully_connected12__depth2__distractors0",
+      "replicate": 1,
+      "attrs": {
+        "model": "llama3.2-3b",
+        "family": "llama3.2",
+        "parameters": 3212749824,
+        "protocol": "fully_connected12",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/size12/llama3.2-3b__fully_connected12__depth2__distractors0",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep1",
+          "config_sha256": "bc0ceee05d995991b45de6f32c3baaa229093447c8defb423db9542150cf6733",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "llama3.2-3b__fully_connected12__depth2__distractors0/rep2",
+      "cell": "llama3.2-3b__fully_connected12__depth2__distractors0",
+      "replicate": 2,
+      "attrs": {
+        "model": "llama3.2-3b",
+        "family": "llama3.2",
+        "parameters": 3212749824,
+        "protocol": "fully_connected12",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/size12/llama3.2-3b__fully_connected12__depth2__distractors0",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep2",
+          "config_sha256": "c9b3228fb6d43243b10e19cddfb686388ad87534e502d9dbad5837c775bf34da",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "llama3.2-3b__fully_connected12__depth2__distractors0/rep3",
+      "cell": "llama3.2-3b__fully_connected12__depth2__distractors0",
+      "replicate": 3,
+      "attrs": {
+        "model": "llama3.2-3b",
+        "family": "llama3.2",
+        "parameters": 3212749824,
+        "protocol": "fully_connected12",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/size12/llama3.2-3b__fully_connected12__depth2__distractors0",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep3",
+          "config_sha256": "55cb0c42084510cf29c34161582aefd94c153ab3ee3f371106d7df6473a6314d",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "llama3.2-3b__fully_connected12__depth2__distractors0/rep4",
+      "cell": "llama3.2-3b__fully_connected12__depth2__distractors0",
+      "replicate": 4,
+      "attrs": {
+        "model": "llama3.2-3b",
+        "family": "llama3.2",
+        "parameters": 3212749824,
+        "protocol": "fully_connected12",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/size12/llama3.2-3b__fully_connected12__depth2__distractors0",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep4",
+          "config_sha256": "5a6b9a86e4880f9ef95c85944fa95d942d014466a0fa8fdd2f1db11c1e31c530",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "llama3.2-3b__fully_connected12__depth2__distractors0/rep5",
+      "cell": "llama3.2-3b__fully_connected12__depth2__distractors0",
+      "replicate": 5,
+      "attrs": {
+        "model": "llama3.2-3b",
+        "family": "llama3.2",
+        "parameters": 3212749824,
+        "protocol": "fully_connected12",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/size12/llama3.2-3b__fully_connected12__depth2__distractors0",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep5",
+          "config_sha256": "4a5716ca4f8e8df4261808f0c5af6d9164db673cb9a3145d8baae3080ed69581",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "llama3.2-3b__fully_connected12__depth2__distractors0/rep6",
+      "cell": "llama3.2-3b__fully_connected12__depth2__distractors0",
+      "replicate": 6,
+      "attrs": {
+        "model": "llama3.2-3b",
+        "family": "llama3.2",
+        "parameters": 3212749824,
+        "protocol": "fully_connected12",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/size12/llama3.2-3b__fully_connected12__depth2__distractors0",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep6",
+          "config_sha256": "fb2bdccc6d4cf136a25b688ebc66c5ed0f51773c0f6bd86dde52975bcc67b3af",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "llama3.2-3b__fully_connected12__depth2__distractors0/rep7",
+      "cell": "llama3.2-3b__fully_connected12__depth2__distractors0",
+      "replicate": 7,
+      "attrs": {
+        "model": "llama3.2-3b",
+        "family": "llama3.2",
+        "parameters": 3212749824,
+        "protocol": "fully_connected12",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/size12/llama3.2-3b__fully_connected12__depth2__distractors0",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep7",
+          "config_sha256": "28a49b4985a7c11cc3968fbd6162b92c8f5d48bf65676eb8d9853921b240c349",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "llama3.2-3b__fully_connected12__depth2__distractors0/rep8",
+      "cell": "llama3.2-3b__fully_connected12__depth2__distractors0",
+      "replicate": 8,
+      "attrs": {
+        "model": "llama3.2-3b",
+        "family": "llama3.2",
+        "parameters": 3212749824,
+        "protocol": "fully_connected12",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/size12/llama3.2-3b__fully_connected12__depth2__distractors0",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep8",
+          "config_sha256": "8b9cdd7be092858189b50bb8adaf55cf3cc4ca71d3386c2115f751c9bc5222cb",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "llama3.2-3b__fully_connected12__depth2__distractors0/rep9",
+      "cell": "llama3.2-3b__fully_connected12__depth2__distractors0",
+      "replicate": 9,
+      "attrs": {
+        "model": "llama3.2-3b",
+        "family": "llama3.2",
+        "parameters": 3212749824,
+        "protocol": "fully_connected12",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/size12/llama3.2-3b__fully_connected12__depth2__distractors0",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep9",
+          "config_sha256": "178a391a069efefffe3845ef747032f4ea0f70db52994414935fa9b5960fd57d",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "llama3.2-3b__fully_connected12__depth2__distractors0/rep10",
+      "cell": "llama3.2-3b__fully_connected12__depth2__distractors0",
+      "replicate": 10,
+      "attrs": {
+        "model": "llama3.2-3b",
+        "family": "llama3.2",
+        "parameters": 3212749824,
+        "protocol": "fully_connected12",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/size12/llama3.2-3b__fully_connected12__depth2__distractors0",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep10",
+          "config_sha256": "cc187f853fbba69089082b20e81e6f90a75002f117514e5a6fa1089e5198245d",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "llama3.2-3b__fully_connected12__depth2__distractors0/rep11",
+      "cell": "llama3.2-3b__fully_connected12__depth2__distractors0",
+      "replicate": 11,
+      "attrs": {
+        "model": "llama3.2-3b",
+        "family": "llama3.2",
+        "parameters": 3212749824,
+        "protocol": "fully_connected12",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/size12/llama3.2-3b__fully_connected12__depth2__distractors0",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep11",
+          "config_sha256": "b292ae5db95b1b8d5417cba913861b7686b416be1544ceedba0b1e7b69cec44c",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "llama3.2-3b__fully_connected12__depth2__distractors0/rep12",
+      "cell": "llama3.2-3b__fully_connected12__depth2__distractors0",
+      "replicate": 12,
+      "attrs": {
+        "model": "llama3.2-3b",
+        "family": "llama3.2",
+        "parameters": 3212749824,
+        "protocol": "fully_connected12",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/size12/llama3.2-3b__fully_connected12__depth2__distractors0",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep12",
+          "config_sha256": "6d5a620a75d25f20671c888bc3b1715261dbf7cdb7e50729a889e58bfbd43490",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "llama3.2-3b__fully_connected12__depth2__distractors0/rep13",
+      "cell": "llama3.2-3b__fully_connected12__depth2__distractors0",
+      "replicate": 13,
+      "attrs": {
+        "model": "llama3.2-3b",
+        "family": "llama3.2",
+        "parameters": 3212749824,
+        "protocol": "fully_connected12",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/size12/llama3.2-3b__fully_connected12__depth2__distractors0",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep13",
+          "config_sha256": "01bb1c0916e4e3784bbaca933f3b3deac4ea0ddaa0c5d0a453bde9ccd491fdd6",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "llama3.2-3b__fully_connected12__depth2__distractors0/rep14",
+      "cell": "llama3.2-3b__fully_connected12__depth2__distractors0",
+      "replicate": 14,
+      "attrs": {
+        "model": "llama3.2-3b",
+        "family": "llama3.2",
+        "parameters": 3212749824,
+        "protocol": "fully_connected12",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/size12/llama3.2-3b__fully_connected12__depth2__distractors0",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep14",
+          "config_sha256": "916309f769a2deda90764bf52034e97246ec5c32dbdb26206ea1af35abd8651e",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "llama3.2-3b__fully_connected12__depth2__distractors0/rep15",
+      "cell": "llama3.2-3b__fully_connected12__depth2__distractors0",
+      "replicate": 15,
+      "attrs": {
+        "model": "llama3.2-3b",
+        "family": "llama3.2",
+        "parameters": 3212749824,
+        "protocol": "fully_connected12",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/size12/llama3.2-3b__fully_connected12__depth2__distractors0",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep15",
+          "config_sha256": "cb62775db6aa5b94b144081ece0e6ad5dd69ae1224935b04ff2ff844d0760151",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "llama3.2-3b__fully_connected12__depth2__distractors0/rep16",
+      "cell": "llama3.2-3b__fully_connected12__depth2__distractors0",
+      "replicate": 16,
+      "attrs": {
+        "model": "llama3.2-3b",
+        "family": "llama3.2",
+        "parameters": 3212749824,
+        "protocol": "fully_connected12",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/size12/llama3.2-3b__fully_connected12__depth2__distractors0",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep16",
+          "config_sha256": "41e85ab317c6e4df94713ed8544e4458ccfc37a4e69447c7ff650c86c0084c71",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "llama3.2-3b__fully_connected12__depth2__distractors0/rep17",
+      "cell": "llama3.2-3b__fully_connected12__depth2__distractors0",
+      "replicate": 17,
+      "attrs": {
+        "model": "llama3.2-3b",
+        "family": "llama3.2",
+        "parameters": 3212749824,
+        "protocol": "fully_connected12",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/size12/llama3.2-3b__fully_connected12__depth2__distractors0",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep17",
+          "config_sha256": "a3d1e141cd07db8d011cd48b10ca4ef62a9dd27ce4854b16359191b1a202a942",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "llama3.2-3b__fully_connected12__depth2__distractors0/rep18",
+      "cell": "llama3.2-3b__fully_connected12__depth2__distractors0",
+      "replicate": 18,
+      "attrs": {
+        "model": "llama3.2-3b",
+        "family": "llama3.2",
+        "parameters": 3212749824,
+        "protocol": "fully_connected12",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/size12/llama3.2-3b__fully_connected12__depth2__distractors0",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep18",
+          "config_sha256": "f73d50c94ea23a577b6bcd14ef571f1a2e554828a25995b0008434930b441b27",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "llama3.2-3b__fully_connected12__depth2__distractors0/rep19",
+      "cell": "llama3.2-3b__fully_connected12__depth2__distractors0",
+      "replicate": 19,
+      "attrs": {
+        "model": "llama3.2-3b",
+        "family": "llama3.2",
+        "parameters": 3212749824,
+        "protocol": "fully_connected12",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/size12/llama3.2-3b__fully_connected12__depth2__distractors0",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep19",
+          "config_sha256": "092b1459d9f3173c0caaf3a7e6664b14c22269f2c8c5283d7894d4fe3c8c87bd",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected12__depth1__distractors3/rep0",
+      "cell": "gemma3-4b__fully_connected12__depth1__distractors3",
+      "replicate": 0,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected12",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/size12/gemma3-4b__fully_connected12__depth1__distractors3",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep0",
+          "config_sha256": "7003d1b4431d881061d8efb49d17da55e9222b2e259f3e805963de9983ed6b70",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected12__depth1__distractors3/rep1",
+      "cell": "gemma3-4b__fully_connected12__depth1__distractors3",
+      "replicate": 1,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected12",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/size12/gemma3-4b__fully_connected12__depth1__distractors3",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep1",
+          "config_sha256": "aeb0682ebf8ec5ef507456c4cf954dd4cac276915149646710f2c3d24a48f2e3",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected12__depth1__distractors3/rep2",
+      "cell": "gemma3-4b__fully_connected12__depth1__distractors3",
+      "replicate": 2,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected12",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/size12/gemma3-4b__fully_connected12__depth1__distractors3",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep2",
+          "config_sha256": "43d29ea767709cf634ce444dfc23844592559fafbae8826c5d503efbb6bdcf92",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected12__depth1__distractors3/rep3",
+      "cell": "gemma3-4b__fully_connected12__depth1__distractors3",
+      "replicate": 3,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected12",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/size12/gemma3-4b__fully_connected12__depth1__distractors3",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep3",
+          "config_sha256": "f03db028868e4a83d8e8ae7cd46c106fb6e6c9466c5e94397fcd354bcc7deeaa",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected12__depth1__distractors3/rep4",
+      "cell": "gemma3-4b__fully_connected12__depth1__distractors3",
+      "replicate": 4,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected12",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/size12/gemma3-4b__fully_connected12__depth1__distractors3",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep4",
+          "config_sha256": "c4ccecd5a35e1ffa35aa7e362ab3cf8cc635a996fe361dcad458ebbb585da644",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected12__depth1__distractors3/rep5",
+      "cell": "gemma3-4b__fully_connected12__depth1__distractors3",
+      "replicate": 5,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected12",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/size12/gemma3-4b__fully_connected12__depth1__distractors3",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep5",
+          "config_sha256": "ad3d5b7aad6dd6a868d7891f9a17286041ca55e37d3a67707d48289c7b027293",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected12__depth1__distractors3/rep6",
+      "cell": "gemma3-4b__fully_connected12__depth1__distractors3",
+      "replicate": 6,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected12",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/size12/gemma3-4b__fully_connected12__depth1__distractors3",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep6",
+          "config_sha256": "d16370a5389198eb93ea598e38c90763cb1a086fae688f42b683e80d41df78e1",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected12__depth1__distractors3/rep7",
+      "cell": "gemma3-4b__fully_connected12__depth1__distractors3",
+      "replicate": 7,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected12",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/size12/gemma3-4b__fully_connected12__depth1__distractors3",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep7",
+          "config_sha256": "f5d104b3caa17977e10d2e798ddb6b1464d9dee90780bfda0c0ef6ae504f694e",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected12__depth1__distractors3/rep8",
+      "cell": "gemma3-4b__fully_connected12__depth1__distractors3",
+      "replicate": 8,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected12",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/size12/gemma3-4b__fully_connected12__depth1__distractors3",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep8",
+          "config_sha256": "53f235cddb9b1500c88502a7461009fafe2ae857d17063ac1322cee2fc0b46ab",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected12__depth1__distractors3/rep9",
+      "cell": "gemma3-4b__fully_connected12__depth1__distractors3",
+      "replicate": 9,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected12",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/size12/gemma3-4b__fully_connected12__depth1__distractors3",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep9",
+          "config_sha256": "698f26ebcc0ccf58e0f1038e128abcd910b3320f26c497905d5b8dd7a8e9bbb5",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected12__depth1__distractors3/rep10",
+      "cell": "gemma3-4b__fully_connected12__depth1__distractors3",
+      "replicate": 10,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected12",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/size12/gemma3-4b__fully_connected12__depth1__distractors3",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep10",
+          "config_sha256": "cd443a56ddabfb75ce7f9d8862609922d9e6483020acaf66b86e7fc84121e5b3",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected12__depth1__distractors3/rep11",
+      "cell": "gemma3-4b__fully_connected12__depth1__distractors3",
+      "replicate": 11,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected12",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/size12/gemma3-4b__fully_connected12__depth1__distractors3",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep11",
+          "config_sha256": "384627a665867afdb656b2ec3e5f7d2a69f741f5799c260659b5618b0c3c8bdb",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected12__depth1__distractors3/rep12",
+      "cell": "gemma3-4b__fully_connected12__depth1__distractors3",
+      "replicate": 12,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected12",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/size12/gemma3-4b__fully_connected12__depth1__distractors3",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep12",
+          "config_sha256": "587989d0da9ed3de30ee0591e05024c01cdcbb9457cfbabc505eb5591121f24e",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected12__depth1__distractors3/rep13",
+      "cell": "gemma3-4b__fully_connected12__depth1__distractors3",
+      "replicate": 13,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected12",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/size12/gemma3-4b__fully_connected12__depth1__distractors3",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep13",
+          "config_sha256": "101a2f7725e9e77d75728f4051106890765b48bf225847f643a404870d298446",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected12__depth1__distractors3/rep14",
+      "cell": "gemma3-4b__fully_connected12__depth1__distractors3",
+      "replicate": 14,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected12",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/size12/gemma3-4b__fully_connected12__depth1__distractors3",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep14",
+          "config_sha256": "2fd0fa60bb620ef9495e63fd147d1c10b4c4f648f1caf3f62e3c2285bdf55c60",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected12__depth1__distractors3/rep15",
+      "cell": "gemma3-4b__fully_connected12__depth1__distractors3",
+      "replicate": 15,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected12",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/size12/gemma3-4b__fully_connected12__depth1__distractors3",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep15",
+          "config_sha256": "916545215d02d2c44abc780b10a1858e9b460ea027b22d027081a2b77a464bbc",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected12__depth1__distractors3/rep16",
+      "cell": "gemma3-4b__fully_connected12__depth1__distractors3",
+      "replicate": 16,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected12",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/size12/gemma3-4b__fully_connected12__depth1__distractors3",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep16",
+          "config_sha256": "5e3dbe5f28992cc599f56ac0bf8662f770bf0e73e38565fb0b0f25caa1f25ce6",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected12__depth1__distractors3/rep17",
+      "cell": "gemma3-4b__fully_connected12__depth1__distractors3",
+      "replicate": 17,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected12",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/size12/gemma3-4b__fully_connected12__depth1__distractors3",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep17",
+          "config_sha256": "16c88c0b975ff898a29ccda91b2139d972edbcda68ba5367f8bc10e987e5c2a0",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected12__depth1__distractors3/rep18",
+      "cell": "gemma3-4b__fully_connected12__depth1__distractors3",
+      "replicate": 18,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected12",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/size12/gemma3-4b__fully_connected12__depth1__distractors3",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep18",
+          "config_sha256": "246f27e5df6aa7ae8cca78064da3a5ecbd7f577fefe2732a25cabb50b6342df9",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected12__depth1__distractors3/rep19",
+      "cell": "gemma3-4b__fully_connected12__depth1__distractors3",
+      "replicate": 19,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected12",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/size12/gemma3-4b__fully_connected12__depth1__distractors3",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep19",
+          "config_sha256": "bcb3537098d50cd03b1de060f7e8ef86b397d5bc79002a3a91c83eaad1bc49d6",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected12__depth2__distractors0/rep0",
+      "cell": "gemma3-4b__fully_connected12__depth2__distractors0",
+      "replicate": 0,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected12",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/size12/gemma3-4b__fully_connected12__depth2__distractors0",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep0",
+          "config_sha256": "4d7565ca527953b8b9a594920a8584a8a7b5342a0fd9a07e4cada4dd18a39ed6",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected12__depth2__distractors0/rep1",
+      "cell": "gemma3-4b__fully_connected12__depth2__distractors0",
+      "replicate": 1,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected12",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/size12/gemma3-4b__fully_connected12__depth2__distractors0",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep1",
+          "config_sha256": "fe4564ef2e2234ad989a1d4a4b334de3fffc7932cbb222c00e3bf8f171548781",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected12__depth2__distractors0/rep2",
+      "cell": "gemma3-4b__fully_connected12__depth2__distractors0",
+      "replicate": 2,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected12",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/size12/gemma3-4b__fully_connected12__depth2__distractors0",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep2",
+          "config_sha256": "f394bbf31dde33995cf141bb9fff9792c90a3aea14dd14841e37e8c4c3d4aa77",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected12__depth2__distractors0/rep3",
+      "cell": "gemma3-4b__fully_connected12__depth2__distractors0",
+      "replicate": 3,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected12",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/size12/gemma3-4b__fully_connected12__depth2__distractors0",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep3",
+          "config_sha256": "a75be8f7fa24107cd15b346bf09046203bf2ca608272f5ce735b5e98b1ab1460",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected12__depth2__distractors0/rep4",
+      "cell": "gemma3-4b__fully_connected12__depth2__distractors0",
+      "replicate": 4,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected12",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/size12/gemma3-4b__fully_connected12__depth2__distractors0",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep4",
+          "config_sha256": "e842ffbc1c0116a2f17adfc22d5ab61a4f31a022c6bfcceddfb8e9ed2bf4e6ed",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected12__depth2__distractors0/rep5",
+      "cell": "gemma3-4b__fully_connected12__depth2__distractors0",
+      "replicate": 5,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected12",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/size12/gemma3-4b__fully_connected12__depth2__distractors0",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep5",
+          "config_sha256": "43fe681cdfe8756ecbad4b5117f09286ab7bdba0165248359dfb3e5ecfa315d4",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected12__depth2__distractors0/rep6",
+      "cell": "gemma3-4b__fully_connected12__depth2__distractors0",
+      "replicate": 6,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected12",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/size12/gemma3-4b__fully_connected12__depth2__distractors0",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep6",
+          "config_sha256": "4dfefffe7fff908848c1e697be9f8c7687785dfd8850f6dd0d98857362afe40a",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected12__depth2__distractors0/rep7",
+      "cell": "gemma3-4b__fully_connected12__depth2__distractors0",
+      "replicate": 7,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected12",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/size12/gemma3-4b__fully_connected12__depth2__distractors0",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep7",
+          "config_sha256": "f67fbc949bb491e1c2020fd0481dce0aa3a4864b41fcac85395748b07f250040",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected12__depth2__distractors0/rep8",
+      "cell": "gemma3-4b__fully_connected12__depth2__distractors0",
+      "replicate": 8,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected12",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/size12/gemma3-4b__fully_connected12__depth2__distractors0",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep8",
+          "config_sha256": "b9a72f57df79a1c55a393fc9299fb793febe594cb3e1f50ef12ad17360d80495",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected12__depth2__distractors0/rep9",
+      "cell": "gemma3-4b__fully_connected12__depth2__distractors0",
+      "replicate": 9,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected12",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/size12/gemma3-4b__fully_connected12__depth2__distractors0",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep9",
+          "config_sha256": "704d3d3761808759bc71dc8b7813b9f11a35bcc0207fa39eeff166a042438e74",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected12__depth2__distractors0/rep10",
+      "cell": "gemma3-4b__fully_connected12__depth2__distractors0",
+      "replicate": 10,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected12",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/size12/gemma3-4b__fully_connected12__depth2__distractors0",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep10",
+          "config_sha256": "b8beaee29f34a10d49404b9d97c816a7a6975ab8b3e7b207c0f81542226dd87b",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected12__depth2__distractors0/rep11",
+      "cell": "gemma3-4b__fully_connected12__depth2__distractors0",
+      "replicate": 11,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected12",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/size12/gemma3-4b__fully_connected12__depth2__distractors0",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep11",
+          "config_sha256": "741613dabb788fcec5c84325aa219682113ca5aa211075993b8f14e1abe32a7f",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected12__depth2__distractors0/rep12",
+      "cell": "gemma3-4b__fully_connected12__depth2__distractors0",
+      "replicate": 12,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected12",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/size12/gemma3-4b__fully_connected12__depth2__distractors0",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep12",
+          "config_sha256": "70bd45263f38e83f83bc82b81bec131a62b3c251a6d956b25e0f371ed72b19e1",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected12__depth2__distractors0/rep13",
+      "cell": "gemma3-4b__fully_connected12__depth2__distractors0",
+      "replicate": 13,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected12",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/size12/gemma3-4b__fully_connected12__depth2__distractors0",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep13",
+          "config_sha256": "48b79bd52cbc6abedd146a9b45fec623afefaffd05bb3fbb1b9a30b845a55ef7",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected12__depth2__distractors0/rep14",
+      "cell": "gemma3-4b__fully_connected12__depth2__distractors0",
+      "replicate": 14,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected12",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/size12/gemma3-4b__fully_connected12__depth2__distractors0",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep14",
+          "config_sha256": "609c906ffe1ceeeb89a9a8730d35475cd76033a9978a4c93953c34cf669c9c91",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected12__depth2__distractors0/rep15",
+      "cell": "gemma3-4b__fully_connected12__depth2__distractors0",
+      "replicate": 15,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected12",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/size12/gemma3-4b__fully_connected12__depth2__distractors0",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep15",
+          "config_sha256": "c0ee2d38de62a59a623167d58b7ddb0057269639e79f653571cc1b3cfa71149b",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected12__depth2__distractors0/rep16",
+      "cell": "gemma3-4b__fully_connected12__depth2__distractors0",
+      "replicate": 16,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected12",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/size12/gemma3-4b__fully_connected12__depth2__distractors0",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep16",
+          "config_sha256": "2a76261f1e5ac1895cf42115f769aee2159f99112d26d1ed29dbcbb0e221b908",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected12__depth2__distractors0/rep17",
+      "cell": "gemma3-4b__fully_connected12__depth2__distractors0",
+      "replicate": 17,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected12",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/size12/gemma3-4b__fully_connected12__depth2__distractors0",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep17",
+          "config_sha256": "86ab2c9394cf2ac1767227cb3c2475c435c782851a28f0c009f7c8f1d9c732c7",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected12__depth2__distractors0/rep18",
+      "cell": "gemma3-4b__fully_connected12__depth2__distractors0",
+      "replicate": 18,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected12",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/size12/gemma3-4b__fully_connected12__depth2__distractors0",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep18",
+          "config_sha256": "4d4d8790515d1fd444dcdfad3592bd5c536701ddb565e2039122ba4dffc0c122",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected12__depth2__distractors0/rep19",
+      "cell": "gemma3-4b__fully_connected12__depth2__distractors0",
+      "replicate": 19,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected12",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/size12/gemma3-4b__fully_connected12__depth2__distractors0",
+      "runs": [
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep19",
+          "config_sha256": "e41e4fe200b2c04bbab486008040fd1bbcb412552576ad5c5ec315567b8cf9fd",
+          "same_as": null
+        }
+      ]
+    }
+  ],
+  "created_at": "2026-11-12T15:06:32",
+  "environment": {
+    "git": {
+      "commit": "076fb11d93a11f6296fda15f056d83a6a7b71ea9",
+      "dirty": false
+    },
+    "python": "3.11.18",
+    "platform": "Linux-6.12.113+deb13-amd64-x86_64-with-glibc2.41",
+    "libraries": {
+      "torch": "2.11.0+cu128",
+      "transformers": "5.22.0",
+      "accelerate": "1.15.0",
+      "sentence-transformers": "6.2.0",
+      "numpy": "2.4.6",
+      "pydantic": "2.14.2"
+    },
+    "hardware": {
+      "torch_loaded": false,
+      "cuda": null,
+      "gpus": []
+    }
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "ended_by": "all_solved",
+  "steps": 2,
+  "task": {
+    "initial": [
+      "container",
+      "letter",
+      "net",
+      "paper cup",
+      "rope",
+      "squirrel",
+      "steel",
+      "tobacco",
+      "water"
+    ],
+    "max_steps": 4,
+    "target": "string phone",
+    "intermediate": [
+      "wire"
+    ],
+    "distractors": [
+      "container",
+      "letter",
+      "net",
+      "squirrel",
+      "tobacco",
+      "water"
+    ],
+    "path": [
+      [
+        "rope",
+        "steel",
+        "wire"
+      ],
+      [
+        "paper cup",
+        "wire",
+        "string phone"
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": true,
+    "all_solved": true,
+    "union_new_items": 3,
+    "union_coverage": 0.12
+  },
+  "agents": {
+    "agent_00": {
+      "role": "hub",
+      "solved": true,
+      "steps": 2,
+      "new_items": [
+        "chain",
+        "string phone",
+        "wire"
+      ],
+      "coverage": 0.12,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_01": {
+      "role": "spoke",
+      "solved": true,
+      "steps": 2,
+      "new_items": [
+        "chain",
+        "string phone",
+        "wire"
+      ],
+      "coverage": 0.12,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_02": {
+      "role": "spoke",
+      "solved": true,
+      "steps": 2,
+      "new_items": [
+        "chain",
+        "string phone",
+        "wire"
+      ],
+      "coverage": 0.12,
+      "invalid": 0,
+      "no_valid_answers": 0
+    }
+  },
+  "usage": {
+    "total_tokens": 4175,
+    "completion_tokens": 575,
+    "calls": 6,
+    "wall_clock_s": 18.632,
+    "lines": {
+      "agents": {
+        "total_tokens": 4175,
+        "completion_tokens": 575,
+        "calls": 6
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}

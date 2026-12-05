@@ -1,0 +1,8 @@
+Could not refresh your Hugging Face access token: Cannot reach https://huggingface.co/oauth/token: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.. Will retry later.
+[transformers] Skipping caching allocator warmup for cuda:0: could not query device memory (CUDA error: uncorrectable ECC error encountered
+Search for `cudaErrorECCUncorrectable' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+)
+Loading weights:   0%|          | 0/883 [00:00<?, ?it/s]Loading weights:   0%|          | 0/883 [00:00<?, ?it/s]

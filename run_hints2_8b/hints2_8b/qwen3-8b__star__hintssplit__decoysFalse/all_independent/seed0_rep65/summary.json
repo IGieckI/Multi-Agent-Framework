@@ -1,0 +1,101 @@
+{
+  "ended_by": "max_steps",
+  "steps": 4,
+  "task": {
+    "initial": [
+      "broom",
+      "house",
+      "human",
+      "idea",
+      "legend",
+      "philosophy",
+      "rain",
+      "rock",
+      "wheat"
+    ],
+    "max_steps": 4,
+    "target": "closet",
+    "intermediate": [
+      "container"
+    ],
+    "distractors": [
+      "human",
+      "idea",
+      "legend",
+      "rain",
+      "rock",
+      "wheat"
+    ],
+    "path": [
+      [
+        "house",
+        "philosophy",
+        "container"
+      ],
+      [
+        "broom",
+        "container",
+        "closet"
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": false,
+    "all_solved": false,
+    "union_new_items": 2,
+    "union_coverage": 0.0067
+  },
+  "agents": {
+    "agent_00": {
+      "role": "hub",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "silo"
+      ],
+      "coverage": 0.0034,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_01": {
+      "role": "spoke",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "silo"
+      ],
+      "coverage": 0.0034,
+      "invalid": 1,
+      "no_valid_answers": 0
+    },
+    "agent_02": {
+      "role": "spoke",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "container"
+      ],
+      "coverage": 0.0034,
+      "invalid": 0,
+      "no_valid_answers": 0
+    }
+  },
+  "usage": {
+    "total_tokens": 7476,
+    "completion_tokens": 1083,
+    "calls": 12,
+    "wall_clock_s": 34.797,
+    "lines": {
+      "agents": {
+        "total_tokens": 7476,
+        "completion_tokens": 1083,
+        "calls": 12
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}

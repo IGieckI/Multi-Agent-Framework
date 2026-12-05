@@ -1,0 +1,11 @@
+node=slurmng-n4 job=76551 model=gemma3-12b grids=/scratch.hpc/giacomo.antonelli4/Multi-Agent-Framework/runs/renamed /scratch.hpc/giacomo.antonelli4/Multi-Agent-Framework/runs/renamed_share
+name, memory.total [MiB]
+NVIDIA L40, 46068 MiB
+gemma3-12b: google/gemma-3-12b-it on cuda:0 in torch.bfloat16
+20 runs, 1147 s
+40 runs, 2393 s
+60 runs, 7767 s
+80 runs, 13228 s
+100 runs, 19137 s
+120 runs, 25166 s
+gemma3-12b: 120 runs scored in 25166 s; cached vs full forward, largest |difference| 0.7936 nats over 120 runs

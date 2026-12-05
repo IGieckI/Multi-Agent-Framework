@@ -1,0 +1,80 @@
+{
+  "ended_by": "all_solved",
+  "steps": 2,
+  "task": {
+    "initial": [
+      "blade",
+      "domestication",
+      "grass",
+      "ocean",
+      "pirate ship",
+      "soil",
+      "sunglasses",
+      "tea",
+      "wind"
+    ],
+    "max_steps": 4,
+    "target": "windmill",
+    "intermediate": [
+      "wheat"
+    ],
+    "distractors": [
+      "blade",
+      "ocean",
+      "pirate ship",
+      "soil",
+      "sunglasses",
+      "tea"
+    ],
+    "path": [
+      [
+        "domestication",
+        "grass",
+        "wheat"
+      ],
+      [
+        "wheat",
+        "wind",
+        "windmill"
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": true,
+    "all_solved": true,
+    "union_new_items": 2,
+    "union_coverage": 0.0833
+  },
+  "agents": {
+    "agent_00": {
+      "role": "agent",
+      "solved": true,
+      "steps": 2,
+      "new_items": [
+        "wheat",
+        "windmill"
+      ],
+      "coverage": 0.0833,
+      "invalid": 0,
+      "no_valid_answers": 0
+    }
+  },
+  "usage": {
+    "total_tokens": 1172,
+    "completion_tokens": 171,
+    "calls": 2,
+    "wall_clock_s": 5.674,
+    "lines": {
+      "agents": {
+        "total_tokens": 1172,
+        "completion_tokens": 171,
+        "calls": 2
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}

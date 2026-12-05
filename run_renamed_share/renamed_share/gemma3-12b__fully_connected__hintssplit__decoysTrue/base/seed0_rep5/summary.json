@@ -1,0 +1,142 @@
+{
+  "ended_by": "max_steps",
+  "steps": 4,
+  "task": {
+    "initial": [
+      "darisop",
+      "fipeniv",
+      "fopikev",
+      "nasip",
+      "pugobem",
+      "roner",
+      "tarafat",
+      "vebif",
+      "zunaf"
+    ],
+    "max_steps": 4,
+    "target": "kobafev",
+    "intermediate": [
+      "takunun"
+    ],
+    "distractors": [
+      "darisop",
+      "fipeniv",
+      "pugobem",
+      "roner",
+      "tarafat",
+      "vebif"
+    ],
+    "path": [
+      [
+        "nasip",
+        "fopikev",
+        "takunun"
+      ],
+      [
+        "takunun",
+        "zunaf",
+        "kobafev"
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": true,
+    "all_solved": false,
+    "union_new_items": 9,
+    "union_coverage": 0.25
+  },
+  "agents": {
+    "agent_00": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "bobuvav"
+      ],
+      "coverage": 0.0278,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_01": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 4,
+      "new_items": [
+        "ditonez",
+        "kobafev",
+        "takunun"
+      ],
+      "coverage": 0.0833,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_02": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "sapop",
+        "takunun"
+      ],
+      "coverage": 0.0556,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_03": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "gokir",
+        "sapop",
+        "vanim"
+      ],
+      "coverage": 0.0833,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_04": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "sapop",
+        "takunun"
+      ],
+      "coverage": 0.0556,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_05": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "bugozaz",
+        "sapop",
+        "torozom"
+      ],
+      "coverage": 0.0833,
+      "invalid": 0,
+      "no_valid_answers": 0
+    }
+  },
+  "usage": {
+    "total_tokens": 26395,
+    "completion_tokens": 2839,
+    "calls": 25,
+    "wall_clock_s": 157.316,
+    "lines": {
+      "agents": {
+        "total_tokens": 26395,
+        "completion_tokens": 2839,
+        "calls": 25
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "ended_by": "max_steps",
+  "steps": 4,
+  "task": {
+    "initial": [
+      "bafokep",
+      "gafaf",
+      "gerisid",
+      "netap",
+      "novez",
+      "pekezad",
+      "ripiv",
+      "rutum",
+      "suker"
+    ],
+    "max_steps": 4,
+    "target": "kodis",
+    "intermediate": [
+      "fisap"
+    ],
+    "distractors": [
+      "bafokep",
+      "gafaf",
+      "novez",
+      "pekezad",
+      "rutum",
+      "suker"
+    ],
+    "path": [
+      [
+        "netap",
+        "gerisid",
+        "fisap"
+      ],
+      [
+        "ripiv",
+        "fisap",
+        "kodis"
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": false,
+    "all_solved": false,
+    "union_new_items": 9,
+    "union_coverage": 0.2368
+  },
+  "agents": {
+    "agent_00": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "fisap",
+        "fozus",
+        "ramab"
+      ],
+      "coverage": 0.0789,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_01": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "zetosob"
+      ],
+      "coverage": 0.0263,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_02": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "pizidur",
+        "zosef"
+      ],
+      "coverage": 0.0526,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_03": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "dovip",
+        "tosedef"
+      ],
+      "coverage": 0.0526,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_04": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "poraz"
+      ],
+      "coverage": 0.0263,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_05": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "fisap",
+        "fozus"
+      ],
+      "coverage": 0.0526,
+      "invalid": 0,
+      "no_valid_answers": 0
+    }
+  },
+  "usage": {
+    "total_tokens": 29441,
+    "completion_tokens": 3465,
+    "calls": 25,
+    "wall_clock_s": 294.263,
+    "lines": {
+      "agents": {
+        "total_tokens": 29441,
+        "completion_tokens": 3465,
+        "calls": 25
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}

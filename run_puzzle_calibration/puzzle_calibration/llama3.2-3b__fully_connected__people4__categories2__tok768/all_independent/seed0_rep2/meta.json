@@ -1,0 +1,430 @@
+{
+  "run_id": "seed0_rep2",
+  "config": {
+    "run": {
+      "name": "llama3.2-3b__fully_connected__people4__categories2__tok768",
+      "seed": 0,
+      "replicate": 2,
+      "versions": [
+        "all_independent"
+      ],
+      "baseline": "all_independent"
+    },
+    "task": {
+      "name": "puzzle",
+      "people": 4,
+      "categories": 2,
+      "max_steps": 3,
+      "clues": "all",
+      "direct": true,
+      "share_clues": false,
+      "prompts": "p1"
+    },
+    "engine": {
+      "backend": "hf_local",
+      "model": "meta-llama/Llama-3.2-3B-Instruct",
+      "revision": "0cb88a4f764b7a12671c53f0838cd831a0843b95",
+      "max_concurrency": 1,
+      "persona_host": false,
+      "agent_models": null,
+      "publish_on_no_op": false,
+      "log_confidence": false
+    },
+    "summarizer": null,
+    "sampling": {
+      "temperature": 1.0,
+      "top_p": 1.0,
+      "top_k": 0,
+      "max_tokens": 768,
+      "reasoning": false,
+      "agent_temperatures": null,
+      "sweep_temperatures": null
+    },
+    "protocol": {
+      "roles": {
+        "explorer": {
+          "count": 6,
+          "where": null,
+          "visible_fields": null
+        }
+      },
+      "structure": {
+        "generator": "complete"
+      },
+      "rules": [],
+      "schedule": "all_at_once",
+      "constraints": [],
+      "channels": {}
+    },
+    "context": {
+      "max_prompt_tokens": 6000,
+      "truncation": "oldest_first"
+    },
+    "retries": {
+      "max_parse_attempts": 3,
+      "max_attempts": 3
+    },
+    "budget": {
+      "total_tokens": null,
+      "completion_tokens": null,
+      "calls": null,
+      "steps": 1,
+      "wall_clock_s": 3600.0,
+      "step_reserve": {},
+      "match": null,
+      "show_matched_budget": false
+    },
+    "personas": {},
+    "agent_personas": null
+  },
+  "protocol": {
+    "roles": {
+      "explorer": {
+        "count": 6,
+        "where": null,
+        "visible_fields": null
+      }
+    },
+    "structure": {
+      "generator": "complete"
+    },
+    "rules": [],
+    "schedule": "all_at_once",
+    "constraints": [],
+    "channels": {}
+  },
+  "agents": {
+    "agent_00": "explorer",
+    "agent_01": "explorer",
+    "agent_02": "explorer",
+    "agent_03": "explorer",
+    "agent_04": "explorer",
+    "agent_05": "explorer"
+  },
+  "message_types": {
+    "message": [
+      "text"
+    ],
+    "reasoning": [
+      "text"
+    ],
+    "result.answer": [
+      "answer"
+    ],
+    "task": [
+      "text"
+    ],
+    "verdict": [
+      "text"
+    ]
+  },
+  "phases": [
+    [
+      "agent_00",
+      "agent_01",
+      "agent_02",
+      "agent_03",
+      "agent_04",
+      "agent_05"
+    ]
+  ],
+  "visible_fields": {
+    "agent_00": [
+      "categories",
+      "clues",
+      "own_answers",
+      "people",
+      "steps_left"
+    ],
+    "agent_01": [
+      "categories",
+      "clues",
+      "own_answers",
+      "people",
+      "steps_left"
+    ],
+    "agent_02": [
+      "categories",
+      "clues",
+      "own_answers",
+      "people",
+      "steps_left"
+    ],
+    "agent_03": [
+      "categories",
+      "clues",
+      "own_answers",
+      "people",
+      "steps_left"
+    ],
+    "agent_04": [
+      "categories",
+      "clues",
+      "own_answers",
+      "people",
+      "steps_left"
+    ],
+    "agent_05": [
+      "categories",
+      "clues",
+      "own_answers",
+      "people",
+      "steps_left"
+    ]
+  },
+  "social_blocks": {
+    "agent_00": [],
+    "agent_01": [],
+    "agent_02": [],
+    "agent_03": [],
+    "agent_04": [],
+    "agent_05": []
+  },
+  "message_slot": {
+    "agent_00": false,
+    "agent_01": false,
+    "agent_02": false,
+    "agent_03": false,
+    "agent_04": false,
+    "agent_05": false
+  },
+  "personas": {},
+  "agent_personas": null,
+  "task": {
+    "people": [
+      "Anna",
+      "Carla",
+      "Gina",
+      "Ivo"
+    ],
+    "categories": [
+      [
+        "House",
+        [
+          "blue",
+          "green",
+          "white",
+          "yellow"
+        ]
+      ],
+      [
+        "Pet",
+        [
+          "cat",
+          "fish",
+          "parrot",
+          "rabbit"
+        ]
+      ]
+    ],
+    "solution": [
+      [
+        "Anna",
+        [
+          "green",
+          "cat"
+        ]
+      ],
+      [
+        "Carla",
+        [
+          "yellow",
+          "fish"
+        ]
+      ],
+      [
+        "Gina",
+        [
+          "blue",
+          "rabbit"
+        ]
+      ],
+      [
+        "Ivo",
+        [
+          "white",
+          "parrot"
+        ]
+      ]
+    ],
+    "solution_text": "Anna: green, cat; Carla: yellow, fish; Gina: blue, rabbit; Ivo: white, parrot",
+    "clues": [
+      "The parrot owner does not live in the blue house.",
+      "Carla owns the fish.",
+      "The fish owner lives in the yellow house.",
+      "The cat owner lives in the green house.",
+      "Gina lives in the blue house.",
+      "Anna lives in the green house."
+    ],
+    "clue_data": [
+      [
+        "diff",
+        1,
+        2,
+        0,
+        0
+      ],
+      [
+        "is",
+        1,
+        1,
+        1
+      ],
+      [
+        "same",
+        1,
+        1,
+        0,
+        3
+      ],
+      [
+        "same",
+        1,
+        0,
+        0,
+        1
+      ],
+      [
+        "is",
+        2,
+        0,
+        0
+      ],
+      [
+        "is",
+        0,
+        0,
+        1
+      ]
+    ]
+  },
+  "clues_dealt": {
+    "agent_00": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "agent_01": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "agent_02": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "agent_03": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "agent_04": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "agent_05": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "solutions_left": {
+    "agent_00": 1,
+    "agent_01": 1,
+    "agent_02": 1,
+    "agent_03": 1,
+    "agent_04": 1,
+    "agent_05": 1
+  },
+  "prompts": "p1",
+  "prompts_hash": "dded7056dc907eb3f3ff574afcefdb7349cf08dda1f2b61b3a009a4b8cf8cf3d",
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "top_k": 0,
+    "max_tokens": 768,
+    "reasoning": false,
+    "seed": null
+  },
+  "agent_temperatures": {},
+  "engine": {
+    "backend": "hf_local",
+    "engine": "transformers",
+    "engine_version": "5.22.0",
+    "model_id": "meta-llama/Llama-3.2-3B-Instruct",
+    "revision": "0cb88a4f764b7a12671c53f0838cd831a0843b95",
+    "requested_revision": "0cb88a4f764b7a12671c53f0838cd831a0843b95",
+    "parameters": 3212749824,
+    "torch_version": "2.11.0+cu128",
+    "dtype": "torch.float16",
+    "quantization": "none",
+    "context_window": 131072,
+    "device": "cuda:0",
+    "prefix_caching": false,
+    "sampling_settings": "from Sampling",
+    "log_confidence": false
+  },
+  "agent_models": null,
+  "summarizer": null,
+  "prompt_token_count": "backend",
+  "budget": {
+    "caps": {
+      "total_tokens": null,
+      "completion_tokens": null,
+      "calls": null,
+      "steps": 1,
+      "wall_clock_s": 3600.0
+    },
+    "step_reserve": {},
+    "match": null
+  },
+  "shared_context": false,
+  "persona_host": null,
+  "started_at": "2026-12-02T03:58:02",
+  "environment": {
+    "git": {
+      "commit": "776e84b15c05f8cac421c990b015dfe5b087760e",
+      "dirty": false
+    },
+    "python": "3.11.18",
+    "platform": "Linux-6.12.115+deb13.1-amd64-x86_64-with-glibc2.41",
+    "libraries": {
+      "torch": "2.11.0+cu128",
+      "transformers": "5.22.0",
+      "accelerate": "1.15.0",
+      "sentence-transformers": "6.2.0",
+      "numpy": "2.4.6",
+      "pydantic": "2.14.2"
+    },
+    "hardware": {
+      "torch_loaded": true,
+      "cuda": "12.8",
+      "gpus": [
+        {
+          "name": "NVIDIA GeForce RTX 2080 Ti",
+          "memory_mb": 10821
+        }
+      ]
+    }
+  }
+}

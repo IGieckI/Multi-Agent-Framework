@@ -1,0 +1,19 @@
+node=ws3gpu1-ng job=74712 model=qwen3-4b grids=runs/followup runs/hints2
+name, memory.total [MiB]
+NVIDIA GeForce RTX 2080 Ti, 11264 MiB
+qwen3-4b: Qwen/Qwen3-4B on cuda:0 in torch.float16
+100 runs, 164 s
+200 runs, 429 s
+300 runs, 769 s
+400 runs, 1202 s
+500 runs, 1659 s
+600 runs, 1975 s
+700 runs, 2411 s
+800 runs, 2605 s
+900 runs, 3153 s
+1000 runs, 3656 s
+1100 runs, 4260 s
+1200 runs, 4865 s
+1300 runs, 5179 s
+1400 runs, 5580 s
+qwen3-4b: 1437 runs scored in 5736 s

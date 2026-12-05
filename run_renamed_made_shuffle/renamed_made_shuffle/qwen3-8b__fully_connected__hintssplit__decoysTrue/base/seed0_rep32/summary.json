@@ -1,0 +1,148 @@
+{
+  "ended_by": "all_solved",
+  "steps": 4,
+  "task": {
+    "initial": [
+      "batuv",
+      "dazak",
+      "dipaken",
+      "kotef",
+      "kozut",
+      "momen",
+      "pavupug",
+      "rumuk",
+      "vuzuk"
+    ],
+    "max_steps": 4,
+    "target": "vezafag",
+    "intermediate": [
+      "zosonus"
+    ],
+    "distractors": [
+      "batuv",
+      "dipaken",
+      "kotef",
+      "kozut",
+      "rumuk",
+      "vuzuk"
+    ],
+    "path": [
+      [
+        "momen",
+        "dazak",
+        "zosonus"
+      ],
+      [
+        "pavupug",
+        "zosonus",
+        "vezafag"
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": true,
+    "all_solved": true,
+    "union_new_items": 8,
+    "union_coverage": 0.4706
+  },
+  "agents": {
+    "agent_00": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 4,
+      "new_items": [
+        "fobotap",
+        "vezafag",
+        "zosonus"
+      ],
+      "coverage": 0.1765,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_01": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 4,
+      "new_items": [
+        "figakef",
+        "vezafag",
+        "zirog",
+        "zosonus"
+      ],
+      "coverage": 0.2353,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_02": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 4,
+      "new_items": [
+        "dakezir",
+        "repez",
+        "vezafag",
+        "zosonus"
+      ],
+      "coverage": 0.2353,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_03": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 4,
+      "new_items": [
+        "vezafag",
+        "zirog",
+        "zosonus"
+      ],
+      "coverage": 0.1765,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_04": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 3,
+      "new_items": [
+        "repez",
+        "vezafag",
+        "zosonus"
+      ],
+      "coverage": 0.1765,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_05": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 4,
+      "new_items": [
+        "maguket",
+        "vezafag",
+        "zosonus"
+      ],
+      "coverage": 0.1765,
+      "invalid": 0,
+      "no_valid_answers": 0
+    }
+  },
+  "usage": {
+    "total_tokens": 27771,
+    "completion_tokens": 3429,
+    "calls": 23,
+    "wall_clock_s": 121.673,
+    "lines": {
+      "agents": {
+        "total_tokens": 27771,
+        "completion_tokens": 3429,
+        "calls": 23
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}

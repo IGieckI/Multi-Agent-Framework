@@ -1,0 +1,179 @@
+{
+  "ended_by": "budget:steps",
+  "steps": 1,
+  "task": {
+    "people": [
+      "Anna",
+      "Carla",
+      "Gina",
+      "Ivo"
+    ],
+    "categories": [
+      [
+        "House",
+        [
+          "blue",
+          "green",
+          "white",
+          "yellow"
+        ]
+      ],
+      [
+        "Pet",
+        [
+          "cat",
+          "fish",
+          "parrot",
+          "rabbit"
+        ]
+      ]
+    ],
+    "solution": [
+      [
+        "Anna",
+        [
+          "green",
+          "cat"
+        ]
+      ],
+      [
+        "Carla",
+        [
+          "yellow",
+          "fish"
+        ]
+      ],
+      [
+        "Gina",
+        [
+          "blue",
+          "rabbit"
+        ]
+      ],
+      [
+        "Ivo",
+        [
+          "white",
+          "parrot"
+        ]
+      ]
+    ],
+    "solution_text": "Anna: green, cat; Carla: yellow, fish; Gina: blue, rabbit; Ivo: white, parrot",
+    "clues": [
+      "The parrot owner does not live in the blue house.",
+      "Carla owns the fish.",
+      "The fish owner lives in the yellow house.",
+      "The cat owner lives in the green house.",
+      "Gina lives in the blue house.",
+      "Anna lives in the green house."
+    ],
+    "clue_data": [
+      [
+        "diff",
+        1,
+        2,
+        0,
+        0
+      ],
+      [
+        "is",
+        1,
+        1,
+        1
+      ],
+      [
+        "same",
+        1,
+        1,
+        0,
+        3
+      ],
+      [
+        "same",
+        1,
+        0,
+        0,
+        1
+      ],
+      [
+        "is",
+        2,
+        0,
+        0
+      ],
+      [
+        "is",
+        0,
+        0,
+        1
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": true,
+    "all_solved": true,
+    "vote_solved": 1.0
+  },
+  "agents": {
+    "agent_00": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 1,
+      "cells_correct": 1.0,
+      "no_valid_answers": 0
+    },
+    "agent_01": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 1,
+      "cells_correct": 1.0,
+      "no_valid_answers": 0
+    },
+    "agent_02": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 1,
+      "cells_correct": 1.0,
+      "no_valid_answers": 0
+    },
+    "agent_03": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 1,
+      "cells_correct": 1.0,
+      "no_valid_answers": 0
+    },
+    "agent_04": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 1,
+      "cells_correct": 1.0,
+      "no_valid_answers": 0
+    },
+    "agent_05": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 1,
+      "cells_correct": 1.0,
+      "no_valid_answers": 0
+    }
+  },
+  "usage": {
+    "total_tokens": 5504,
+    "completion_tokens": 3038,
+    "calls": 6,
+    "wall_clock_s": 254.817,
+    "lines": {
+      "agents": {
+        "total_tokens": 5504,
+        "completion_tokens": 3038,
+        "calls": 6
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+node=ws2gpu1-ng job=74713 model=llama3.2-3b grids=runs/followup runs/hints2
+name, memory.total [MiB]
+NVIDIA GeForce RTX 2080 Ti, 11264 MiB
+llama3.2-3b: meta-llama/Llama-3.2-3B-Instruct on cuda:0 in torch.float16
+100 runs, 133 s
+200 runs, 357 s
+300 runs, 588 s
+400 runs, 861 s
+500 runs, 1149 s
+600 runs, 1405 s
+700 runs, 1720 s
+800 runs, 1883 s
+900 runs, 2194 s
+1000 runs, 2493 s
+1100 runs, 2850 s
+1200 runs, 3207 s
+1300 runs, 3428 s
+1400 runs, 3687 s
+llama3.2-3b: 1440 runs scored in 3798 s

@@ -1,0 +1,79 @@
+{
+  "ended_by": "max_steps",
+  "steps": 4,
+  "task": {
+    "initial": [
+      "animal",
+      "coffin",
+      "flying fish",
+      "forest",
+      "goat",
+      "rainbow",
+      "rock",
+      "smog",
+      "wood"
+    ],
+    "max_steps": 4,
+    "target": "gravestone",
+    "intermediate": [
+      "grave"
+    ],
+    "distractors": [
+      "animal",
+      "flying fish",
+      "goat",
+      "rainbow",
+      "smog",
+      "wood"
+    ],
+    "path": [
+      [
+        "coffin",
+        "forest",
+        "grave"
+      ],
+      [
+        "grave",
+        "rock",
+        "gravestone"
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": false,
+    "all_solved": false,
+    "union_new_items": 1,
+    "union_coverage": 0.0029
+  },
+  "agents": {
+    "agent_00": {
+      "role": "agent",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "grave"
+      ],
+      "coverage": 0.0029,
+      "invalid": 0,
+      "no_valid_answers": 0
+    }
+  },
+  "usage": {
+    "total_tokens": 2334,
+    "completion_tokens": 333,
+    "calls": 4,
+    "wall_clock_s": 11.147,
+    "lines": {
+      "agents": {
+        "total_tokens": 2334,
+        "completion_tokens": 333,
+        "calls": 4
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+node=ws2gpu1-ng job=74700 model=qwen3-4b grids=runs/followup --limit 3
+name, memory.total [MiB]
+NVIDIA GeForce RTX 2080 Ti, 11264 MiB
+qwen3-4b: Qwen/Qwen3-4B on cuda:0 in torch.float16
+qwen3-4b: 3 runs scored in 17 s

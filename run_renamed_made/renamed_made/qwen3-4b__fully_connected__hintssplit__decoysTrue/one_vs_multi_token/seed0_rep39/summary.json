@@ -1,0 +1,80 @@
+{
+  "ended_by": "budget:total_tokens",
+  "steps": 59,
+  "task": {
+    "initial": [
+      "gapak",
+      "kidib",
+      "kigem",
+      "metod",
+      "mubifez",
+      "pipaz",
+      "setoron",
+      "tazoros",
+      "zozep"
+    ],
+    "max_steps": 240,
+    "target": "teranov",
+    "intermediate": [
+      "sotar"
+    ],
+    "distractors": [
+      "gapak",
+      "kidib",
+      "kigem",
+      "metod",
+      "mubifez",
+      "tazoros"
+    ],
+    "path": [
+      [
+        "setoron",
+        "pipaz",
+        "sotar"
+      ],
+      [
+        "sotar",
+        "zozep",
+        "teranov"
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": false,
+    "all_solved": false,
+    "union_new_items": 2,
+    "union_coverage": 0.0667
+  },
+  "agents": {
+    "agent_00": {
+      "role": "agent",
+      "solved": false,
+      "steps": 58,
+      "new_items": [
+        "sotar",
+        "tafanor"
+      ],
+      "coverage": 0.0667,
+      "invalid": 0,
+      "no_valid_answers": 0
+    }
+  },
+  "usage": {
+    "total_tokens": 33727,
+    "completion_tokens": 3688,
+    "calls": 58,
+    "wall_clock_s": 234.867,
+    "lines": {
+      "agents": {
+        "total_tokens": 33727,
+        "completion_tokens": 3688,
+        "calls": 58
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}

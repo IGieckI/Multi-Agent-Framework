@@ -1,0 +1,144 @@
+{
+  "ended_by": "all_solved",
+  "steps": 4,
+  "task": {
+    "initial": [
+      "baker",
+      "chicken",
+      "chocolate",
+      "dawn",
+      "dough",
+      "earthquake",
+      "metal",
+      "rivulet",
+      "sky"
+    ],
+    "max_steps": 4,
+    "target": "cookie",
+    "intermediate": [
+      "cookie dough"
+    ],
+    "distractors": [
+      "chicken",
+      "dawn",
+      "earthquake",
+      "metal",
+      "rivulet",
+      "sky"
+    ],
+    "path": [
+      [
+        "chocolate",
+        "dough",
+        "cookie dough"
+      ],
+      [
+        "baker",
+        "cookie dough",
+        "cookie"
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": true,
+    "all_solved": true,
+    "union_new_items": 3,
+    "union_coverage": 0.3333
+  },
+  "agents": {
+    "agent_00": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 4,
+      "new_items": [
+        "cookie",
+        "cookie dough",
+        "idea"
+      ],
+      "coverage": 0.3333,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_01": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 4,
+      "new_items": [
+        "cookie",
+        "cookie dough"
+      ],
+      "coverage": 0.2222,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_02": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 4,
+      "new_items": [
+        "cookie",
+        "cookie dough",
+        "idea"
+      ],
+      "coverage": 0.3333,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_03": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 4,
+      "new_items": [
+        "cookie",
+        "cookie dough",
+        "idea"
+      ],
+      "coverage": 0.3333,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_04": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 4,
+      "new_items": [
+        "cookie",
+        "cookie dough",
+        "idea"
+      ],
+      "coverage": 0.3333,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_05": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 2,
+      "new_items": [
+        "cookie",
+        "cookie dough"
+      ],
+      "coverage": 0.2222,
+      "invalid": 0,
+      "no_valid_answers": 0
+    }
+  },
+  "usage": {
+    "total_tokens": 24706,
+    "completion_tokens": 2679,
+    "calls": 22,
+    "wall_clock_s": 92.701,
+    "lines": {
+      "agents": {
+        "total_tokens": 24706,
+        "completion_tokens": 2679,
+        "calls": 22
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}

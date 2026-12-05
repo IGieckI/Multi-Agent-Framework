@@ -1,0 +1,145 @@
+{
+  "ended_by": "all_solved",
+  "steps": 4,
+  "task": {
+    "initial": [
+      "derumek",
+      "nimarez",
+      "ninoned",
+      "rikumoz",
+      "sarikob",
+      "sereker",
+      "suged",
+      "vanunov",
+      "zobazip"
+    ],
+    "max_steps": 4,
+    "target": "kesip",
+    "intermediate": [
+      "bovadob"
+    ],
+    "distractors": [
+      "derumek",
+      "ninoned",
+      "rikumoz",
+      "sereker",
+      "suged",
+      "zobazip"
+    ],
+    "path": [
+      [
+        "nimarez",
+        "vanunov",
+        "bovadob"
+      ],
+      [
+        "sarikob",
+        "bovadob",
+        "kesip"
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": true,
+    "all_solved": true,
+    "union_new_items": 5,
+    "union_coverage": 0.0382
+  },
+  "agents": {
+    "agent_00": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 4,
+      "new_items": [
+        "bovadob",
+        "kesip",
+        "rimufoz"
+      ],
+      "coverage": 0.0229,
+      "invalid": 0,
+      "no_valid_answers": 1
+    },
+    "agent_01": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 3,
+      "new_items": [
+        "bovadob",
+        "kesip",
+        "nomez"
+      ],
+      "coverage": 0.0229,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_02": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 4,
+      "new_items": [
+        "bovadob",
+        "dekopuk",
+        "kesip"
+      ],
+      "coverage": 0.0229,
+      "invalid": 0,
+      "no_valid_answers": 1
+    },
+    "agent_03": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 2,
+      "new_items": [
+        "bovadob",
+        "kesip"
+      ],
+      "coverage": 0.0153,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_04": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 4,
+      "new_items": [
+        "bovadob",
+        "kesip",
+        "nomez"
+      ],
+      "coverage": 0.0229,
+      "invalid": 0,
+      "no_valid_answers": 1
+    },
+    "agent_05": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 4,
+      "new_items": [
+        "bovadob",
+        "kesip",
+        "rimufoz"
+      ],
+      "coverage": 0.0229,
+      "invalid": 0,
+      "no_valid_answers": 1
+    }
+  },
+  "usage": {
+    "total_tokens": 37372,
+    "completion_tokens": 5393,
+    "calls": 32,
+    "wall_clock_s": 192.905,
+    "lines": {
+      "agents": {
+        "total_tokens": 37372,
+        "completion_tokens": 5393,
+        "calls": 32
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}

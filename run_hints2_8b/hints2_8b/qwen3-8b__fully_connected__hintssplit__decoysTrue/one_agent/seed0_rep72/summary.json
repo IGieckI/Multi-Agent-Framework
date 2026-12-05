@@ -1,0 +1,79 @@
+{
+  "ended_by": "all_solved",
+  "steps": 4,
+  "task": {
+    "initial": [
+      "bird",
+      "brick",
+      "cart",
+      "earth",
+      "hedgehog",
+      "mars",
+      "meat",
+      "ocean"
+    ],
+    "max_steps": 4,
+    "target": "wagon",
+    "intermediate": [
+      "wall"
+    ],
+    "distractors": [
+      "bird",
+      "earth",
+      "hedgehog",
+      "mars",
+      "meat",
+      "ocean"
+    ],
+    "path": [
+      [
+        "brick",
+        "brick",
+        "wall"
+      ],
+      [
+        "cart",
+        "wall",
+        "wagon"
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": true,
+    "all_solved": true,
+    "union_new_items": 2,
+    "union_coverage": 0.0714
+  },
+  "agents": {
+    "agent_00": {
+      "role": "agent",
+      "solved": true,
+      "steps": 4,
+      "new_items": [
+        "wagon",
+        "wall"
+      ],
+      "coverage": 0.0714,
+      "invalid": 0,
+      "no_valid_answers": 0
+    }
+  },
+  "usage": {
+    "total_tokens": 2240,
+    "completion_tokens": 285,
+    "calls": 4,
+    "wall_clock_s": 9.567,
+    "lines": {
+      "agents": {
+        "total_tokens": 2240,
+        "completion_tokens": 285,
+        "calls": 4
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}

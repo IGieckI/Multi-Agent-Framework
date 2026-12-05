@@ -1,0 +1,13 @@
+node=slurmng-n2 job=76550 model=qwen3-8b grids=/scratch.hpc/giacomo.antonelli4/Multi-Agent-Framework/runs/renamed /scratch.hpc/giacomo.antonelli4/Multi-Agent-Framework/runs/renamed_share /scratch.hpc/giacomo.antonelli4/Multi-Agent-Framework/runs/main --cells fully_connected
+name, memory.total [MiB]
+NVIDIA L40, 46068 MiB
+qwen3-8b: Qwen/Qwen3-8B on cuda:0 in torch.bfloat16
+20 runs, 1769 s
+40 runs, 3569 s
+60 runs, 6441 s
+80 runs, 9707 s
+100 runs, 13205 s
+120 runs, 16779 s
+140 runs, 17368 s
+160 runs, 19110 s
+qwen3-8b: 160 runs scored in 19110 s; cached vs full forward, largest |difference| 1.0212 nats over 149 runs

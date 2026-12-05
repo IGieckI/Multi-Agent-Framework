@@ -1,0 +1,4629 @@
+{
+  "experiment": "mixed_hints",
+  "grid": {
+    "name": "mixed_hints",
+    "base": {
+      "task": {
+        "name": "wordcraft",
+        "type": "targeted",
+        "max_steps": 4,
+        "repeat_consumes_step": true,
+        "prompts": "v2",
+        "depth": 2,
+        "distractors": 6,
+        "notes": 2,
+        "allow_shortcuts": false
+      },
+      "engine": {
+        "max_concurrency": 1
+      },
+      "sampling": {
+        "temperature": 1.0
+      },
+      "context": {
+        "max_prompt_tokens": 6000,
+        "truncation": "oldest_first"
+      },
+      "retries": {
+        "max_parse_attempts": 3,
+        "max_attempts": 3
+      },
+      "budget": {
+        "wall_clock_s": 3600
+      }
+    },
+    "models": [
+      "mix-qgl"
+    ],
+    "protocols": [
+      {
+        "name": "fully_connected",
+        "file": "configs/protocols/fully_connected.yaml",
+        "personas": {}
+      },
+      {
+        "name": "star",
+        "file": "configs/protocols/star2.yaml",
+        "personas": {
+          "hub": "prompts/v1/personas/hub.txt",
+          "spoke": "prompts/v1/personas/spoke.txt"
+        }
+      }
+    ],
+    "task": [
+      {
+        "hints": "split",
+        "decoys": true
+      },
+      {
+        "hints": "all",
+        "decoys": true
+      }
+    ],
+    "versions": [
+      "base",
+      "all_independent"
+    ],
+    "replicates": 40,
+    "seed": 0
+  },
+  "grid_sha256": "71fb5f3938b90c03fbd9134ec9874acce5cfbbeca61ac87c2ae14e96b132b48c",
+  "models": {
+    "qwen3-4b": {
+      "family": "qwen3",
+      "model": "Qwen/Qwen3-4B",
+      "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "parameters": 4022468096,
+      "link": "https://huggingface.co/Qwen/Qwen3-4B",
+      "gated": false,
+      "native_reasoning": true,
+      "sampling": {
+        "max_tokens": 256,
+        "reasoning": false,
+        "top_p": 1.0,
+        "top_k": 0
+      }
+    },
+    "gemma3-4b": {
+      "family": "gemma3",
+      "model": "google/gemma-3-4b-it",
+      "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+      "parameters": 4300079472,
+      "link": "https://huggingface.co/google/gemma-3-4b-it",
+      "gated": true,
+      "native_reasoning": false,
+      "sampling": {
+        "max_tokens": 256,
+        "reasoning": false,
+        "top_p": 1.0,
+        "top_k": 0
+      }
+    },
+    "llama3.2-3b": {
+      "family": "llama3.2",
+      "model": "meta-llama/Llama-3.2-3B-Instruct",
+      "revision": "0cb88a4f764b7a12671c53f0838cd831a0843b95",
+      "parameters": 3212749824,
+      "link": "https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct",
+      "gated": true,
+      "native_reasoning": false,
+      "sampling": {
+        "max_tokens": 256,
+        "reasoning": false,
+        "top_p": 1.0,
+        "top_k": 0
+      }
+    }
+  },
+  "teams": {
+    "mix-qgl": [
+      "qwen3-4b",
+      "gemma3-4b",
+      "llama3.2-3b"
+    ]
+  },
+  "units": [
+    {
+      "id": "mix-qgl__fully_connected__hintssplit__decoysTrue/rep0",
+      "cell": "mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "replicate": 0,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep0",
+          "config_sha256": "32a75edebda6785cf37ccdca7114827e1cb971cbeeca6a715a879cf4dfa4cd47",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep0",
+          "config_sha256": "92bc22b4e20e051417e97b319c63319149ccd05d21f23171f76bb84426ef4236",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintssplit__decoysTrue/rep1",
+      "cell": "mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "replicate": 1,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep1",
+          "config_sha256": "5a665c2d986962d52b8da0c5e21e5757b09134ae6acf50783479163588c78ede",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep1",
+          "config_sha256": "f1ee98693b185ddbcb8526e3dbdca7f86e2266a8705206332f2807e01817a821",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintssplit__decoysTrue/rep2",
+      "cell": "mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "replicate": 2,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep2",
+          "config_sha256": "ace086d1890ed3e9a734aa18aa4a52d56e3059d99f1688e0ce705848d5a5a5d7",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep2",
+          "config_sha256": "731e9fb31de9a432b8aa26a3a6a06ac8ca78dd563c1d80e935cb9551b4b3ef4e",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintssplit__decoysTrue/rep3",
+      "cell": "mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "replicate": 3,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep3",
+          "config_sha256": "4d6aebce9d64901d08d74a1fc11e7b4e52e8d79c0e1ab84b830bf5ebbfbf2316",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep3",
+          "config_sha256": "53938bf7eaeb3fe0fab666517e53ce05e018e25e152b40efb0c5b53d54dfe12f",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintssplit__decoysTrue/rep4",
+      "cell": "mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "replicate": 4,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep4",
+          "config_sha256": "80faedd3b23e9b8c4a241031f21c7d2c38da8eaf8b5b75c35bafccd756a4f5ef",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep4",
+          "config_sha256": "200fcf18293944597dd245963a9628f16b48e2c7bc35f3ec6db47275eaec2c25",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintssplit__decoysTrue/rep5",
+      "cell": "mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "replicate": 5,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep5",
+          "config_sha256": "c208ce80df5ee1ca54effa767f70a9c93b4e5d869b7d7e2e24fbed1b3e42c820",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep5",
+          "config_sha256": "65f5d8dd146ac0269858c21ede7bd4409dc3d6026831dd9774b0734777b699e2",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintssplit__decoysTrue/rep6",
+      "cell": "mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "replicate": 6,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep6",
+          "config_sha256": "eb639594c1fdef244507c81084daf4964ccdf7301af8e1e65efb9d32a958705c",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep6",
+          "config_sha256": "a021c734a9744a32fdaf832d67d731e259457791cf07fa721b5c21da81e5a145",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintssplit__decoysTrue/rep7",
+      "cell": "mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "replicate": 7,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep7",
+          "config_sha256": "20f463f8ce67ad41f206a34edbe89f71cbb944d4b0253ce41c145ffc2e7f9326",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep7",
+          "config_sha256": "e28c533ab929bb8f3f2bd8f8427ec286e39dd10118b77f531e1b7d5af3bca3d0",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintssplit__decoysTrue/rep8",
+      "cell": "mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "replicate": 8,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep8",
+          "config_sha256": "54af71eb4dcd2e4f41610fd7bda04ac8e0c4789b0f91b25d73ea37f59dd85b62",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep8",
+          "config_sha256": "8ba09c53c40fdb3cb778de2079a1d864303eca3523ba2d3a7830ea7582f178f1",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintssplit__decoysTrue/rep9",
+      "cell": "mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "replicate": 9,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep9",
+          "config_sha256": "5090e3db5f79d2dcfa068a7b5f8da33174d691a4977f6b494952ba565a47b310",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep9",
+          "config_sha256": "e59d485eb1609f4e6dfc2fdf24cdbddaf89b2e054b5da269f65c40ae62e8f4ea",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintssplit__decoysTrue/rep10",
+      "cell": "mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "replicate": 10,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep10",
+          "config_sha256": "8a026d2825238a4ba3b57d76d4cc04e3a74e044510d904920a82f1edc532e76b",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep10",
+          "config_sha256": "4d78ef4f6e1150873a553788053ad9dc8b48bc75c2db51e500cbae6b3cc9508e",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintssplit__decoysTrue/rep11",
+      "cell": "mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "replicate": 11,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep11",
+          "config_sha256": "8e7a924be6876ff295dd2073622e45d530956b36b9a78d981e5826be05f877fd",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep11",
+          "config_sha256": "1f238d4ebd0f23bf3653dd67c17b187abc03a4f4ff01472c0ef310f72986fae5",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintssplit__decoysTrue/rep12",
+      "cell": "mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "replicate": 12,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep12",
+          "config_sha256": "c0ccc77632f348724f9f57ebb0c4c3d81324c701fa8ad4e0b183249ce1a77e75",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep12",
+          "config_sha256": "5b28f85c29d851ad82d81e9a27e45ff40cfb3483543410bfdb6899a43793f720",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintssplit__decoysTrue/rep13",
+      "cell": "mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "replicate": 13,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep13",
+          "config_sha256": "18c6eed37f985ee4a28976db714d1deb45349f00e7d65c922547a205b25baca4",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep13",
+          "config_sha256": "d72cd23a8103343fea8c9eb7041bbd2e7d01a4516f8bbafa4a8a65d6d2e5dc07",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintssplit__decoysTrue/rep14",
+      "cell": "mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "replicate": 14,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep14",
+          "config_sha256": "86a9ee13ac2ca6d59369bd9b7b52b7e99152ec1f61fb8fae72e1ee3ca8059106",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep14",
+          "config_sha256": "8ae173b8184f29ffa17ad9305f963e59033966a454f3d8f944917f21e6c79813",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintssplit__decoysTrue/rep15",
+      "cell": "mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "replicate": 15,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep15",
+          "config_sha256": "f861352464ed1f6e3b3104af70510fc0a4e3df4b0ee7d698946e402b05155604",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep15",
+          "config_sha256": "d95ec4f8e348c3849e7d83101eaae5540f17e64660ed31280910b0fe35767a72",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintssplit__decoysTrue/rep16",
+      "cell": "mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "replicate": 16,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep16",
+          "config_sha256": "c5dd15c613091adbf481b35d7ec98cc37cc91ae32fe7b563140fc484dcf49485",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep16",
+          "config_sha256": "e4a2a1741dbcef5406511cef065a8c31c1f2c2db013d4b9a8fe5d4e86fe7dddf",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintssplit__decoysTrue/rep17",
+      "cell": "mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "replicate": 17,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep17",
+          "config_sha256": "8f180e82ef8143e6113d26b74e2b876f316c548a941e4494a92a8daf96e62c8d",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep17",
+          "config_sha256": "7fb2faba921947aa9e93def39dc41bc1753e310a03f97114b9eec034c963f5b5",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintssplit__decoysTrue/rep18",
+      "cell": "mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "replicate": 18,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep18",
+          "config_sha256": "7adbdd9743a2fb124cc7bdfd72f30b9646e953b5b34b60880941b6316294f30f",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep18",
+          "config_sha256": "d43618598dff2ab636d56fcd4e67966a5277217a29d12e39fce0567a7ac9bd7d",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintssplit__decoysTrue/rep19",
+      "cell": "mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "replicate": 19,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep19",
+          "config_sha256": "2e10458d9698b20f77d6f6cce907ff27ff5586dfc4af3ac74faedb54f41832ee",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep19",
+          "config_sha256": "0a7af2a19ddcb3785fa6b5a5c9c2e8aa239692522ca18cbc08e327ec9a3cca46",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintssplit__decoysTrue/rep20",
+      "cell": "mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "replicate": 20,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep20",
+          "config_sha256": "8fbf0a800fa7273ac2c3b1122317ac31ec9040d90048edd5ed55b8c784df45ac",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep20",
+          "config_sha256": "8ed978657b7d80a9f82f7333667573e5b03b717ea144a9f2e09791ecd9c4b2cc",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintssplit__decoysTrue/rep21",
+      "cell": "mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "replicate": 21,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep21",
+          "config_sha256": "4aad53693b3208e178790f80d86606dba2d7dcc9a34d52324ec464de06655f17",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep21",
+          "config_sha256": "9e6a1fa8b77ec0df25bd84a3ddef271d1db048f04b78f74ac0374a4ca5fdbda6",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintssplit__decoysTrue/rep22",
+      "cell": "mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "replicate": 22,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep22",
+          "config_sha256": "eb61a0d5108f560796c130c985acdf0430820214402cdaa1f85f061ce3db87a1",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep22",
+          "config_sha256": "e6c652152f1ba4539c679e6e7de900c5e3d8e6f4da3a5916cc85233611b11ef4",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintssplit__decoysTrue/rep23",
+      "cell": "mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "replicate": 23,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep23",
+          "config_sha256": "0903cb23d6b6c74c8da3587d11028f9196ac8dbd20df052f44fc5abef38ea779",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep23",
+          "config_sha256": "5f3e5ce4d7585505635e053ab99f61ff52e07f98f64efb4fc104e75016e6dfb0",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintssplit__decoysTrue/rep24",
+      "cell": "mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "replicate": 24,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep24",
+          "config_sha256": "7d5577caafd9589fcc3328a0e5a88f485398e0b182a233a10ea61bbf0dab320f",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep24",
+          "config_sha256": "e6bdd96f07a2536414d33198eb81696f27719dd6ce508a733c0deaa32ad2be77",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintssplit__decoysTrue/rep25",
+      "cell": "mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "replicate": 25,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep25",
+          "config_sha256": "d939aee661d706c66a94f5ab6f1ab2b62d99928628273da73b782b82c12c9a10",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep25",
+          "config_sha256": "ab57479a7ca69775752f7d2b152e320ad764c7321c8aae63e0f0892c912fe46b",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintssplit__decoysTrue/rep26",
+      "cell": "mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "replicate": 26,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep26",
+          "config_sha256": "44a4646fd9b0106466fcd071ebab6055220c1d8836e0f82499873e46b9cef55d",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep26",
+          "config_sha256": "ccc8ba6ad6ddceae7bee7185e74452a5b93c39764622422f942863a9d5dd604c",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintssplit__decoysTrue/rep27",
+      "cell": "mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "replicate": 27,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep27",
+          "config_sha256": "eec6eb039864acb2364a2d89343bbc64f0af2ba974a4c818e6d222ef7630991b",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep27",
+          "config_sha256": "0b1d02f444112d7f5077ce429105f3e5e04b119f535961ddcf3a799d797f29bd",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintssplit__decoysTrue/rep28",
+      "cell": "mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "replicate": 28,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep28",
+          "config_sha256": "9563e0f433b8320523874860626c09b05a11e5c345fc02fb1a6ac41dc8bf726f",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep28",
+          "config_sha256": "45720acfb6479164fb9e0d198fb0807f19a6e4b73748399dc424fe9b52333a1a",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintssplit__decoysTrue/rep29",
+      "cell": "mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "replicate": 29,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep29",
+          "config_sha256": "747f29269d7d22e279ef6fb3d70f2113d7789538215f5dff2bd90b75dfdfd9d9",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep29",
+          "config_sha256": "f04aff5ea5cc1b37a4b0b59fc6db2681259065a3b92f3c425fcf25d50db7672f",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintssplit__decoysTrue/rep30",
+      "cell": "mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "replicate": 30,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep30",
+          "config_sha256": "eca06c1f03a8025db03bc8f15f9e7a8e531663a3c065cf608374f07852a7789f",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep30",
+          "config_sha256": "7f3caad02847b58a50afc5cf9408333f258ac9602f17e4683219688f50d9af91",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintssplit__decoysTrue/rep31",
+      "cell": "mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "replicate": 31,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep31",
+          "config_sha256": "d5bda4238f7f3d9e0d6ae0e4c12d604d88acce4341c51a4a4d477e6b6dcbc085",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep31",
+          "config_sha256": "b7693b5278bdde9adc174264b726a88804d24292a2aa0f2777839ec1e8179526",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintssplit__decoysTrue/rep32",
+      "cell": "mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "replicate": 32,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep32",
+          "config_sha256": "e30922549e3da7b85c1a7015f155594cafd677f89476084000d7daaab9f98c8d",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep32",
+          "config_sha256": "2a0ab31662e12084849ef8cb6ed420eebaa4bf7f7f1e6e04670291cb3f5f2232",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintssplit__decoysTrue/rep33",
+      "cell": "mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "replicate": 33,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep33",
+          "config_sha256": "3be78ccfed8ee0a91aac300d21410ee4bd97adad47557cea6719cef40829fb32",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep33",
+          "config_sha256": "c196eeec98bb7f38086d2c28fd8fdba46bd3c05d93d79e82e45558cd6a772b72",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintssplit__decoysTrue/rep34",
+      "cell": "mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "replicate": 34,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep34",
+          "config_sha256": "a49c47795313cb6a6dd491d2289ade75720ac3d909f91ecb11d1bd47badd0f45",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep34",
+          "config_sha256": "82a042803c9139c2283cff5c4f5d4a713416521e6adf82d00eb8e3a1e4e741de",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintssplit__decoysTrue/rep35",
+      "cell": "mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "replicate": 35,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep35",
+          "config_sha256": "a3d399bdb3cf835e23d79dfec11f1412b2adddec65725af6c3403c84b827d9bd",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep35",
+          "config_sha256": "b63f7dd4bdeadd9bd04af91bc605d1f9ef1b72d5996e1ba5ca946ee45dbfc8eb",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintssplit__decoysTrue/rep36",
+      "cell": "mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "replicate": 36,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep36",
+          "config_sha256": "855458dcfaf3797c048032ef6afbf9f5c1fa9f14aa8496c799cf48bb40c2d45a",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep36",
+          "config_sha256": "c9bec6693380b0001b53363b40a59e9d4cc3bb6a82f56a28015d6b2b43b58aed",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintssplit__decoysTrue/rep37",
+      "cell": "mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "replicate": 37,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep37",
+          "config_sha256": "c72a189dd784d18ad3315289ff011c297581c45337e0709341e9aefe4355e832",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep37",
+          "config_sha256": "a291aa509561d372b44e981e2ecd075c1e784fd85f2e099bf0cfe280d8383a31",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintssplit__decoysTrue/rep38",
+      "cell": "mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "replicate": 38,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep38",
+          "config_sha256": "c69e3b78c6c285bd90520ca8f9c27226914e1c50df232fd3b97f132e974ee0d8",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep38",
+          "config_sha256": "8702e82dc47faa4870e8b796f1acc9589beeab701e1c2a19c18cdf748580b63a",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintssplit__decoysTrue/rep39",
+      "cell": "mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "replicate": 39,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep39",
+          "config_sha256": "c22dea39374ae490bcb42831e2f553f568c68d1574a84b97a685f532f3741141",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep39",
+          "config_sha256": "ad9d446c6db25ba6125df215a527be03894555b4f7d47eb67dacba4cc222478f",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintsall__decoysTrue/rep0",
+      "cell": "mix-qgl__fully_connected__hintsall__decoysTrue",
+      "replicate": 0,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep0",
+          "config_sha256": "f6c423717829f0b59f752b2e35c50a1a553a242c168bc214c233e3c5ad7d784a",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep0",
+          "config_sha256": "239c356aa675f15488d43235afb4588a414d06dd5de72ac4a27cbe8b09180f14",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintsall__decoysTrue/rep1",
+      "cell": "mix-qgl__fully_connected__hintsall__decoysTrue",
+      "replicate": 1,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep1",
+          "config_sha256": "fcde041adcdd3adf663c926e269d0045e3ff5c1cc114c2e06b794963ddf6b727",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep1",
+          "config_sha256": "c312cf1a1710a3bf185a0056fc844494222b4a1a9b1fc3d678230f283d5bdfae",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintsall__decoysTrue/rep2",
+      "cell": "mix-qgl__fully_connected__hintsall__decoysTrue",
+      "replicate": 2,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep2",
+          "config_sha256": "78c59d026ee7f47246a225861a5d3c309277b149984ac3eea1cfe1ed0d9b80d9",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep2",
+          "config_sha256": "c1e0ce5011aa0ac64a2aabc9f716adac30e775f247c6a70edc0ef48b83b10398",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintsall__decoysTrue/rep3",
+      "cell": "mix-qgl__fully_connected__hintsall__decoysTrue",
+      "replicate": 3,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep3",
+          "config_sha256": "aeddc60b240875b1116d487cd3eb8edc22644830184d37bf1ed7a21eb21913c2",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep3",
+          "config_sha256": "7e0ab1bebecdaa3cecae165a1702aad45ecd96a02a16fd7fd988a338faa462d7",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintsall__decoysTrue/rep4",
+      "cell": "mix-qgl__fully_connected__hintsall__decoysTrue",
+      "replicate": 4,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep4",
+          "config_sha256": "92d3fdb5aac7083d405ef768f44c8b98112973e68770baf74b9ba967729b6dec",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep4",
+          "config_sha256": "819b21a16d2b95e5bcec8cfda3b6ec4323264d5a5102d198932f26207919eb3d",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintsall__decoysTrue/rep5",
+      "cell": "mix-qgl__fully_connected__hintsall__decoysTrue",
+      "replicate": 5,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep5",
+          "config_sha256": "de6ca6b60be945a791a685cfceba1c3ecea110faf2f97d85f288a0d348a977f8",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep5",
+          "config_sha256": "b8f6cadaa45ba68dfdb9f892c2bd017c810bdfd919289115595adf79b5cbe90d",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintsall__decoysTrue/rep6",
+      "cell": "mix-qgl__fully_connected__hintsall__decoysTrue",
+      "replicate": 6,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep6",
+          "config_sha256": "e6271bb566ff3e1cd5ab4b2a516a6c79f6f8047190f1cc2d7c893e89f5214dbf",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep6",
+          "config_sha256": "23eacf4416be8719e337652fc167b001d4536da2610c8798ec775091cbc6bc6e",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintsall__decoysTrue/rep7",
+      "cell": "mix-qgl__fully_connected__hintsall__decoysTrue",
+      "replicate": 7,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep7",
+          "config_sha256": "30c699ad822873e7cba02d5596a3623c3a81c1ba04a0fa786e696c1e43712972",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep7",
+          "config_sha256": "41096faf41cc5653ec1298a5defde1cb37ce06e2a7586813d4594a4da2f5a6f5",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintsall__decoysTrue/rep8",
+      "cell": "mix-qgl__fully_connected__hintsall__decoysTrue",
+      "replicate": 8,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep8",
+          "config_sha256": "5b7728cba33634939bd362fd607a3b677cca302bda8728ee8c875520553de7c2",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep8",
+          "config_sha256": "2bf9d12521e5c72b275887470c589324a2b5551aba72e4dccbba318e47c7c78c",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintsall__decoysTrue/rep9",
+      "cell": "mix-qgl__fully_connected__hintsall__decoysTrue",
+      "replicate": 9,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep9",
+          "config_sha256": "9906cc43265c95e75e06620e9f402f1065c03574ae38e9c20a60c5f91bb25ca3",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep9",
+          "config_sha256": "a827b0ca403ae1f48cae065e8d16f9af0455db0107e27d94f9679822e1b9c573",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintsall__decoysTrue/rep10",
+      "cell": "mix-qgl__fully_connected__hintsall__decoysTrue",
+      "replicate": 10,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep10",
+          "config_sha256": "3014f3ea99528e6dc7e64671a49e437029435684a2068655b8a2275133e05662",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep10",
+          "config_sha256": "bd1e677d8dda949b5460c6c1c6508ceb7ce87a92aeff2990a6282cef1920fc87",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintsall__decoysTrue/rep11",
+      "cell": "mix-qgl__fully_connected__hintsall__decoysTrue",
+      "replicate": 11,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep11",
+          "config_sha256": "9da7538fbdc34cf568e7b6f3aa224463e5b8567ffdf96af018d7ed9fe749dca8",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep11",
+          "config_sha256": "c45eb7d6c5ad3d8d8e616adbd6202a359592bbb5896a6c8f5aec5bcdded03344",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintsall__decoysTrue/rep12",
+      "cell": "mix-qgl__fully_connected__hintsall__decoysTrue",
+      "replicate": 12,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep12",
+          "config_sha256": "461fbc2777959bd06b68f354937619cbd57722417b7398d16eddc0c04ef8f470",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep12",
+          "config_sha256": "dd38975dd90f1978afcc639d97f3534c187af1392e5fd84eb96cb343ae4acb0b",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintsall__decoysTrue/rep13",
+      "cell": "mix-qgl__fully_connected__hintsall__decoysTrue",
+      "replicate": 13,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep13",
+          "config_sha256": "5b4bbc4d491b239e5db8da69dc4c55e879a4af6f70986da6311432dda655b622",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep13",
+          "config_sha256": "f6ab0499bc13d953ffa246e1f7dac372e30912a3f7826b0d8ebbf7544c5dd0f2",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintsall__decoysTrue/rep14",
+      "cell": "mix-qgl__fully_connected__hintsall__decoysTrue",
+      "replicate": 14,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep14",
+          "config_sha256": "cc07e70e7aed51960958a97667c954eae16b6217edd5411f3d268c156de78d9a",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep14",
+          "config_sha256": "4d054372e7dc6bcf5fe7da2b8b0d712ebe677de30ea8a21eb6ab1c525faf23e4",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintsall__decoysTrue/rep15",
+      "cell": "mix-qgl__fully_connected__hintsall__decoysTrue",
+      "replicate": 15,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep15",
+          "config_sha256": "e388058c6d1375ed5dc7f7cb342289ce56b0f7b359079884278a3b098e6f36b6",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep15",
+          "config_sha256": "4a41837ed3fd2a41a3978db7f1f350977b6ca08fb48eecb6f95663e2e5835e30",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintsall__decoysTrue/rep16",
+      "cell": "mix-qgl__fully_connected__hintsall__decoysTrue",
+      "replicate": 16,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep16",
+          "config_sha256": "3c791152dfb2156cdeeb0e2c0fa19b7941d60f17b31f338253ecf8ad39714570",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep16",
+          "config_sha256": "e892f9e4fcb4a61e4382d3c41ed4cc9850af8fb0b67d8c65bdccb24aa8ef0341",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintsall__decoysTrue/rep17",
+      "cell": "mix-qgl__fully_connected__hintsall__decoysTrue",
+      "replicate": 17,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep17",
+          "config_sha256": "6df43213643aaa5a02f3b5fc6e1505f9746b556512d0ce2bda65184aef6bc6b1",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep17",
+          "config_sha256": "89849e158619db52abdee6fdc198756712846e920d0cd0606f7a479bfc421d59",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintsall__decoysTrue/rep18",
+      "cell": "mix-qgl__fully_connected__hintsall__decoysTrue",
+      "replicate": 18,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep18",
+          "config_sha256": "fecd39c87333223dbc43b09456797d016120c9ba88ccafd390a29775596833fa",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep18",
+          "config_sha256": "1dd5a3bd198a231db3c9794fdc73a1019c2d6eafadcf5d950291799acc7f6b00",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintsall__decoysTrue/rep19",
+      "cell": "mix-qgl__fully_connected__hintsall__decoysTrue",
+      "replicate": 19,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep19",
+          "config_sha256": "407ead1543767089dddb4ad3d2f58dae38f56ee0ed2e2bbb4a57785f51a8f1ac",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep19",
+          "config_sha256": "75067ce608635a10801ce01463808af43308bb1101066e1135bfc7133ae0d5f0",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintsall__decoysTrue/rep20",
+      "cell": "mix-qgl__fully_connected__hintsall__decoysTrue",
+      "replicate": 20,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep20",
+          "config_sha256": "e2b17b02224d4e22140622d65689fc82cc4f74a1383eb5ef49ae1b07e790ab45",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep20",
+          "config_sha256": "6106372ce16d96a8df5ebb7f47b7f29fbcc262a1e05236303c69c0e4d03d1725",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintsall__decoysTrue/rep21",
+      "cell": "mix-qgl__fully_connected__hintsall__decoysTrue",
+      "replicate": 21,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep21",
+          "config_sha256": "6b89bb346f39071edf580e107550731742cc8369db0df76faa32322a0efd0115",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep21",
+          "config_sha256": "f12691d0183b9ca2c9f7b8767a543eb31f188880d158128fb6613fa6648286c2",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintsall__decoysTrue/rep22",
+      "cell": "mix-qgl__fully_connected__hintsall__decoysTrue",
+      "replicate": 22,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep22",
+          "config_sha256": "2730aa295a6aa059ce1648331daee90f3c00eb6125e05afce5a5f0fda8560e33",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep22",
+          "config_sha256": "c69f6ded16142d2279c7b398f6a8a093263ec92609b9e96bd08f5d0fdc79098c",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintsall__decoysTrue/rep23",
+      "cell": "mix-qgl__fully_connected__hintsall__decoysTrue",
+      "replicate": 23,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep23",
+          "config_sha256": "74792a171498470eac0f789f9daf0bd27db4cddbe66ab3f61818c475815ebd4a",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep23",
+          "config_sha256": "0396d9cce79bbceca49a8b3f52c524a2d47f7e420fbbb5881b9dc736afec7b5e",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintsall__decoysTrue/rep24",
+      "cell": "mix-qgl__fully_connected__hintsall__decoysTrue",
+      "replicate": 24,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep24",
+          "config_sha256": "284dc812fbbc8cebadad00828a6d1057f1764d3fdacbcb18977f96c690534475",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep24",
+          "config_sha256": "8eedff2ea24df390cbd3f5db62d864cc21891c14d563ea22c36d62895466f5e2",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintsall__decoysTrue/rep25",
+      "cell": "mix-qgl__fully_connected__hintsall__decoysTrue",
+      "replicate": 25,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep25",
+          "config_sha256": "be41f2b1c1901354ab684d77de2a7ca2d8d42e2b75c5a1152f75c9502b74bdde",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep25",
+          "config_sha256": "8af92b318ae44352ea4fdabc7e4dce792caf34aadceed49d9ae169f38f89f30e",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintsall__decoysTrue/rep26",
+      "cell": "mix-qgl__fully_connected__hintsall__decoysTrue",
+      "replicate": 26,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep26",
+          "config_sha256": "91a37b6e843ec14176b0fc455539a03984724fe72045caae7703d4c0783ebf57",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep26",
+          "config_sha256": "b948effddf700df6a66d0d461b892775e5873de5ed06683625c908734f1b3c9b",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintsall__decoysTrue/rep27",
+      "cell": "mix-qgl__fully_connected__hintsall__decoysTrue",
+      "replicate": 27,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep27",
+          "config_sha256": "49e6ba2278e6bd45a42009a5fc594e921fd23d2226648d47a052fd5b9a01fbc0",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep27",
+          "config_sha256": "8906017d632caf9da1d90c6fa2a9e4f7c6ae0cf942244933a8edb08524653664",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintsall__decoysTrue/rep28",
+      "cell": "mix-qgl__fully_connected__hintsall__decoysTrue",
+      "replicate": 28,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep28",
+          "config_sha256": "7be405f64822c1c93368a39512ea591b985f297f625217dc5732f3c15e337766",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep28",
+          "config_sha256": "19b65a91926398899bc438555c0e2a6f3e663bd6b959dcd3fb06a6081233bb17",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintsall__decoysTrue/rep29",
+      "cell": "mix-qgl__fully_connected__hintsall__decoysTrue",
+      "replicate": 29,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep29",
+          "config_sha256": "185363ce63235f4b86b1f89f69812c8cfa02d2307874ce73c3aac57346fc28d9",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep29",
+          "config_sha256": "db10a10568d3f262c26b02af7c7e3d2f3990e7e2baae9ac5e50cd30817845483",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintsall__decoysTrue/rep30",
+      "cell": "mix-qgl__fully_connected__hintsall__decoysTrue",
+      "replicate": 30,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep30",
+          "config_sha256": "3b2d3e7dbd022b0f0db86ef85ba6af6581f35cdbfbfbe8f1e655b57d45a3c8ba",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep30",
+          "config_sha256": "a44e65f333a9095c388e0a23089ea39e7d828b6dc2d039a00d766e3398fb2418",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintsall__decoysTrue/rep31",
+      "cell": "mix-qgl__fully_connected__hintsall__decoysTrue",
+      "replicate": 31,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep31",
+          "config_sha256": "6c58a4c466f44a11af8497f3afe2e3a500817c7b30deedcbc46b112af71c10e4",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep31",
+          "config_sha256": "bd43c0b0cc1730f72fb9a6b98d624ded1909605b0b19554bc9f62f9e39f35336",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintsall__decoysTrue/rep32",
+      "cell": "mix-qgl__fully_connected__hintsall__decoysTrue",
+      "replicate": 32,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep32",
+          "config_sha256": "91f1c9e587a6ded0d5dc986d501025a8e2962cc55ba0c1c38deed3b3307898a2",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep32",
+          "config_sha256": "efe2430a3df05bca0a8092d56358751e5f421f77196bf8434ffe142035d0ee12",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintsall__decoysTrue/rep33",
+      "cell": "mix-qgl__fully_connected__hintsall__decoysTrue",
+      "replicate": 33,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep33",
+          "config_sha256": "bacae7f07dd1ed16c0c64d94f2c8ec80a692cb09913b82f3c9ff2ebbf4b18f79",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep33",
+          "config_sha256": "4aab6ebf43b5914511c1071a38f8b760a1fbcea00310842d268528a83bb18780",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintsall__decoysTrue/rep34",
+      "cell": "mix-qgl__fully_connected__hintsall__decoysTrue",
+      "replicate": 34,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep34",
+          "config_sha256": "81074f182b329f95420097ee262e4a8d712ea64f71fc1d68190481f9016b24eb",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep34",
+          "config_sha256": "cb892c6d2a002c3853695bb717a914edeaa91b75a758bd2a12f2fe508d8fa9f6",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintsall__decoysTrue/rep35",
+      "cell": "mix-qgl__fully_connected__hintsall__decoysTrue",
+      "replicate": 35,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep35",
+          "config_sha256": "2df1c887b7b9e994a40166ce414a43cf3964283647a62eede8cb5356f05a9984",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep35",
+          "config_sha256": "81f2616a725fefdf3af96dd4f71445e5f718a3fe7f843afef870172eb1f0c5ac",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintsall__decoysTrue/rep36",
+      "cell": "mix-qgl__fully_connected__hintsall__decoysTrue",
+      "replicate": 36,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep36",
+          "config_sha256": "1922c20f3900eb14b9ec4134dab22a2246e47e6aa7d6ecd1535cfb1ff50d0152",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep36",
+          "config_sha256": "a2f7a925c854501f41971b8190e762c3786a6b1790ceeac6dfe9bfcb2f7f2cf0",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintsall__decoysTrue/rep37",
+      "cell": "mix-qgl__fully_connected__hintsall__decoysTrue",
+      "replicate": 37,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep37",
+          "config_sha256": "f1323d1f41bf83376825f930edfeb45124233c3879cfc45ec4f83d7d151d5aea",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep37",
+          "config_sha256": "54a2eaeff56434e32753436bb0ab3f04a6d30961355326f55f1dd2568b3b14ae",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintsall__decoysTrue/rep38",
+      "cell": "mix-qgl__fully_connected__hintsall__decoysTrue",
+      "replicate": 38,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep38",
+          "config_sha256": "e97304ee6409ba7bc4e602eaa0d9e142a28090d538b043d274d6b3931afcb6e6",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep38",
+          "config_sha256": "da83af8f2ae5d858da07821afbe4810834e95f9444acad72b109e73ad697ed10",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__hintsall__decoysTrue/rep39",
+      "cell": "mix-qgl__fully_connected__hintsall__decoysTrue",
+      "replicate": 39,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__fully_connected__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep39",
+          "config_sha256": "3274f1332ce61050bc14920f64f131d7b40f64bf0cf7af0c0e8951ba48d57670",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep39",
+          "config_sha256": "ce28c3004e04c108f2a5c8cdf13fbf9da2011c1ab50a2f51b50cb06e96996846",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintssplit__decoysTrue/rep0",
+      "cell": "mix-qgl__star__hintssplit__decoysTrue",
+      "replicate": 0,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep0",
+          "config_sha256": "b4db9edf3511742fb7c89e72acaed2367b1aaa8852083261783d538c860d06c9",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep0",
+          "config_sha256": "004c8bb27af868249f7bcbcac658c493f3cd7e5f0ed0d89a9d5c666ef6a62539",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintssplit__decoysTrue/rep1",
+      "cell": "mix-qgl__star__hintssplit__decoysTrue",
+      "replicate": 1,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep1",
+          "config_sha256": "0dd91230f59507fa38fe79281b180eeb0d8ca8189ecfc73f2b394145aa5766eb",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep1",
+          "config_sha256": "d82b5141a595e89576fc889b257c5c5f962c9efac109df7dfff8d20ba1806bfc",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintssplit__decoysTrue/rep2",
+      "cell": "mix-qgl__star__hintssplit__decoysTrue",
+      "replicate": 2,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep2",
+          "config_sha256": "0724db5994f3a84911555c5072dfb4b1123fffe674edb2cbd7cd1e7426a02567",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep2",
+          "config_sha256": "9192f357bf24d0c47a242aab6875df8ea67e663f090f6411aa0d8295f27074ff",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintssplit__decoysTrue/rep3",
+      "cell": "mix-qgl__star__hintssplit__decoysTrue",
+      "replicate": 3,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep3",
+          "config_sha256": "9f8741f1f2a3c1594afc8f315fd6903617fe26ab09977634099b239367d03805",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep3",
+          "config_sha256": "ead6c0522550a3854314360b0dab9034171980e6b234ef8c4d2a59edde71d05f",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintssplit__decoysTrue/rep4",
+      "cell": "mix-qgl__star__hintssplit__decoysTrue",
+      "replicate": 4,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep4",
+          "config_sha256": "1b01c8d8cca62c68064d0b2ec7c40c797323e207e3977e3562f3d7d7e1e02b37",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep4",
+          "config_sha256": "78c755d90b3c244606a13edd6ab147c61eb35f1fe67a1255be4f89ce9b8a2ba0",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintssplit__decoysTrue/rep5",
+      "cell": "mix-qgl__star__hintssplit__decoysTrue",
+      "replicate": 5,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep5",
+          "config_sha256": "cc5a35e37c617f4f39c00aebeb8ad12a506b607fdb9bf198802bc73b2a756dba",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep5",
+          "config_sha256": "855b8da455ac690e73c9fbfe095dabb80d5c3965ed67ddcda1fdfd0036f80ef0",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintssplit__decoysTrue/rep6",
+      "cell": "mix-qgl__star__hintssplit__decoysTrue",
+      "replicate": 6,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep6",
+          "config_sha256": "c9df6f27861e0d87673d2e00a3a9946a54b1552d4e4551c29bd605b617cc37e2",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep6",
+          "config_sha256": "81aa734b7b826be3750715174ae7121e597719d2b9907a3fd8c6c7ce817509ee",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintssplit__decoysTrue/rep7",
+      "cell": "mix-qgl__star__hintssplit__decoysTrue",
+      "replicate": 7,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep7",
+          "config_sha256": "0bcad4a4bcf9a9a9c98963c9e8e4b54f43b393188ec50f49ce87611043ff6e43",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep7",
+          "config_sha256": "68baf68f822ea4998493ba1119e3197715ff2bdf018ec44fd8c0a6a32b1d08e1",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintssplit__decoysTrue/rep8",
+      "cell": "mix-qgl__star__hintssplit__decoysTrue",
+      "replicate": 8,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep8",
+          "config_sha256": "624bebef2d95b0a22638900c48f324131af289d985d43fa0d885eefea1fe09dc",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep8",
+          "config_sha256": "2e851ddf83be1e9a0767ad20e29653b491d1ddee3f4eda9c08d2e963c4bc7450",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintssplit__decoysTrue/rep9",
+      "cell": "mix-qgl__star__hintssplit__decoysTrue",
+      "replicate": 9,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep9",
+          "config_sha256": "19e1a8fef8a5df260dc83e83290e4ede7b5aaf9d2231f06818e7e383f220ab67",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep9",
+          "config_sha256": "cf21bc34b0d85834c53e13e0b2ffce83eeabbfad95b054d6f0d781c366de06d1",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintssplit__decoysTrue/rep10",
+      "cell": "mix-qgl__star__hintssplit__decoysTrue",
+      "replicate": 10,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep10",
+          "config_sha256": "28b533346dc7c085816692c55dca46da47143eb1baf3361efb6667894fff13bb",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep10",
+          "config_sha256": "1cfc285c857502306e72f30c08dd5b4be36fa5f02048d21da9dd5611b5e9077c",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintssplit__decoysTrue/rep11",
+      "cell": "mix-qgl__star__hintssplit__decoysTrue",
+      "replicate": 11,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep11",
+          "config_sha256": "60e8c324f0d584427e3b5a5c0d63e34123de40964937b5043a310bf0d39a9bb5",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep11",
+          "config_sha256": "5ed5508b7846338b4a68f4165a96da0388848c217b048e6a04f13bfcd75d8066",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintssplit__decoysTrue/rep12",
+      "cell": "mix-qgl__star__hintssplit__decoysTrue",
+      "replicate": 12,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep12",
+          "config_sha256": "519c1b654948a71af8bd54ff121c8b5b4f1f3502698efa59d29a4a5c471331b1",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep12",
+          "config_sha256": "d1d976a3c4fb3cbf5a141704ac8fe38e338eac94899981ebc62523ba3747d488",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintssplit__decoysTrue/rep13",
+      "cell": "mix-qgl__star__hintssplit__decoysTrue",
+      "replicate": 13,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep13",
+          "config_sha256": "7e1af3cc0095ca42bf2914c128a04becc6981d022bb9faa104fb40ef65bd255d",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep13",
+          "config_sha256": "9b530c5ddaee4d2e5a5a616ba5b060a5b8a672322f31baee72daecec5357c7c0",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintssplit__decoysTrue/rep14",
+      "cell": "mix-qgl__star__hintssplit__decoysTrue",
+      "replicate": 14,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep14",
+          "config_sha256": "14f2dc9cd68d6a2629096c34d89d18f6008c940bff2dbb538ed108e2f65e0fb6",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep14",
+          "config_sha256": "80b3c84da2cdc8d623fd44861475214755f7d34062ca9c61bd557919746fb5b3",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintssplit__decoysTrue/rep15",
+      "cell": "mix-qgl__star__hintssplit__decoysTrue",
+      "replicate": 15,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep15",
+          "config_sha256": "6c77fbcd9824ffbfd4e9eebf44b4526be508113c6242c6a68719e5e3b69d1c27",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep15",
+          "config_sha256": "bbbd88f9c8d1d08bdd9a5e6f059954b844703902ec260ae4cbfe7f12003e82fa",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintssplit__decoysTrue/rep16",
+      "cell": "mix-qgl__star__hintssplit__decoysTrue",
+      "replicate": 16,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep16",
+          "config_sha256": "5f9308a80468553f3d51f6889af42ee5db44bcdd2757cb43012c41eeea04b738",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep16",
+          "config_sha256": "8d7c76fd386e85aa7d1324ac3fa62559c525ebf970c7abff4f2f7c2be815ff08",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintssplit__decoysTrue/rep17",
+      "cell": "mix-qgl__star__hintssplit__decoysTrue",
+      "replicate": 17,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep17",
+          "config_sha256": "1d79b64ba7e3cbe348a1586c5e4811c1746765f3945a9d9679c702d28e4972c9",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep17",
+          "config_sha256": "441daf3a1e5de9e210892ca81b9b6913739fa9c74b402f514d5ce93bd0d4dd05",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintssplit__decoysTrue/rep18",
+      "cell": "mix-qgl__star__hintssplit__decoysTrue",
+      "replicate": 18,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep18",
+          "config_sha256": "5c91bd18e6e22f27a9cafb555ed7c61f892d4e1730dd053dc54d0cc0bb0ea97e",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep18",
+          "config_sha256": "a4771022779187e1fda8f35cd11d91475f50ac9884aab1116d78e092f6fa1dfd",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintssplit__decoysTrue/rep19",
+      "cell": "mix-qgl__star__hintssplit__decoysTrue",
+      "replicate": 19,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep19",
+          "config_sha256": "a757d0f5dd6576621f7dca31da6745f6d19d4768a37c57208c80e0b3403375ac",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep19",
+          "config_sha256": "01c5b2fae49719a68fd50f25ea6e1c3adf27909fa9ca0fadade912e00752889a",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintssplit__decoysTrue/rep20",
+      "cell": "mix-qgl__star__hintssplit__decoysTrue",
+      "replicate": 20,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep20",
+          "config_sha256": "f53055c3ba28a520ebe7fe50f8b7d35695f3912fb503e687de93f326cac17f1c",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep20",
+          "config_sha256": "e8fcdb204d48b196f0e8fb445e92fc6c5858e985c67419ac4f7624ee7620772e",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintssplit__decoysTrue/rep21",
+      "cell": "mix-qgl__star__hintssplit__decoysTrue",
+      "replicate": 21,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep21",
+          "config_sha256": "6f4a3e61fc5c0c1c615d2f26fd60f444ceb2637d7d51d5624cdecc99c3277d92",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep21",
+          "config_sha256": "24c3ab5b296c423a68ac3a3ff27e644494673e7804df61ff8dbb5983a41bef82",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintssplit__decoysTrue/rep22",
+      "cell": "mix-qgl__star__hintssplit__decoysTrue",
+      "replicate": 22,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep22",
+          "config_sha256": "f43251d1f0db2ea057d04cb7f231645e73823dab5a2a1ae4ef39e0076b6699f9",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep22",
+          "config_sha256": "8b06224cd6fcc158de86c1272bcc9b8aea545c305d36b446652a03ce0647849c",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintssplit__decoysTrue/rep23",
+      "cell": "mix-qgl__star__hintssplit__decoysTrue",
+      "replicate": 23,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep23",
+          "config_sha256": "def7d6e60aecefd10007418bc9ab0dc60f70ca39dcbdc8ed55d8509a994b7bd7",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep23",
+          "config_sha256": "2a5a0b54193261dc623730a82ff3c3068d15b5687df1ab0596e12f44f5de7195",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintssplit__decoysTrue/rep24",
+      "cell": "mix-qgl__star__hintssplit__decoysTrue",
+      "replicate": 24,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep24",
+          "config_sha256": "a59cb18188b8dfd5a7d6dae150092f7e106395a873ca10b0b30fdb33e9e9a0cb",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep24",
+          "config_sha256": "1ae2e27b26d65dcb1a8efc681d9f59a0700348ffd79d2d372767680886cf6d43",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintssplit__decoysTrue/rep25",
+      "cell": "mix-qgl__star__hintssplit__decoysTrue",
+      "replicate": 25,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep25",
+          "config_sha256": "68c52f33ff71eca0f861fad1eadf3500420c88ddc12da5908b3330d4242414d4",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep25",
+          "config_sha256": "1d074c3a68e6fa59f618b42f0ddc985a591aab0c4a23dc64ddd3a09c07748d2c",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintssplit__decoysTrue/rep26",
+      "cell": "mix-qgl__star__hintssplit__decoysTrue",
+      "replicate": 26,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep26",
+          "config_sha256": "2c035eff8f7b0e56cae5b1d011f9311ca0b7ac0550bec06de738db64ee9dd32c",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep26",
+          "config_sha256": "03b6532a51facbe8a2b1dbf1cd207d328dec8bfc8dfc8d3539434cb07b896e3f",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintssplit__decoysTrue/rep27",
+      "cell": "mix-qgl__star__hintssplit__decoysTrue",
+      "replicate": 27,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep27",
+          "config_sha256": "b39f0a678099f0f73978898ec01ff8b460d4226b0adcc03cf95395e3965c1b7b",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep27",
+          "config_sha256": "f5b7dcecf6e237ff81c67522788b0847104dc1208df8fc5d0748f0e5582da62b",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintssplit__decoysTrue/rep28",
+      "cell": "mix-qgl__star__hintssplit__decoysTrue",
+      "replicate": 28,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep28",
+          "config_sha256": "14363c964d7e7cdd91ddfdeace9f80fc2e59973df75dd122929c96df1a976ec8",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep28",
+          "config_sha256": "88ec18dba2ad9f31d53eae7815fe616d4efb93be56039c9058d151efff5fccf4",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintssplit__decoysTrue/rep29",
+      "cell": "mix-qgl__star__hintssplit__decoysTrue",
+      "replicate": 29,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep29",
+          "config_sha256": "8a4199bdf7e53dd161fb584cb8b41a4e47303b5535c1ba660fc8613d24b6f510",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep29",
+          "config_sha256": "ad70df4c3c941f84ab502d48bdd8d5d57e198547efc2a06fd2108bf8d7337343",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintssplit__decoysTrue/rep30",
+      "cell": "mix-qgl__star__hintssplit__decoysTrue",
+      "replicate": 30,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep30",
+          "config_sha256": "a923ef43f7b8ce4de8b3304832bd795c77178aedc9f641d658144c46f2ecbdc1",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep30",
+          "config_sha256": "0d62b190f0ebdebb80a4957a762dad1d4fca68be094e29d1f253c1ef9194b485",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintssplit__decoysTrue/rep31",
+      "cell": "mix-qgl__star__hintssplit__decoysTrue",
+      "replicate": 31,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep31",
+          "config_sha256": "4d09222f2b9b0f3c0bcd86810e94d9caffa04ae2f6008ffa4f4b09f141afaf8a",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep31",
+          "config_sha256": "d7dc9af052530ab18b2f26b706c8d50043d78ce3677cda98b7110780cb068eb6",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintssplit__decoysTrue/rep32",
+      "cell": "mix-qgl__star__hintssplit__decoysTrue",
+      "replicate": 32,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep32",
+          "config_sha256": "e97c11a04d3378252917890417cb26238420e581a2d1dae4a7113102d2cffbda",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep32",
+          "config_sha256": "c997a64e4ca4f7eb743519b5c34de47ffc442991e6e93741f7d237669878ab2c",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintssplit__decoysTrue/rep33",
+      "cell": "mix-qgl__star__hintssplit__decoysTrue",
+      "replicate": 33,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep33",
+          "config_sha256": "51fdd6c4992c673fb37f8d9b1eca31ec2f4baab04284096ec73577f368b410ab",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep33",
+          "config_sha256": "e6321992a299c8711befc60ca5695c1c7d492526ebc33ca0d874883d2e2a282e",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintssplit__decoysTrue/rep34",
+      "cell": "mix-qgl__star__hintssplit__decoysTrue",
+      "replicate": 34,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep34",
+          "config_sha256": "ecb0baf9407fedf7eec3b15974812687716bea690b0cf528219a6b12835f32c0",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep34",
+          "config_sha256": "820ecf9858862024de226cf03916f55812944cc2f7ec374ea86641785fce979d",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintssplit__decoysTrue/rep35",
+      "cell": "mix-qgl__star__hintssplit__decoysTrue",
+      "replicate": 35,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep35",
+          "config_sha256": "26c27ab422fc0382b94c0e699bd853b308f706fb82d6c3e420359049dc708515",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep35",
+          "config_sha256": "6a8450f39bc9be0dfb18074a366b62a8acd31e413086185ed4785c785ba07b0b",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintssplit__decoysTrue/rep36",
+      "cell": "mix-qgl__star__hintssplit__decoysTrue",
+      "replicate": 36,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep36",
+          "config_sha256": "04e228c210547978010fac47f9f85f5cf3d1bc61bb7dac1763d4729891b9b310",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep36",
+          "config_sha256": "e4fb170460a7fbded977b33bcf0baedd9cd08ec4b4010dfedc4c0800fdd916b4",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintssplit__decoysTrue/rep37",
+      "cell": "mix-qgl__star__hintssplit__decoysTrue",
+      "replicate": 37,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep37",
+          "config_sha256": "221655ee74f62ff1e87defa0dbfec2d559760cb55cc91fb8b39a433fdf0456f9",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep37",
+          "config_sha256": "365546e325c214794583ea327c10744cb5521a1f144f1d954698a20ac6f5324a",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintssplit__decoysTrue/rep38",
+      "cell": "mix-qgl__star__hintssplit__decoysTrue",
+      "replicate": 38,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep38",
+          "config_sha256": "5216ccbd585cdad79e98b8772e524a0686b82f374acdaf1b6fe8d980324fe8d0",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep38",
+          "config_sha256": "c1c5799e217d8a5b5630986ba7aca6c3e670cca62872092b1634847e0facc3dc",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintssplit__decoysTrue/rep39",
+      "cell": "mix-qgl__star__hintssplit__decoysTrue",
+      "replicate": 39,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep39",
+          "config_sha256": "baf9ead89c26313555f6f53fb28905c34de1e7758bf8fee78a4a581d276235f5",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep39",
+          "config_sha256": "c0c87a25294fbe32353c4f59712972238b4c382f92b1e1cbfc7339007a5a58c0",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintsall__decoysTrue/rep0",
+      "cell": "mix-qgl__star__hintsall__decoysTrue",
+      "replicate": 0,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep0",
+          "config_sha256": "7c4703154aed8b914256bbe1b5f0090c59ad3b31cc2a5c25607c430d8b41576a",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep0",
+          "config_sha256": "3b0de724e6a54e51bdbd28347f55c954c052cccca21ae10f27df7e6b18611c38",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintsall__decoysTrue/rep1",
+      "cell": "mix-qgl__star__hintsall__decoysTrue",
+      "replicate": 1,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep1",
+          "config_sha256": "68f1252b575e8ee3c0cff4146fe1b9a00db4f86b709f1644c3ffd0c157b2e60c",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep1",
+          "config_sha256": "9d24aab2e649bf6eadaa753576676c53d0f1993c8cdf9560256caf341da13fbb",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintsall__decoysTrue/rep2",
+      "cell": "mix-qgl__star__hintsall__decoysTrue",
+      "replicate": 2,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep2",
+          "config_sha256": "3e59516119775ffdb3a1563598e23e99462a0d081d6c72bb6362ce480edd1193",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep2",
+          "config_sha256": "bbce2e1351a79d60d426d92437e0f8ff9f91dce33cddb01a5db741beb82b8771",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintsall__decoysTrue/rep3",
+      "cell": "mix-qgl__star__hintsall__decoysTrue",
+      "replicate": 3,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep3",
+          "config_sha256": "5d41c74438358da0919e0c15f49ce23c22f599eb0a18c7773571563980ceb3de",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep3",
+          "config_sha256": "6b78e1a19085ed52548779410c0296add2f34344f121bf0746c1b3fcb1c9a323",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintsall__decoysTrue/rep4",
+      "cell": "mix-qgl__star__hintsall__decoysTrue",
+      "replicate": 4,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep4",
+          "config_sha256": "9b3bbc292a4667dff1b2e33d3ac15d20757addb9d20e1f9be4b605f09a13b644",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep4",
+          "config_sha256": "fb4adf82fe3f86d10859aac14142886d7943c486df03db149f14a603c54436a1",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintsall__decoysTrue/rep5",
+      "cell": "mix-qgl__star__hintsall__decoysTrue",
+      "replicate": 5,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep5",
+          "config_sha256": "28f7fc468b2cd6509a86d605a46729bd241407f48d5c8db8d83c168880af5d4f",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep5",
+          "config_sha256": "a4d9e04b93fc8971e601152b61feec5f1216c2ba4735e9e5fbab9903ab943562",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintsall__decoysTrue/rep6",
+      "cell": "mix-qgl__star__hintsall__decoysTrue",
+      "replicate": 6,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep6",
+          "config_sha256": "37ae944bb629051953dd8a627c693b7b09e11e05569446de80e1fe2cdbf2d2d2",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep6",
+          "config_sha256": "7fa8d3cb135dfafcf67bca1e6413bf4b2d937a4d69be12676d353994063559a6",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintsall__decoysTrue/rep7",
+      "cell": "mix-qgl__star__hintsall__decoysTrue",
+      "replicate": 7,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep7",
+          "config_sha256": "265ee632607034a3f2040dfa5fa9ffec5cec72bbce624e1d26ffa3ccfd51b736",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep7",
+          "config_sha256": "9fffc6d26183af3df9e160cbf9fe41e6230b7af3bf813631732280cda065af55",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintsall__decoysTrue/rep8",
+      "cell": "mix-qgl__star__hintsall__decoysTrue",
+      "replicate": 8,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep8",
+          "config_sha256": "1433222739331d40b09095701509bff61ab177d57b9d12f71b2bd09ce2e31db2",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep8",
+          "config_sha256": "ba03257ff6ca6f2486c5b6e7770e3fa19c5a9502d24e93b1a81f42f11d6cae81",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintsall__decoysTrue/rep9",
+      "cell": "mix-qgl__star__hintsall__decoysTrue",
+      "replicate": 9,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep9",
+          "config_sha256": "8ae4e8c70f0aa6d9e5d098a1348f56f4294643f133d2e99d9b7cf11a4a3df215",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep9",
+          "config_sha256": "0ce6fb3c3798fda29a2a062b6a7e7113ebb1c4bcc9b5b75ab3064544572dabca",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintsall__decoysTrue/rep10",
+      "cell": "mix-qgl__star__hintsall__decoysTrue",
+      "replicate": 10,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep10",
+          "config_sha256": "81d2874f0964c82429d1adfca2ff266200ccecd13cf5d0f4629666b7533a3b37",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep10",
+          "config_sha256": "1e441264dcbca25933e8fc62af6a89fa09a17bc3af6749a0bac24cf9cdc7e863",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintsall__decoysTrue/rep11",
+      "cell": "mix-qgl__star__hintsall__decoysTrue",
+      "replicate": 11,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep11",
+          "config_sha256": "31a646f75966120c30a8645598f8c3fc2bf852913d8a7d2c5f6731bed16aa4be",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep11",
+          "config_sha256": "d36105aa6929de381b061a31a82e74e3688e202c649b068d2f60e7a74e8832e8",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintsall__decoysTrue/rep12",
+      "cell": "mix-qgl__star__hintsall__decoysTrue",
+      "replicate": 12,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep12",
+          "config_sha256": "86b5b60e13618dced4e41dda20fea15b29ace2581a12a557d1d6765161aa5fda",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep12",
+          "config_sha256": "fc3502fd034c19c2410ea40e041e48bbf88349c8b526ebd3b05a022e2eacb449",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintsall__decoysTrue/rep13",
+      "cell": "mix-qgl__star__hintsall__decoysTrue",
+      "replicate": 13,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep13",
+          "config_sha256": "c6d1a52f887990083c851aaec525c3cc47091f92ffc34efc45505aef5984be15",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep13",
+          "config_sha256": "776a390d6f6454e2acd583b630cf4a8619197a2a674fee6f1ab13e3693e85c9c",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintsall__decoysTrue/rep14",
+      "cell": "mix-qgl__star__hintsall__decoysTrue",
+      "replicate": 14,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep14",
+          "config_sha256": "10bf1b2890f0f3c21d8acb47bedc63db3e6edff8340bf4716753c6ae94c06ade",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep14",
+          "config_sha256": "589bdddc4171802f328fba9699344029a47aa7b38e091553968cf344c62ab193",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintsall__decoysTrue/rep15",
+      "cell": "mix-qgl__star__hintsall__decoysTrue",
+      "replicate": 15,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep15",
+          "config_sha256": "c4c6a7ea39f43a8fa056f4cd4b5fb77893415a31adaac851a4f8816f2d6530cd",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep15",
+          "config_sha256": "101552f609155db28571121313c60166261022461f6a3ee0a5270227099bcdde",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintsall__decoysTrue/rep16",
+      "cell": "mix-qgl__star__hintsall__decoysTrue",
+      "replicate": 16,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep16",
+          "config_sha256": "5a2e9d6b64d82ad0660a21add3920502b50a395fd7402449a8e6ab0dc6e580c7",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep16",
+          "config_sha256": "4d19ba5149b062847982207bbd016d37291f761673ca97c4ed41488a09b06db6",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintsall__decoysTrue/rep17",
+      "cell": "mix-qgl__star__hintsall__decoysTrue",
+      "replicate": 17,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep17",
+          "config_sha256": "4e753a8b78b875abc22153d24e6d8086eb1bf6ee9cbd3e1f6e6644d293efb188",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep17",
+          "config_sha256": "01c3cf7fe09ea42af0aea6c224c5aa1f80e4c1e0efd39f03295656a754378d8d",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintsall__decoysTrue/rep18",
+      "cell": "mix-qgl__star__hintsall__decoysTrue",
+      "replicate": 18,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep18",
+          "config_sha256": "2ed25878c3bb86b0d94c49f1f99d36eba1cb9cc8c5d877d8745c2a72d1b4319d",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep18",
+          "config_sha256": "d2f6ca3a78be40e6ea57f858195e6c7ff74b5c4329e27f538d5fc782459cc8f4",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintsall__decoysTrue/rep19",
+      "cell": "mix-qgl__star__hintsall__decoysTrue",
+      "replicate": 19,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep19",
+          "config_sha256": "f30d92a9bd95a27d6b1c77b21954092f63fcef32ab5ba9b85de8d160cc7d0e61",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep19",
+          "config_sha256": "2d8793d0cb9b6a1872ba71ce944f0c99109433e1c874ae0130e0b71810ab8ba2",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintsall__decoysTrue/rep20",
+      "cell": "mix-qgl__star__hintsall__decoysTrue",
+      "replicate": 20,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep20",
+          "config_sha256": "ff688f41780157c47981fdb2942c9902cb8cbe2bc360146bee87b0869f96c7b7",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep20",
+          "config_sha256": "cec3e67378afba933c68dd8ca800766067202b1765a96b0b51217fe5089f601d",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintsall__decoysTrue/rep21",
+      "cell": "mix-qgl__star__hintsall__decoysTrue",
+      "replicate": 21,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep21",
+          "config_sha256": "ad41bc29893f40a9b58d86ec695acf94e2fa92e7b7150b9012b77f2376382a0a",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep21",
+          "config_sha256": "c14d97aa978f10b68847c435829af51531ea0f6875c3a6f84d53e4d514fe0377",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintsall__decoysTrue/rep22",
+      "cell": "mix-qgl__star__hintsall__decoysTrue",
+      "replicate": 22,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep22",
+          "config_sha256": "a230652cef0a6c5ec27a7d677c0a52cfe140e7b3d1aa2f268ebb001300108b0e",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep22",
+          "config_sha256": "e02bc64ee1770952a241e86019d332deb41f1ba26cdaedd0e8f059f66765b399",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintsall__decoysTrue/rep23",
+      "cell": "mix-qgl__star__hintsall__decoysTrue",
+      "replicate": 23,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep23",
+          "config_sha256": "f8456fa306b209a2235316e2de775bac2319311d78c80e98cb1226ddb0c7ef79",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep23",
+          "config_sha256": "6919f986b19e633ba6e7a1f2edaab4caff35f16f9ca03cc2f68c952f1aaa7591",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintsall__decoysTrue/rep24",
+      "cell": "mix-qgl__star__hintsall__decoysTrue",
+      "replicate": 24,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep24",
+          "config_sha256": "03e0ead01c602df1d8b91648bdeb5944645011c9e63591f9af1fd38f3a225d35",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep24",
+          "config_sha256": "23a049ee13cdb139dcfb07e8c29070bf5be3200b4263c9f11d81c3e04bcd3d68",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintsall__decoysTrue/rep25",
+      "cell": "mix-qgl__star__hintsall__decoysTrue",
+      "replicate": 25,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep25",
+          "config_sha256": "713d0b00dbb6278c427d5e60b664049044d5969fcc25f7b4b8abf857eaa5b1f6",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep25",
+          "config_sha256": "92d6e0da9eec20665ca68ddb195790f830cd3baba9af7d36a96ff807ce25b629",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintsall__decoysTrue/rep26",
+      "cell": "mix-qgl__star__hintsall__decoysTrue",
+      "replicate": 26,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep26",
+          "config_sha256": "0a075f1d2e5926d4422d65b08075d453af5b4647a381316236e7655e3604c7ed",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep26",
+          "config_sha256": "9d5c235b73728e823396297fbe7ab90d8e1758feb17b1cb4ee524e6fc2b9ac61",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintsall__decoysTrue/rep27",
+      "cell": "mix-qgl__star__hintsall__decoysTrue",
+      "replicate": 27,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep27",
+          "config_sha256": "54192ba2021803e046da74de5e848c56eb47d5afb66605648a431e962efc15dc",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep27",
+          "config_sha256": "c703e487c367f82ed53be795269c14489f966a9c56263082536642eefca95598",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintsall__decoysTrue/rep28",
+      "cell": "mix-qgl__star__hintsall__decoysTrue",
+      "replicate": 28,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep28",
+          "config_sha256": "6eb2fd6ec9f5b822a8b977860efc22b017f4f644ea1bcfdde57bac6860841d03",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep28",
+          "config_sha256": "3a927b4c3710d1cec6e68eb0a5d0649e5d7d28062bab1af946b19e7eb4d8365a",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintsall__decoysTrue/rep29",
+      "cell": "mix-qgl__star__hintsall__decoysTrue",
+      "replicate": 29,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep29",
+          "config_sha256": "0cb00afaff96074b764bbaf6ec923d574dbfbb8bc6666ba5e4d18921d54dc0c2",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep29",
+          "config_sha256": "30e2173e60ff2fe6561911bd7fce8fbd540d633c5a4788bddda0b7e1d35982b4",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintsall__decoysTrue/rep30",
+      "cell": "mix-qgl__star__hintsall__decoysTrue",
+      "replicate": 30,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep30",
+          "config_sha256": "8c8d057e98e7a1dded83dc1c4c8b26ce17419f4bd47a40953cedb8883eef8acc",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep30",
+          "config_sha256": "9b2ca042c410df4c5a2394f9f651aaf9200cf25a8c6949564b4872d75d84dc37",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintsall__decoysTrue/rep31",
+      "cell": "mix-qgl__star__hintsall__decoysTrue",
+      "replicate": 31,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep31",
+          "config_sha256": "cb60c8efb31003c5b52bef1c7b8c02bf13165029da6ea70621b4ef65a85c00af",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep31",
+          "config_sha256": "f8bf1f438ebb8f095d25054a90e6cc02d7b2559291e8fe3ef3c97268a745e741",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintsall__decoysTrue/rep32",
+      "cell": "mix-qgl__star__hintsall__decoysTrue",
+      "replicate": 32,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep32",
+          "config_sha256": "69e481d7583d1933b6abde7065065e1d68c529a0e5634cd251a00d7469a3f809",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep32",
+          "config_sha256": "296a21c5d3af7c0e6a54dbf6c03adf60374fd7672909e1f74536d1b4a0a00c09",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintsall__decoysTrue/rep33",
+      "cell": "mix-qgl__star__hintsall__decoysTrue",
+      "replicate": 33,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep33",
+          "config_sha256": "503d17a6a691e58081b894f2651fadd9c46aa343fe39ba3ae4fc07461d5665f1",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep33",
+          "config_sha256": "d615cb0c5d92b01baeed1cd774208b28b46876643c3592e119d51ee33fb956b4",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintsall__decoysTrue/rep34",
+      "cell": "mix-qgl__star__hintsall__decoysTrue",
+      "replicate": 34,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep34",
+          "config_sha256": "0e9a19f957148f3ef8efac476eb982c047a1043adb76678e37bff9860dd5c01f",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep34",
+          "config_sha256": "ae49fa7bce55e7a70384d3e4dbdad182549d61ba56236940e8d04845e3114394",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintsall__decoysTrue/rep35",
+      "cell": "mix-qgl__star__hintsall__decoysTrue",
+      "replicate": 35,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep35",
+          "config_sha256": "abe1a21e4b8229a9f7e07ba652978bc355661039440d5f84c7f3265c47a1905d",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep35",
+          "config_sha256": "79d3e549585c885dc2bf732d24f30577886b70b8460e036741a387bf9923dc0b",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintsall__decoysTrue/rep36",
+      "cell": "mix-qgl__star__hintsall__decoysTrue",
+      "replicate": 36,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep36",
+          "config_sha256": "d9538258dcc3d108b185a46bcf7ee91305c7f855d664f0de912fe2b1943fcfb0",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep36",
+          "config_sha256": "60111183bb34c70d80d5fdbd6eb700d0497cb2f58034bd88a86a006b689d6c50",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintsall__decoysTrue/rep37",
+      "cell": "mix-qgl__star__hintsall__decoysTrue",
+      "replicate": 37,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep37",
+          "config_sha256": "afa7782f6cb5a5f01e1e9857bcef7ebc05cb903b642d3753e0557582ec1ad461",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep37",
+          "config_sha256": "74166b7ae7f43e55c0a9e5bc60c1d8660ea3fdf279f1337144204dd28923aaee",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintsall__decoysTrue/rep38",
+      "cell": "mix-qgl__star__hintsall__decoysTrue",
+      "replicate": 38,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep38",
+          "config_sha256": "400cd278fe7107c53f1fea3b875d49b5cf30119d957aac9fbf1b4b1ccb287106",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep38",
+          "config_sha256": "5064f5a38835c155e011faf81b066e03085ad3aa2aa9feac4c712f4073316ebe",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__hintsall__decoysTrue/rep39",
+      "cell": "mix-qgl__star__hintsall__decoysTrue",
+      "replicate": 39,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "hints": "all",
+        "decoys": true
+      },
+      "folder": "runs/mixed_hints/mix-qgl__star__hintsall__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep39",
+          "config_sha256": "a0fb1d432d37354faab85a381e9eb21e63fac9a43a2006d920b7cf4d78b8ada5",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep39",
+          "config_sha256": "b97d30ef9ead812db94b46e22bf9cc5959c3b801606bc4294a6d939dbbd99a62",
+          "same_as": null
+        }
+      ]
+    }
+  ],
+  "created_at": "2026-11-07T11:31:59",
+  "environment": {
+    "git": {
+      "commit": "bd6079268d18228c67f48648236d1e1fffa664d9",
+      "dirty": false
+    },
+    "python": "3.11.18",
+    "platform": "Linux-6.12.113+deb13-amd64-x86_64-with-glibc2.41",
+    "libraries": {
+      "torch": "2.11.0+cu128",
+      "transformers": "5.22.0",
+      "accelerate": "1.15.0",
+      "sentence-transformers": "6.2.0",
+      "numpy": "2.4.6",
+      "pydantic": "2.14.2"
+    },
+    "hardware": {
+      "torch_loaded": false,
+      "cuda": null,
+      "gpus": []
+    }
+  }
+}

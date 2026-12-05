@@ -1,0 +1,146 @@
+{
+  "ended_by": "max_steps",
+  "steps": 4,
+  "task": {
+    "initial": [
+      "bipas",
+      "kuvufis",
+      "mibisup",
+      "midamif",
+      "midibad",
+      "pubufof",
+      "romis",
+      "rutuz",
+      "sarevaf"
+    ],
+    "max_steps": 4,
+    "target": "fonekak",
+    "intermediate": [
+      "sosam"
+    ],
+    "distractors": [
+      "kuvufis",
+      "mibisup",
+      "midamif",
+      "romis",
+      "rutuz",
+      "sarevaf"
+    ],
+    "path": [
+      [
+        "pubufof",
+        "midibad",
+        "sosam"
+      ],
+      [
+        "sosam",
+        "bipas",
+        "fonekak"
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": true,
+    "all_solved": false,
+    "union_new_items": 8,
+    "union_coverage": 0.6667
+  },
+  "agents": {
+    "agent_00": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 2,
+      "new_items": [
+        "fonekak",
+        "sosam"
+      ],
+      "coverage": 0.1667,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_01": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "bizur",
+        "buzoguf",
+        "dupazep"
+      ],
+      "coverage": 0.25,
+      "invalid": 0,
+      "no_valid_answers": 1
+    },
+    "agent_02": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 4,
+      "new_items": [
+        "fonekak",
+        "pidadem",
+        "sosam"
+      ],
+      "coverage": 0.25,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_03": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 4,
+      "new_items": [
+        "fonekak",
+        "kemib",
+        "sosam"
+      ],
+      "coverage": 0.25,
+      "invalid": 0,
+      "no_valid_answers": 1
+    },
+    "agent_04": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 4,
+      "new_items": [
+        "fonekak",
+        "kemib",
+        "nerip",
+        "sosam"
+      ],
+      "coverage": 0.3333,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_05": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 3,
+      "new_items": [
+        "bizur",
+        "fonekak",
+        "sosam"
+      ],
+      "coverage": 0.25,
+      "invalid": 0,
+      "no_valid_answers": 0
+    }
+  },
+  "usage": {
+    "total_tokens": 37087,
+    "completion_tokens": 5398,
+    "calls": 31,
+    "wall_clock_s": 175.855,
+    "lines": {
+      "agents": {
+        "total_tokens": 37087,
+        "completion_tokens": 5398,
+        "calls": 31
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}

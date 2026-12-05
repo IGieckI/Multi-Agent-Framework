@@ -1,0 +1,135 @@
+{
+  "ended_by": "max_steps",
+  "steps": 4,
+  "task": {
+    "initial": [
+      "fopinat",
+      "gasinip",
+      "gunutor",
+      "papozoz",
+      "vakifur",
+      "vatez",
+      "vevut",
+      "zazok",
+      "zepasom"
+    ],
+    "max_steps": 4,
+    "target": "bopik",
+    "intermediate": [
+      "fakisag"
+    ],
+    "distractors": [
+      "fopinat",
+      "gasinip",
+      "gunutor",
+      "papozoz",
+      "vakifur",
+      "zepasom"
+    ],
+    "path": [
+      [
+        "zazok",
+        "vevut",
+        "fakisag"
+      ],
+      [
+        "vatez",
+        "fakisag",
+        "bopik"
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": true,
+    "all_solved": false,
+    "union_new_items": 2,
+    "union_coverage": 0.0253
+  },
+  "agents": {
+    "agent_00": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "fakisag"
+      ],
+      "coverage": 0.0127,
+      "invalid": 1,
+      "no_valid_answers": 0
+    },
+    "agent_01": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "fakisag"
+      ],
+      "coverage": 0.0127,
+      "invalid": 1,
+      "no_valid_answers": 0
+    },
+    "agent_02": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "fakisag"
+      ],
+      "coverage": 0.0127,
+      "invalid": 1,
+      "no_valid_answers": 0
+    },
+    "agent_03": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "fakisag"
+      ],
+      "coverage": 0.0127,
+      "invalid": 1,
+      "no_valid_answers": 0
+    },
+    "agent_04": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 4,
+      "new_items": [
+        "bopik",
+        "fakisag"
+      ],
+      "coverage": 0.0253,
+      "invalid": 2,
+      "no_valid_answers": 0
+    },
+    "agent_05": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "fakisag"
+      ],
+      "coverage": 0.0127,
+      "invalid": 1,
+      "no_valid_answers": 0
+    }
+  },
+  "usage": {
+    "total_tokens": 19572,
+    "completion_tokens": 2342,
+    "calls": 34,
+    "wall_clock_s": 99.413,
+    "lines": {
+      "agents": {
+        "total_tokens": 19572,
+        "completion_tokens": 2342,
+        "calls": 34
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}

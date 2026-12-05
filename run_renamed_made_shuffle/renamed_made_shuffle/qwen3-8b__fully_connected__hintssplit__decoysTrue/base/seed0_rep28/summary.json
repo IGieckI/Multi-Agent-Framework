@@ -1,0 +1,148 @@
+{
+  "ended_by": "all_solved",
+  "steps": 4,
+  "task": {
+    "initial": [
+      "bakupun",
+      "borofed",
+      "damat",
+      "diken",
+      "mevoson",
+      "nimugaf",
+      "sovoniz",
+      "sugipet",
+      "tirazuz"
+    ],
+    "max_steps": 4,
+    "target": "pizuz",
+    "intermediate": [
+      "tugureg"
+    ],
+    "distractors": [
+      "bakupun",
+      "borofed",
+      "damat",
+      "mevoson",
+      "sovoniz",
+      "sugipet"
+    ],
+    "path": [
+      [
+        "diken",
+        "nimugaf",
+        "tugureg"
+      ],
+      [
+        "tugureg",
+        "tirazuz",
+        "pizuz"
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": true,
+    "all_solved": true,
+    "union_new_items": 7,
+    "union_coverage": 0.0483
+  },
+  "agents": {
+    "agent_00": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 3,
+      "new_items": [
+        "fapog",
+        "pizuz",
+        "tugureg"
+      ],
+      "coverage": 0.0207,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_01": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 4,
+      "new_items": [
+        "pizuz",
+        "tugureg",
+        "vopof",
+        "zagud"
+      ],
+      "coverage": 0.0276,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_02": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 4,
+      "new_items": [
+        "nuvop",
+        "pizuz",
+        "tugureg"
+      ],
+      "coverage": 0.0207,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_03": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 4,
+      "new_items": [
+        "nukuv",
+        "pizuz",
+        "tugureg"
+      ],
+      "coverage": 0.0207,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_04": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 4,
+      "new_items": [
+        "fapog",
+        "pizuz",
+        "tugureg",
+        "vopof",
+        "zagud"
+      ],
+      "coverage": 0.0345,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_05": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 4,
+      "new_items": [
+        "pizuz",
+        "tugureg"
+      ],
+      "coverage": 0.0138,
+      "invalid": 0,
+      "no_valid_answers": 2
+    }
+  },
+  "usage": {
+    "total_tokens": 32518,
+    "completion_tokens": 4530,
+    "calls": 27,
+    "wall_clock_s": 160.075,
+    "lines": {
+      "agents": {
+        "total_tokens": 32518,
+        "completion_tokens": 4530,
+        "calls": 27
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}

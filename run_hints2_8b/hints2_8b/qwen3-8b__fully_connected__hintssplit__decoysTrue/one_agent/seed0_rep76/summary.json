@@ -1,0 +1,80 @@
+{
+  "ended_by": "all_solved",
+  "steps": 2,
+  "task": {
+    "initial": [
+      "airplane",
+      "cloud",
+      "cold",
+      "container",
+      "heat",
+      "painter",
+      "safe",
+      "unicorn",
+      "wire"
+    ],
+    "max_steps": 4,
+    "target": "snow",
+    "intermediate": [
+      "rain"
+    ],
+    "distractors": [
+      "airplane",
+      "container",
+      "painter",
+      "safe",
+      "unicorn",
+      "wire"
+    ],
+    "path": [
+      [
+        "cloud",
+        "heat",
+        "rain"
+      ],
+      [
+        "cold",
+        "rain",
+        "snow"
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": true,
+    "all_solved": true,
+    "union_new_items": 2,
+    "union_coverage": 0.069
+  },
+  "agents": {
+    "agent_00": {
+      "role": "agent",
+      "solved": true,
+      "steps": 2,
+      "new_items": [
+        "rain",
+        "snow"
+      ],
+      "coverage": 0.069,
+      "invalid": 0,
+      "no_valid_answers": 0
+    }
+  },
+  "usage": {
+    "total_tokens": 1126,
+    "completion_tokens": 153,
+    "calls": 2,
+    "wall_clock_s": 5.572,
+    "lines": {
+      "agents": {
+        "total_tokens": 1126,
+        "completion_tokens": 153,
+        "calls": 2
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}

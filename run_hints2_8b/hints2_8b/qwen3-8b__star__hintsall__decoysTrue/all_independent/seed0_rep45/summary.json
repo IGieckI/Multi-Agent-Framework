@@ -1,0 +1,104 @@
+{
+  "ended_by": "all_solved",
+  "steps": 3,
+  "task": {
+    "initial": [
+      "ambulance",
+      "container",
+      "heat",
+      "motorcycle",
+      "ocean",
+      "pipe",
+      "snow",
+      "telescope",
+      "wood"
+    ],
+    "max_steps": 4,
+    "target": "water pipe",
+    "intermediate": [
+      "water"
+    ],
+    "distractors": [
+      "ambulance",
+      "container",
+      "motorcycle",
+      "ocean",
+      "telescope",
+      "wood"
+    ],
+    "path": [
+      [
+        "heat",
+        "snow",
+        "water"
+      ],
+      [
+        "pipe",
+        "water",
+        "water pipe"
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": true,
+    "all_solved": true,
+    "union_new_items": 2,
+    "union_coverage": 0.0526
+  },
+  "agents": {
+    "agent_00": {
+      "role": "hub",
+      "solved": true,
+      "steps": 3,
+      "new_items": [
+        "water",
+        "water pipe"
+      ],
+      "coverage": 0.0526,
+      "invalid": 1,
+      "no_valid_answers": 0
+    },
+    "agent_01": {
+      "role": "spoke",
+      "solved": true,
+      "steps": 2,
+      "new_items": [
+        "water",
+        "water pipe"
+      ],
+      "coverage": 0.0526,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_02": {
+      "role": "spoke",
+      "solved": true,
+      "steps": 2,
+      "new_items": [
+        "water",
+        "water pipe"
+      ],
+      "coverage": 0.0526,
+      "invalid": 0,
+      "no_valid_answers": 0
+    }
+  },
+  "usage": {
+    "total_tokens": 5035,
+    "completion_tokens": 610,
+    "calls": 8,
+    "wall_clock_s": 19.805,
+    "lines": {
+      "agents": {
+        "total_tokens": 5035,
+        "completion_tokens": 610,
+        "calls": 8
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}

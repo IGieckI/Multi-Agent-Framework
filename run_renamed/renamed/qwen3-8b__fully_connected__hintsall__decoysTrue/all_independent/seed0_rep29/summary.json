@@ -1,0 +1,137 @@
+{
+  "ended_by": "max_steps",
+  "steps": 4,
+  "task": {
+    "initial": [
+      "fodag",
+      "kefeg",
+      "mitebip",
+      "pegifat",
+      "regimov",
+      "sezuf",
+      "sipamig",
+      "tagom",
+      "veker"
+    ],
+    "max_steps": 4,
+    "target": "nibod",
+    "intermediate": [
+      "sobom"
+    ],
+    "distractors": [
+      "fodag",
+      "pegifat",
+      "regimov",
+      "sezuf",
+      "tagom",
+      "veker"
+    ],
+    "path": [
+      [
+        "mitebip",
+        "sipamig",
+        "sobom"
+      ],
+      [
+        "kefeg",
+        "sobom",
+        "nibod"
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": true,
+    "all_solved": false,
+    "union_new_items": 2,
+    "union_coverage": 0.004
+  },
+  "agents": {
+    "agent_00": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "sobom"
+      ],
+      "coverage": 0.002,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_01": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 3,
+      "new_items": [
+        "nibod",
+        "sobom"
+      ],
+      "coverage": 0.004,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_02": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 2,
+      "new_items": [
+        "nibod",
+        "sobom"
+      ],
+      "coverage": 0.004,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_03": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 2,
+      "new_items": [
+        "nibod",
+        "sobom"
+      ],
+      "coverage": 0.004,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_04": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "sobom"
+      ],
+      "coverage": 0.002,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_05": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "sobom"
+      ],
+      "coverage": 0.002,
+      "invalid": 0,
+      "no_valid_answers": 0
+    }
+  },
+  "usage": {
+    "total_tokens": 11129,
+    "completion_tokens": 2097,
+    "calls": 19,
+    "wall_clock_s": 65.8,
+    "lines": {
+      "agents": {
+        "total_tokens": 11129,
+        "completion_tokens": 2097,
+        "calls": 19
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}

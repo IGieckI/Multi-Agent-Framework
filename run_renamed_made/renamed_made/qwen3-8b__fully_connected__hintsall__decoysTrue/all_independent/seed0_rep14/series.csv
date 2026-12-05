@@ -1,0 +1,5 @@
+t,acting_agents,action_divergence,action_change,calls,tokens,team_items,team_new_items,pairwise_divergence
+0,6,0.0,,7,4075,2,2,0.0
+1,6,0.5333333333333333,0.6666666666666666,6,3741,3,1,0.04444444444444447
+2,2,0.0,0.0,2,1329,3,0,0.04444444444444447
+3,2,0.0,0.0,2,1323,3,0,0.04444444444444447

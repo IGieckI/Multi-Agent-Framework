@@ -1,0 +1,139 @@
+{
+  "ended_by": "max_steps",
+  "steps": 4,
+  "task": {
+    "initial": [
+      "bodevaf",
+      "defeseg",
+      "kanatir",
+      "muvip",
+      "potaf",
+      "tizoz",
+      "vidob",
+      "zomun",
+      "zumedik"
+    ],
+    "max_steps": 4,
+    "target": "teneraz",
+    "intermediate": [
+      "zonut"
+    ],
+    "distractors": [
+      "bodevaf",
+      "kanatir",
+      "muvip",
+      "potaf",
+      "tizoz",
+      "zumedik"
+    ],
+    "path": [
+      [
+        "vidob",
+        "defeseg",
+        "zonut"
+      ],
+      [
+        "zomun",
+        "zonut",
+        "teneraz"
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": false,
+    "all_solved": false,
+    "union_new_items": 9,
+    "union_coverage": 0.45
+  },
+  "agents": {
+    "agent_00": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "ferugik",
+        "mikak"
+      ],
+      "coverage": 0.1,
+      "invalid": 1,
+      "no_valid_answers": 0
+    },
+    "agent_01": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "nusog",
+        "tutonun"
+      ],
+      "coverage": 0.1,
+      "invalid": 1,
+      "no_valid_answers": 0
+    },
+    "agent_02": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "ferugik",
+        "kinef"
+      ],
+      "coverage": 0.1,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_03": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "runef"
+      ],
+      "coverage": 0.05,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_04": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "ferugik",
+        "raguzad"
+      ],
+      "coverage": 0.1,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_05": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "sitir",
+        "sofir"
+      ],
+      "coverage": 0.1,
+      "invalid": 0,
+      "no_valid_answers": 0
+    }
+  },
+  "usage": {
+    "total_tokens": 21630,
+    "completion_tokens": 1842,
+    "calls": 24,
+    "wall_clock_s": 103.479,
+    "lines": {
+      "agents": {
+        "total_tokens": 21630,
+        "completion_tokens": 1842,
+        "calls": 24
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}

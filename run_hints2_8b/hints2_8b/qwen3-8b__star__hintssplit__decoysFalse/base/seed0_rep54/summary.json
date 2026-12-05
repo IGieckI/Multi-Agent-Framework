@@ -1,0 +1,104 @@
+{
+  "ended_by": "all_solved",
+  "steps": 2,
+  "task": {
+    "initial": [
+      "car",
+      "heat",
+      "ice",
+      "lava",
+      "legend",
+      "paper",
+      "perfume",
+      "sailor",
+      "witch"
+    ],
+    "max_steps": 4,
+    "target": "steam",
+    "intermediate": [
+      "water"
+    ],
+    "distractors": [
+      "car",
+      "legend",
+      "paper",
+      "perfume",
+      "sailor",
+      "witch"
+    ],
+    "path": [
+      [
+        "heat",
+        "ice",
+        "water"
+      ],
+      [
+        "lava",
+        "water",
+        "steam"
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": true,
+    "all_solved": true,
+    "union_new_items": 2,
+    "union_coverage": 0.0769
+  },
+  "agents": {
+    "agent_00": {
+      "role": "hub",
+      "solved": true,
+      "steps": 2,
+      "new_items": [
+        "steam",
+        "water"
+      ],
+      "coverage": 0.0769,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_01": {
+      "role": "spoke",
+      "solved": true,
+      "steps": 2,
+      "new_items": [
+        "steam",
+        "water"
+      ],
+      "coverage": 0.0769,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_02": {
+      "role": "spoke",
+      "solved": true,
+      "steps": 2,
+      "new_items": [
+        "steam",
+        "water"
+      ],
+      "coverage": 0.0769,
+      "invalid": 0,
+      "no_valid_answers": 0
+    }
+  },
+  "usage": {
+    "total_tokens": 4506,
+    "completion_tokens": 615,
+    "calls": 7,
+    "wall_clock_s": 19.949,
+    "lines": {
+      "agents": {
+        "total_tokens": 4506,
+        "completion_tokens": 615,
+        "calls": 7
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}

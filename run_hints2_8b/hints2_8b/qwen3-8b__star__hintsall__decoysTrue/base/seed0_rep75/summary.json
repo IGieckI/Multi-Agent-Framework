@@ -1,0 +1,104 @@
+{
+  "ended_by": "all_solved",
+  "steps": 4,
+  "task": {
+    "initial": [
+      "container",
+      "domestication",
+      "electricity",
+      "lake",
+      "nest",
+      "paper",
+      "steel",
+      "stone",
+      "sun"
+    ],
+    "max_steps": 4,
+    "target": "nuts",
+    "intermediate": [
+      "tree"
+    ],
+    "distractors": [
+      "electricity",
+      "lake",
+      "paper",
+      "steel",
+      "stone",
+      "sun"
+    ],
+    "path": [
+      [
+        "container",
+        "nest",
+        "tree"
+      ],
+      [
+        "domestication",
+        "tree",
+        "nuts"
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": true,
+    "all_solved": true,
+    "union_new_items": 2,
+    "union_coverage": 0.0041
+  },
+  "agents": {
+    "agent_00": {
+      "role": "hub",
+      "solved": true,
+      "steps": 4,
+      "new_items": [
+        "nuts",
+        "tree"
+      ],
+      "coverage": 0.0041,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_01": {
+      "role": "spoke",
+      "solved": true,
+      "steps": 2,
+      "new_items": [
+        "nuts",
+        "tree"
+      ],
+      "coverage": 0.0041,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_02": {
+      "role": "spoke",
+      "solved": true,
+      "steps": 2,
+      "new_items": [
+        "nuts",
+        "tree"
+      ],
+      "coverage": 0.0041,
+      "invalid": 0,
+      "no_valid_answers": 0
+    }
+  },
+  "usage": {
+    "total_tokens": 5623,
+    "completion_tokens": 778,
+    "calls": 8,
+    "wall_clock_s": 25.159,
+    "lines": {
+      "agents": {
+        "total_tokens": 5623,
+        "completion_tokens": 778,
+        "calls": 8
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+node=ws3gpu2-ng job=76410 model=qwen3-4b grids=/scratch.hpc/giacomo.antonelli4/Multi-Agent-Framework/runs/renamed /scratch.hpc/giacomo.antonelli4/Multi-Agent-Framework/runs/renamed_share /scratch.hpc/giacomo.antonelli4/Multi-Agent-Framework/runs/main --cells fully_connected --batch 4
+name, memory.total [MiB]
+NVIDIA GeForce RTX 2080 Ti, 11264 MiB
+qwen3-4b: Qwen/Qwen3-4B on cuda:0 in torch.float16

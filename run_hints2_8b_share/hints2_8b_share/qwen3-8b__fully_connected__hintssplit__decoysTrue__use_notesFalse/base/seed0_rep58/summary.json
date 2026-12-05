@@ -1,0 +1,152 @@
+{
+  "ended_by": "all_solved",
+  "steps": 3,
+  "task": {
+    "initial": [
+      "container",
+      "letter",
+      "net",
+      "paper cup",
+      "rope",
+      "squirrel",
+      "steel",
+      "tobacco",
+      "water"
+    ],
+    "max_steps": 4,
+    "target": "string phone",
+    "intermediate": [
+      "wire"
+    ],
+    "distractors": [
+      "container",
+      "letter",
+      "net",
+      "squirrel",
+      "tobacco",
+      "water"
+    ],
+    "path": [
+      [
+        "rope",
+        "steel",
+        "wire"
+      ],
+      [
+        "paper cup",
+        "wire",
+        "string phone"
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": true,
+    "all_solved": true,
+    "union_new_items": 7,
+    "union_coverage": 0.28
+  },
+  "agents": {
+    "agent_00": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 3,
+      "new_items": [
+        "chain",
+        "newspaper",
+        "post office",
+        "string phone",
+        "wire"
+      ],
+      "coverage": 0.2,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_01": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 3,
+      "new_items": [
+        "bottle",
+        "chain",
+        "string phone",
+        "wire"
+      ],
+      "coverage": 0.16,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_02": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 3,
+      "new_items": [
+        "chain",
+        "string phone",
+        "wire"
+      ],
+      "coverage": 0.12,
+      "invalid": 1,
+      "no_valid_answers": 0
+    },
+    "agent_03": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 3,
+      "new_items": [
+        "chain",
+        "sack",
+        "string phone",
+        "wire"
+      ],
+      "coverage": 0.16,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_04": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 3,
+      "new_items": [
+        "chain",
+        "newspaper",
+        "post office",
+        "string phone",
+        "wire"
+      ],
+      "coverage": 0.2,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_05": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 2,
+      "new_items": [
+        "chain",
+        "string phone",
+        "wire"
+      ],
+      "coverage": 0.12,
+      "invalid": 0,
+      "no_valid_answers": 0
+    }
+  },
+  "usage": {
+    "total_tokens": 17064,
+    "completion_tokens": 2173,
+    "calls": 18,
+    "wall_clock_s": 74.145,
+    "lines": {
+      "agents": {
+        "total_tokens": 17064,
+        "completion_tokens": 2173,
+        "calls": 18
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}

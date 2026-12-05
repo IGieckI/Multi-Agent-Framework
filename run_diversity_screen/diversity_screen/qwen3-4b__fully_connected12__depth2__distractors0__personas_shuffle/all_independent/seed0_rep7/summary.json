@@ -1,0 +1,179 @@
+{
+  "ended_by": "budget:steps",
+  "steps": 1,
+  "task": {
+    "initial": [
+      "house",
+      "human",
+      "stethoscope"
+    ],
+    "max_steps": 4,
+    "target": "hospital",
+    "intermediate": [
+      "doctor"
+    ],
+    "distractors": [],
+    "path": [
+      [
+        "human",
+        "stethoscope",
+        "doctor"
+      ],
+      [
+        "doctor",
+        "house",
+        "hospital"
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": false,
+    "all_solved": false,
+    "union_new_items": 1,
+    "union_coverage": 0.0833
+  },
+  "agents": {
+    "agent_00": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 1,
+      "new_items": [
+        "family"
+      ],
+      "coverage": 0.0833,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_01": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 1,
+      "new_items": [
+        "family"
+      ],
+      "coverage": 0.0833,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_02": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 1,
+      "new_items": [
+        "family"
+      ],
+      "coverage": 0.0833,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_03": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 1,
+      "new_items": [],
+      "coverage": 0.0,
+      "invalid": 1,
+      "no_valid_answers": 0
+    },
+    "agent_04": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 1,
+      "new_items": [],
+      "coverage": 0.0,
+      "invalid": 1,
+      "no_valid_answers": 0
+    },
+    "agent_05": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 1,
+      "new_items": [
+        "family"
+      ],
+      "coverage": 0.0833,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_06": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 1,
+      "new_items": [],
+      "coverage": 0.0,
+      "invalid": 1,
+      "no_valid_answers": 0
+    },
+    "agent_07": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 1,
+      "new_items": [
+        "family"
+      ],
+      "coverage": 0.0833,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_08": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 1,
+      "new_items": [
+        "family"
+      ],
+      "coverage": 0.0833,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_09": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 1,
+      "new_items": [],
+      "coverage": 0.0,
+      "invalid": 1,
+      "no_valid_answers": 0
+    },
+    "agent_10": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 1,
+      "new_items": [
+        "family"
+      ],
+      "coverage": 0.0833,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_11": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 1,
+      "new_items": [
+        "family"
+      ],
+      "coverage": 0.0833,
+      "invalid": 0,
+      "no_valid_answers": 0
+    }
+  },
+  "usage": {
+    "total_tokens": 6312,
+    "completion_tokens": 792,
+    "calls": 12,
+    "wall_clock_s": 54.832,
+    "lines": {
+      "agents": {
+        "total_tokens": 6312,
+        "completion_tokens": 792,
+        "calls": 12
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}

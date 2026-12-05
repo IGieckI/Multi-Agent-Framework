@@ -1,0 +1,101 @@
+{
+  "ended_by": "max_steps",
+  "steps": 4,
+  "task": {
+    "initial": [
+      "bird",
+      "fish",
+      "human",
+      "land",
+      "mountain range",
+      "sea",
+      "sun",
+      "surfer",
+      "sword"
+    ],
+    "max_steps": 4,
+    "target": "current",
+    "intermediate": [
+      "cold"
+    ],
+    "distractors": [
+      "bird",
+      "fish",
+      "land",
+      "sun",
+      "surfer",
+      "sword"
+    ],
+    "path": [
+      [
+        "human",
+        "mountain range",
+        "cold"
+      ],
+      [
+        "cold",
+        "sea",
+        "current"
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": false,
+    "all_solved": false,
+    "union_new_items": 1,
+    "union_coverage": 0.0167
+  },
+  "agents": {
+    "agent_00": {
+      "role": "hub",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "salt"
+      ],
+      "coverage": 0.0167,
+      "invalid": 1,
+      "no_valid_answers": 0
+    },
+    "agent_01": {
+      "role": "spoke",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "salt"
+      ],
+      "coverage": 0.0167,
+      "invalid": 1,
+      "no_valid_answers": 0
+    },
+    "agent_02": {
+      "role": "spoke",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "salt"
+      ],
+      "coverage": 0.0167,
+      "invalid": 2,
+      "no_valid_answers": 0
+    }
+  },
+  "usage": {
+    "total_tokens": 9681,
+    "completion_tokens": 1491,
+    "calls": 14,
+    "wall_clock_s": 48.039,
+    "lines": {
+      "agents": {
+        "total_tokens": 9681,
+        "completion_tokens": 1491,
+        "calls": 14
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}

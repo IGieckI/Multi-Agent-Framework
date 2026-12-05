@@ -1,0 +1,137 @@
+{
+  "ended_by": "max_steps",
+  "steps": 4,
+  "task": {
+    "initial": [
+      "baberer",
+      "mibef",
+      "nisun",
+      "peziref",
+      "ritet",
+      "rudom",
+      "tibosuk",
+      "zegig",
+      "zotokav"
+    ],
+    "max_steps": 4,
+    "target": "temomes",
+    "intermediate": [
+      "dufedig"
+    ],
+    "distractors": [
+      "mibef",
+      "peziref",
+      "ritet",
+      "rudom",
+      "zegig",
+      "zotokav"
+    ],
+    "path": [
+      [
+        "nisun",
+        "tibosuk",
+        "dufedig"
+      ],
+      [
+        "baberer",
+        "dufedig",
+        "temomes"
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": true,
+    "all_solved": false,
+    "union_new_items": 6,
+    "union_coverage": 0.3158
+  },
+  "agents": {
+    "agent_00": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "pepemid"
+      ],
+      "coverage": 0.0526,
+      "invalid": 0,
+      "no_valid_answers": 2
+    },
+    "agent_01": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "dusug",
+        "tagar"
+      ],
+      "coverage": 0.1053,
+      "invalid": 0,
+      "no_valid_answers": 1
+    },
+    "agent_02": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "dusug"
+      ],
+      "coverage": 0.0526,
+      "invalid": 0,
+      "no_valid_answers": 1
+    },
+    "agent_03": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 2,
+      "new_items": [
+        "dufedig",
+        "temomes"
+      ],
+      "coverage": 0.1053,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_04": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "dusug",
+        "parupom"
+      ],
+      "coverage": 0.1053,
+      "invalid": 0,
+      "no_valid_answers": 2
+    },
+    "agent_05": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "dusug"
+      ],
+      "coverage": 0.0526,
+      "invalid": 0,
+      "no_valid_answers": 2
+    }
+  },
+  "usage": {
+    "total_tokens": 56168,
+    "completion_tokens": 7196,
+    "calls": 41,
+    "wall_clock_s": 231.971,
+    "lines": {
+      "agents": {
+        "total_tokens": 56168,
+        "completion_tokens": 7196,
+        "calls": 41
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}

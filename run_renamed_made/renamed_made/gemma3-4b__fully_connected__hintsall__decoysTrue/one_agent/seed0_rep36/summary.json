@@ -1,0 +1,77 @@
+{
+  "ended_by": "max_steps",
+  "steps": 4,
+  "task": {
+    "initial": [
+      "bozus",
+      "fodapur",
+      "kesadav",
+      "komibik",
+      "kufufud",
+      "nemuk",
+      "timafuv",
+      "tonirot",
+      "zugun"
+    ],
+    "max_steps": 4,
+    "target": "mudim",
+    "intermediate": [
+      "gitut"
+    ],
+    "distractors": [
+      "kesadav",
+      "komibik",
+      "kufufud",
+      "nemuk",
+      "timafuv",
+      "tonirot"
+    ],
+    "path": [
+      [
+        "fodapur",
+        "zugun",
+        "gitut"
+      ],
+      [
+        "bozus",
+        "gitut",
+        "mudim"
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": false,
+    "all_solved": false,
+    "union_new_items": 0,
+    "union_coverage": 0.0
+  },
+  "agents": {
+    "agent_00": {
+      "role": "agent",
+      "solved": false,
+      "steps": 4,
+      "new_items": [],
+      "coverage": 0.0,
+      "invalid": 2,
+      "no_valid_answers": 1
+    }
+  },
+  "usage": {
+    "total_tokens": 5594,
+    "completion_tokens": 661,
+    "calls": 10,
+    "wall_clock_s": 28.218,
+    "lines": {
+      "agents": {
+        "total_tokens": 5594,
+        "completion_tokens": 661,
+        "calls": 10
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}

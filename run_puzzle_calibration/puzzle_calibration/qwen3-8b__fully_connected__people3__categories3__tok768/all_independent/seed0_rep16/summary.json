@@ -1,0 +1,181 @@
+{
+  "ended_by": "budget:steps",
+  "steps": 1,
+  "task": {
+    "people": [
+      "Carla",
+      "Elsa",
+      "Ivo"
+    ],
+    "categories": [
+      [
+        "House",
+        [
+          "blue",
+          "green",
+          "white"
+        ]
+      ],
+      [
+        "Pet",
+        [
+          "cat",
+          "fish",
+          "parrot"
+        ]
+      ],
+      [
+        "Drink",
+        [
+          "coffee",
+          "milk",
+          "water"
+        ]
+      ]
+    ],
+    "solution": [
+      [
+        "Carla",
+        [
+          "white",
+          "cat",
+          "water"
+        ]
+      ],
+      [
+        "Elsa",
+        [
+          "green",
+          "fish",
+          "coffee"
+        ]
+      ],
+      [
+        "Ivo",
+        [
+          "blue",
+          "parrot",
+          "milk"
+        ]
+      ]
+    ],
+    "solution_text": "Carla: white, cat, water; Elsa: green, fish, coffee; Ivo: blue, parrot, milk",
+    "clues": [
+      "The person in the green house does not own the cat.",
+      "The milk drinker does not own the cat.",
+      "The fish owner drinks coffee.",
+      "Elsa drinks coffee.",
+      "The milk drinker lives in the blue house.",
+      "Ivo lives in the blue house."
+    ],
+    "clue_data": [
+      [
+        "diff",
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        "diff",
+        2,
+        1,
+        1,
+        0
+      ],
+      [
+        "same",
+        1,
+        1,
+        2,
+        0
+      ],
+      [
+        "is",
+        1,
+        2,
+        0
+      ],
+      [
+        "same",
+        2,
+        1,
+        0,
+        0
+      ],
+      [
+        "is",
+        2,
+        0,
+        0
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": true,
+    "all_solved": false,
+    "vote_solved": 1.0
+  },
+  "agents": {
+    "agent_00": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 1,
+      "cells_correct": 1.0,
+      "no_valid_answers": 0
+    },
+    "agent_01": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 1,
+      "cells_correct": 0.0,
+      "no_valid_answers": 1
+    },
+    "agent_02": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 1,
+      "cells_correct": 0.0,
+      "no_valid_answers": 1
+    },
+    "agent_03": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 1,
+      "cells_correct": 1.0,
+      "no_valid_answers": 0
+    },
+    "agent_04": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 1,
+      "cells_correct": 1.0,
+      "no_valid_answers": 0
+    },
+    "agent_05": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 1,
+      "cells_correct": 1.0,
+      "no_valid_answers": 0
+    }
+  },
+  "usage": {
+    "total_tokens": 13227,
+    "completion_tokens": 7568,
+    "calls": 13,
+    "wall_clock_s": 233.007,
+    "lines": {
+      "agents": {
+        "total_tokens": 13227,
+        "completion_tokens": 7568,
+        "calls": 13
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}

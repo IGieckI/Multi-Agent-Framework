@@ -1,0 +1,1877 @@
+{
+  "experiment": "hints2_channels_share",
+  "grid": {
+    "name": "hints2_channels_share",
+    "base": {
+      "task": {
+        "name": "wordcraft",
+        "type": "targeted",
+        "max_steps": 4,
+        "repeat_consumes_step": true,
+        "prompts": "v2",
+        "depth": 2,
+        "distractors": 6,
+        "notes": 2,
+        "allow_shortcuts": false,
+        "share_notes": true
+      },
+      "engine": {
+        "max_concurrency": 1
+      },
+      "sampling": {
+        "temperature": 1.0
+      },
+      "context": {
+        "max_prompt_tokens": 6000,
+        "truncation": "oldest_first"
+      },
+      "retries": {
+        "max_parse_attempts": 3,
+        "max_attempts": 3
+      },
+      "budget": {
+        "wall_clock_s": 3600
+      }
+    },
+    "models": [
+      "qwen3-8b",
+      "gemma3-12b"
+    ],
+    "protocols": [
+      {
+        "name": "fully_connected_messages",
+        "file": "configs/protocols/fully_connected_messages.yaml",
+        "personas": {}
+      }
+    ],
+    "task": [
+      {
+        "hints": "split",
+        "decoys": true
+      }
+    ],
+    "versions": [
+      "base"
+    ],
+    "replicates": 40,
+    "seed": 0
+  },
+  "grid_sha256": "b653bca4b9331e9508fc4cbe6cfb7cb5cee655c49c41f0ee55ae582946bb7e0e",
+  "models": {
+    "qwen3-8b": {
+      "family": "qwen3",
+      "model": "Qwen/Qwen3-8B",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "parameters": 8190735360,
+      "link": "https://huggingface.co/Qwen/Qwen3-8B",
+      "gated": false,
+      "native_reasoning": true,
+      "sampling": {
+        "max_tokens": 256,
+        "reasoning": false,
+        "top_p": 1.0,
+        "top_k": 0
+      }
+    },
+    "gemma3-12b": {
+      "family": "gemma3",
+      "model": "google/gemma-3-12b-it",
+      "revision": "96b6f1eccf38110c56df3a15bffe176da04bfd80",
+      "parameters": 12187325040,
+      "link": "https://huggingface.co/google/gemma-3-12b-it",
+      "gated": true,
+      "native_reasoning": false,
+      "sampling": {
+        "max_tokens": 256,
+        "reasoning": false,
+        "top_p": 1.0,
+        "top_k": 0
+      }
+    }
+  },
+  "teams": {},
+  "units": [
+    {
+      "id": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue/rep0",
+      "cell": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 0,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep0",
+          "config_sha256": "5a3a8fe3ad5186c2b1b5aef2035bf6b7ce8d24eeb81f3e36bc076ca5cc23d3ca",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue/rep1",
+      "cell": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 1,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep1",
+          "config_sha256": "72242391425babbe3a103552aafa25f9cb2ca0a24367ec2f53925bf3ced65c57",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue/rep2",
+      "cell": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 2,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep2",
+          "config_sha256": "1e15aec6f0d0207c68f3f57ef32e20a1894f7b71287ccc20ca42367f8353259b",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue/rep3",
+      "cell": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 3,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep3",
+          "config_sha256": "2d025f541d798d80d968daa8a98001a0f8be80a655004a6544dd0abdebfb70e1",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue/rep4",
+      "cell": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 4,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep4",
+          "config_sha256": "4c0113e8ae810d2225d3bd5fa0627825cfabae6e44b7836a5059e07fa35f129e",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue/rep5",
+      "cell": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 5,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep5",
+          "config_sha256": "83ebd71153737cc6523fae29f0c239ec9a2b1f08e478c3b1b23b66ebb9d7aaba",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue/rep6",
+      "cell": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 6,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep6",
+          "config_sha256": "d98df19c346c1626f56d53d4f767cd9c14054b1ae164130479a7bb6f3cfd9ea3",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue/rep7",
+      "cell": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 7,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep7",
+          "config_sha256": "90700be60306d493fa477f21fa2b22635844828c2d4ccd2a0d28bdbea81d9eb3",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue/rep8",
+      "cell": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 8,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep8",
+          "config_sha256": "02eb0d088828a2ab135ad9060c1d9bf9eb59dcdfd5b56366723e9e4f256d17a0",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue/rep9",
+      "cell": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 9,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep9",
+          "config_sha256": "a160f2dacbd29965c8029e1fd13a6e2689189837dd51ed78d8ea4bf3173d36f9",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue/rep10",
+      "cell": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 10,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep10",
+          "config_sha256": "aecd3b8478734e250e513ebdd0276699d761fdf74647f410d51b417d8110c1f8",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue/rep11",
+      "cell": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 11,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep11",
+          "config_sha256": "903cbafd903458d234442c257f6a89248a65a484baa7077450266d1b63515f86",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue/rep12",
+      "cell": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 12,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep12",
+          "config_sha256": "d860ddf591e0543c16eb5f73d71a4fe855a0285d78ad355981b15fa7150c3768",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue/rep13",
+      "cell": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 13,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep13",
+          "config_sha256": "a632af6fc9ea37e6fc3d2b555ecf88171fb1fc7fb2845d4420cf25815b32544d",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue/rep14",
+      "cell": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 14,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep14",
+          "config_sha256": "f1841199d46df1870ca23fa1a7fe2c1dd847ba3f3ab8d9d2deefa67242fdbaee",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue/rep15",
+      "cell": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 15,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep15",
+          "config_sha256": "50ef9ed9c86a51f1408a7e0024d824c99a19b55a5f7e3d1d66e2ef2acdb22c35",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue/rep16",
+      "cell": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 16,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep16",
+          "config_sha256": "3409b0a6c23f34c7dcb8a78011d70c8d6015df47d5d248aa483310ea578e2e8f",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue/rep17",
+      "cell": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 17,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep17",
+          "config_sha256": "2c25a39592c5e4f75ed6694fa58ebdcb57fc463028a3010c136ea7ee37de40da",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue/rep18",
+      "cell": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 18,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep18",
+          "config_sha256": "d2bd3616e34ab959edfd06448ae1d854a5e35fbd24d6b544f122d05b112d8196",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue/rep19",
+      "cell": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 19,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep19",
+          "config_sha256": "5239e2236c2296d0f8d7a8fa7a229c5de6c112f21ee933250080a56595b57bc4",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue/rep20",
+      "cell": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 20,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep20",
+          "config_sha256": "6c9fdff9f22b2b5c36209938d7fc19df349f420746aeedab8b222634f7ace157",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue/rep21",
+      "cell": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 21,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep21",
+          "config_sha256": "5f502969ed1ee55961b5ee5b56a67bdddb23c6f44301f9543f3accd10b150e41",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue/rep22",
+      "cell": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 22,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep22",
+          "config_sha256": "4a2031e0d86ab49db4e1efd34ff3ea9d6cf32e526607adc4c86a980a32e216ac",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue/rep23",
+      "cell": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 23,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep23",
+          "config_sha256": "69da61b6bffa4d935db7d8d3e5b9099fe76dc3337edfdff9aa5b4e6aaca179ab",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue/rep24",
+      "cell": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 24,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep24",
+          "config_sha256": "1d1e945f379c149e352782eebf056ed2bb9c4f7c09dc35d0622b32b4ad431410",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue/rep25",
+      "cell": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 25,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep25",
+          "config_sha256": "0eb1baccb493b5e1f64d43b992b7717a8bf9ebe60f8473b876a35e8a6681f111",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue/rep26",
+      "cell": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 26,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep26",
+          "config_sha256": "1b4c3519fe061b1d837b8f3f776cefbcb484e4935f08e8941a8154f13c984dba",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue/rep27",
+      "cell": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 27,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep27",
+          "config_sha256": "efa4fdce42a745cc40af19d61a3ee5d82c00fd9279e5c092bff79f9667f782a8",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue/rep28",
+      "cell": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 28,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep28",
+          "config_sha256": "845bd9b91b1a861b6708b05c90bbc5e4cb93cb971321c6458cae627b87d5b8b9",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue/rep29",
+      "cell": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 29,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep29",
+          "config_sha256": "3b92514af60c0bb2a5c2c201e959ee17a03873af7ec46e763e6a7bf4f97f8b2c",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue/rep30",
+      "cell": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 30,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep30",
+          "config_sha256": "c6a5a45cbe266187a8d933630f1f025728a79a6daf540c3e1f0157c61bff1756",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue/rep31",
+      "cell": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 31,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep31",
+          "config_sha256": "8930db964bae55e4c438cf33b3edeb91ed7a0241b3ce5b13fd50b378b835c19d",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue/rep32",
+      "cell": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 32,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep32",
+          "config_sha256": "c3894f72a7188bc9c71ab5b18ef4c4dd91882361da33a37f439d7e39731a7cbe",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue/rep33",
+      "cell": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 33,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep33",
+          "config_sha256": "c59d4863f349fb90893e86b4cb3a7b38995a3d40419d45d13ffb219796366f3e",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue/rep34",
+      "cell": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 34,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep34",
+          "config_sha256": "39c951f7c8104d59d4e1b19387800b80f9f06517024583371b81707fa6ecca48",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue/rep35",
+      "cell": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 35,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep35",
+          "config_sha256": "dd54b5e0b12f03152b112eae14f741ec8d68ef4601a291423c41f0cc7746bbfe",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue/rep36",
+      "cell": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 36,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep36",
+          "config_sha256": "9a762ef426e937cc67a3eaa9e8e85132a98e12defa0084a390ddf93c42b00754",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue/rep37",
+      "cell": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 37,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep37",
+          "config_sha256": "6f3fe3650f4b0d3f615ec9fe252c07c02728086e9faa956691acacaa2fa0bfed",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue/rep38",
+      "cell": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 38,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep38",
+          "config_sha256": "b8cf8795ec6e7707021a1f39099a44bb597f7aae3315a65d30b15095a0e561a0",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue/rep39",
+      "cell": "qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 39,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/qwen3-8b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep39",
+          "config_sha256": "dcc58114ebba235a7c8bcd46f6b83bb65b629da82efb490c904aa58660675079",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue/rep0",
+      "cell": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 0,
+      "attrs": {
+        "model": "gemma3-12b",
+        "family": "gemma3",
+        "parameters": 12187325040,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep0",
+          "config_sha256": "284eeca7a10621b6cc48e7f098e402f4c9b8eef6b9cf0d0d11dcdef6069b5b2e",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue/rep1",
+      "cell": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 1,
+      "attrs": {
+        "model": "gemma3-12b",
+        "family": "gemma3",
+        "parameters": 12187325040,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep1",
+          "config_sha256": "c687f5c6f72163f01e79d14d3c2f3547b7b6ff546356c0a38eb7f2899b8c0448",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue/rep2",
+      "cell": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 2,
+      "attrs": {
+        "model": "gemma3-12b",
+        "family": "gemma3",
+        "parameters": 12187325040,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep2",
+          "config_sha256": "24dd8e4f79f956ab604fbc57621a4c0918c920564d7672dd33f7ee327a286d9b",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue/rep3",
+      "cell": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 3,
+      "attrs": {
+        "model": "gemma3-12b",
+        "family": "gemma3",
+        "parameters": 12187325040,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep3",
+          "config_sha256": "de4f7ef96f159d487e2a5ed9b6b302ff64b5f1146d59a643b3c0bcc153bc6ad5",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue/rep4",
+      "cell": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 4,
+      "attrs": {
+        "model": "gemma3-12b",
+        "family": "gemma3",
+        "parameters": 12187325040,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep4",
+          "config_sha256": "6e15159cab0de86ed976d45109f09955311b519867263bb5f3cb5692af60aa82",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue/rep5",
+      "cell": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 5,
+      "attrs": {
+        "model": "gemma3-12b",
+        "family": "gemma3",
+        "parameters": 12187325040,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep5",
+          "config_sha256": "d45ef140810ca4cb0b3cbae40b2c7ce67e1548a0971024c887715155d431550a",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue/rep6",
+      "cell": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 6,
+      "attrs": {
+        "model": "gemma3-12b",
+        "family": "gemma3",
+        "parameters": 12187325040,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep6",
+          "config_sha256": "83e58d4a26e9dc3f2fe6bb72dfb9d873851a76e344437e1037d4e58631e57806",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue/rep7",
+      "cell": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 7,
+      "attrs": {
+        "model": "gemma3-12b",
+        "family": "gemma3",
+        "parameters": 12187325040,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep7",
+          "config_sha256": "c034f7af36d742ec26042b9d7c010958fc97752e2302fda03196032bb5a2a2e4",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue/rep8",
+      "cell": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 8,
+      "attrs": {
+        "model": "gemma3-12b",
+        "family": "gemma3",
+        "parameters": 12187325040,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep8",
+          "config_sha256": "03154db2849f3b997f430429524849f0f23fbdd9f0226341f0161d0c8b088fc3",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue/rep9",
+      "cell": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 9,
+      "attrs": {
+        "model": "gemma3-12b",
+        "family": "gemma3",
+        "parameters": 12187325040,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep9",
+          "config_sha256": "8939f0f7e88db7bffcb19682f8190eb2fa928e867989d71dca29c846ec68efd3",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue/rep10",
+      "cell": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 10,
+      "attrs": {
+        "model": "gemma3-12b",
+        "family": "gemma3",
+        "parameters": 12187325040,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep10",
+          "config_sha256": "cfa5d45672ea3de264a0d7b17790d86607b5c8dac9d424ca61d8e7ebaf2219ea",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue/rep11",
+      "cell": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 11,
+      "attrs": {
+        "model": "gemma3-12b",
+        "family": "gemma3",
+        "parameters": 12187325040,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep11",
+          "config_sha256": "040ef9c6d2e2cac6c8cf9a6f2f4f6e06fbd1d83709f2828c1b0acf2b14f3a023",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue/rep12",
+      "cell": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 12,
+      "attrs": {
+        "model": "gemma3-12b",
+        "family": "gemma3",
+        "parameters": 12187325040,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep12",
+          "config_sha256": "e5e415ab1f08d9250b0c2078ee350ceed1077122819f66225c56262953406c11",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue/rep13",
+      "cell": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 13,
+      "attrs": {
+        "model": "gemma3-12b",
+        "family": "gemma3",
+        "parameters": 12187325040,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep13",
+          "config_sha256": "65ef05490c03241d56197d82d5f9e97d7e23c3b5ba5a03208c091f6c572d249b",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue/rep14",
+      "cell": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 14,
+      "attrs": {
+        "model": "gemma3-12b",
+        "family": "gemma3",
+        "parameters": 12187325040,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep14",
+          "config_sha256": "a9d740cddfe817df750e04100d2917c236ed2372656560e236bc0feddb88fe64",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue/rep15",
+      "cell": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 15,
+      "attrs": {
+        "model": "gemma3-12b",
+        "family": "gemma3",
+        "parameters": 12187325040,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep15",
+          "config_sha256": "3eed8009ead2945001b11c7575300883f9962b06cad2cb4d98ef00558edcbd3b",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue/rep16",
+      "cell": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 16,
+      "attrs": {
+        "model": "gemma3-12b",
+        "family": "gemma3",
+        "parameters": 12187325040,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep16",
+          "config_sha256": "254c20f4dbc9d865d66ffcfe5784531a1a49a53ac188639a5f98ed8a20d71232",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue/rep17",
+      "cell": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 17,
+      "attrs": {
+        "model": "gemma3-12b",
+        "family": "gemma3",
+        "parameters": 12187325040,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep17",
+          "config_sha256": "7d05fbcf809ee15ae8b2fb83fbc28cb78d2836c70f4aa65bc2fd4a3076d6eb7f",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue/rep18",
+      "cell": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 18,
+      "attrs": {
+        "model": "gemma3-12b",
+        "family": "gemma3",
+        "parameters": 12187325040,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep18",
+          "config_sha256": "6827eaa61a9960d0e420f203b9783aaf1c95ac1edfe2d4ea0e97d7d99c6a9adf",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue/rep19",
+      "cell": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 19,
+      "attrs": {
+        "model": "gemma3-12b",
+        "family": "gemma3",
+        "parameters": 12187325040,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep19",
+          "config_sha256": "6fadb7ed2e80e73cb18444f1fd10ad6b76300b3c4e0a351a0cb6f89445870417",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue/rep20",
+      "cell": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 20,
+      "attrs": {
+        "model": "gemma3-12b",
+        "family": "gemma3",
+        "parameters": 12187325040,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep20",
+          "config_sha256": "06850fa48af2087a1a6517a958fdf80f637f3728ecc4e0917308203412593757",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue/rep21",
+      "cell": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 21,
+      "attrs": {
+        "model": "gemma3-12b",
+        "family": "gemma3",
+        "parameters": 12187325040,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep21",
+          "config_sha256": "b0001f74c6a400145b6a3bf3c3f1df8948ffa71c59abbd273de6172dae31eb17",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue/rep22",
+      "cell": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 22,
+      "attrs": {
+        "model": "gemma3-12b",
+        "family": "gemma3",
+        "parameters": 12187325040,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep22",
+          "config_sha256": "3e0772d59e3f13fdf9192b9ca891e69885f69c60afb8ecc0a74d084332dd7599",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue/rep23",
+      "cell": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 23,
+      "attrs": {
+        "model": "gemma3-12b",
+        "family": "gemma3",
+        "parameters": 12187325040,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep23",
+          "config_sha256": "d096431b057f1754f74d8d679f74331328624841cd22660583a0c71e0495218a",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue/rep24",
+      "cell": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 24,
+      "attrs": {
+        "model": "gemma3-12b",
+        "family": "gemma3",
+        "parameters": 12187325040,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep24",
+          "config_sha256": "43fe92f6bfa1f2430a247fef97bce422c63174eedb8e4c9896838fd988d88c0a",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue/rep25",
+      "cell": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 25,
+      "attrs": {
+        "model": "gemma3-12b",
+        "family": "gemma3",
+        "parameters": 12187325040,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep25",
+          "config_sha256": "039cfc7470675cbd8cd319ac6204c6e15e5d7cd76f3473e0abca4cb5de8afef9",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue/rep26",
+      "cell": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 26,
+      "attrs": {
+        "model": "gemma3-12b",
+        "family": "gemma3",
+        "parameters": 12187325040,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep26",
+          "config_sha256": "63ce70a8cd72bce8afbf35cd03aaa5c21b5fa4bcad7ca57c05a75f162ff591d4",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue/rep27",
+      "cell": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 27,
+      "attrs": {
+        "model": "gemma3-12b",
+        "family": "gemma3",
+        "parameters": 12187325040,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep27",
+          "config_sha256": "50045a7e12cc870121b4c10b05254a89be0f6b07d0c4a54fa60549a0be43be91",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue/rep28",
+      "cell": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 28,
+      "attrs": {
+        "model": "gemma3-12b",
+        "family": "gemma3",
+        "parameters": 12187325040,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep28",
+          "config_sha256": "7717277c638a15c594820480aaaa62e02b487cd1de3601ee4061d4a585d29531",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue/rep29",
+      "cell": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 29,
+      "attrs": {
+        "model": "gemma3-12b",
+        "family": "gemma3",
+        "parameters": 12187325040,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep29",
+          "config_sha256": "571d10be710c333f1d550d962ecd25a3d23cde7637fa92e1651b37073d6f759a",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue/rep30",
+      "cell": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 30,
+      "attrs": {
+        "model": "gemma3-12b",
+        "family": "gemma3",
+        "parameters": 12187325040,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep30",
+          "config_sha256": "eeaea1bba759a4dab8e894a9fb0a7b6069079f489ff2ebbfa59a201b567f37a7",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue/rep31",
+      "cell": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 31,
+      "attrs": {
+        "model": "gemma3-12b",
+        "family": "gemma3",
+        "parameters": 12187325040,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep31",
+          "config_sha256": "0a4bffa527a486437f1c9b027eb79b937ab46e30d7b5396ff06fb7b61e4ce8c9",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue/rep32",
+      "cell": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 32,
+      "attrs": {
+        "model": "gemma3-12b",
+        "family": "gemma3",
+        "parameters": 12187325040,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep32",
+          "config_sha256": "72d8c11e3e9534b5930b78564f2f98919552c544cb5c8c864bda361de8ec4e55",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue/rep33",
+      "cell": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 33,
+      "attrs": {
+        "model": "gemma3-12b",
+        "family": "gemma3",
+        "parameters": 12187325040,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep33",
+          "config_sha256": "5dccf76f655c825f32fe05f62df5866118b5e999cee6e27fe9d7beb451c56402",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue/rep34",
+      "cell": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 34,
+      "attrs": {
+        "model": "gemma3-12b",
+        "family": "gemma3",
+        "parameters": 12187325040,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep34",
+          "config_sha256": "84e20a1f06e79cb0a8947eff19d70cb9bf6d9d3a7f16a4c422b2d88a4e81bfb1",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue/rep35",
+      "cell": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 35,
+      "attrs": {
+        "model": "gemma3-12b",
+        "family": "gemma3",
+        "parameters": 12187325040,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep35",
+          "config_sha256": "1222e01ed30c70b84eaed1c3a7c7929732c7d8d5accc3c6e80b84d6f85bbd2a1",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue/rep36",
+      "cell": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 36,
+      "attrs": {
+        "model": "gemma3-12b",
+        "family": "gemma3",
+        "parameters": 12187325040,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep36",
+          "config_sha256": "768db7bce1a04802d5943afb03196ed00387aa55413d2ba6d4b66b4b1f31377a",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue/rep37",
+      "cell": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 37,
+      "attrs": {
+        "model": "gemma3-12b",
+        "family": "gemma3",
+        "parameters": 12187325040,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep37",
+          "config_sha256": "2d784232316eb87c2b60b8f3ead6aab76b195c2bf2fb0b00973a0a83ce0f896f",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue/rep38",
+      "cell": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 38,
+      "attrs": {
+        "model": "gemma3-12b",
+        "family": "gemma3",
+        "parameters": 12187325040,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep38",
+          "config_sha256": "f48e39cf856bd7ba461549d23e99036a6e33dd95310d4e66ef5dbac681041a90",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue/rep39",
+      "cell": "gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "replicate": 39,
+      "attrs": {
+        "model": "gemma3-12b",
+        "family": "gemma3",
+        "parameters": 12187325040,
+        "protocol": "fully_connected_messages",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_channels_share/gemma3-12b__fully_connected_messages__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep39",
+          "config_sha256": "6ea4c849daf8bb3674d5f24dab3218e7a1bae0a1c3b7ed46633da8291500718a",
+          "same_as": null
+        }
+      ]
+    }
+  ],
+  "created_at": "2026-11-12T01:41:49",
+  "environment": {
+    "git": {
+      "commit": "e7ff8e3dca80fddfcdb54167f8c925e93a4eec75",
+      "dirty": false
+    },
+    "python": "3.11.18",
+    "platform": "Linux-6.12.113+deb13-amd64-x86_64-with-glibc2.41",
+    "libraries": {
+      "torch": "2.11.0+cu128",
+      "transformers": "5.22.0",
+      "accelerate": "1.15.0",
+      "sentence-transformers": "6.2.0",
+      "numpy": "2.4.6",
+      "pydantic": "2.14.2"
+    },
+    "hardware": {
+      "torch_loaded": false,
+      "cuda": null,
+      "gpus": []
+    }
+  }
+}

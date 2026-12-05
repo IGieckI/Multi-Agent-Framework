@@ -1,0 +1,101 @@
+{
+  "ended_by": "max_steps",
+  "steps": 4,
+  "task": {
+    "initial": [
+      "ambulance",
+      "animal",
+      "bird",
+      "dew",
+      "electricity",
+      "fossil",
+      "grass",
+      "plant",
+      "wood"
+    ],
+    "max_steps": 4,
+    "target": "monkey",
+    "intermediate": [
+      "tree"
+    ],
+    "distractors": [
+      "ambulance",
+      "bird",
+      "dew",
+      "electricity",
+      "fossil",
+      "grass"
+    ],
+    "path": [
+      [
+        "plant",
+        "wood",
+        "tree"
+      ],
+      [
+        "animal",
+        "tree",
+        "monkey"
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": false,
+    "all_solved": false,
+    "union_new_items": 2,
+    "union_coverage": 0.0278
+  },
+  "agents": {
+    "agent_00": {
+      "role": "hub",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "beaver"
+      ],
+      "coverage": 0.0139,
+      "invalid": 1,
+      "no_valid_answers": 0
+    },
+    "agent_01": {
+      "role": "spoke",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "ant"
+      ],
+      "coverage": 0.0139,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_02": {
+      "role": "spoke",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "beaver"
+      ],
+      "coverage": 0.0139,
+      "invalid": 0,
+      "no_valid_answers": 0
+    }
+  },
+  "usage": {
+    "total_tokens": 8290,
+    "completion_tokens": 1178,
+    "calls": 13,
+    "wall_clock_s": 38.263,
+    "lines": {
+      "agents": {
+        "total_tokens": 8290,
+        "completion_tokens": 1178,
+        "calls": 13
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "ended_by": "max_steps",
+  "steps": 4,
+  "task": {
+    "initial": [
+      "bodevaf",
+      "defeseg",
+      "kanatir",
+      "muvip",
+      "potaf",
+      "tizoz",
+      "vidob",
+      "zomun",
+      "zumedik"
+    ],
+    "max_steps": 4,
+    "target": "teneraz",
+    "intermediate": [
+      "zonut"
+    ],
+    "distractors": [
+      "bodevaf",
+      "kanatir",
+      "muvip",
+      "potaf",
+      "tizoz",
+      "zumedik"
+    ],
+    "path": [
+      [
+        "vidob",
+        "defeseg",
+        "zonut"
+      ],
+      [
+        "zomun",
+        "zonut",
+        "teneraz"
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": true,
+    "all_solved": false,
+    "union_new_items": 9,
+    "union_coverage": 0.45
+  },
+  "agents": {
+    "agent_00": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 4,
+      "new_items": [
+        "ferugik",
+        "teneraz",
+        "zonut"
+      ],
+      "coverage": 0.15,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_01": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 3,
+      "new_items": [
+        "nusog",
+        "teneraz",
+        "tutonun",
+        "zonut"
+      ],
+      "coverage": 0.2,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_02": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 4,
+      "new_items": [
+        "ferugik",
+        "kinef",
+        "teneraz",
+        "zonut"
+      ],
+      "coverage": 0.2,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_03": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "fomun"
+      ],
+      "coverage": 0.05,
+      "invalid": 0,
+      "no_valid_answers": 1
+    },
+    "agent_04": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 4,
+      "new_items": [
+        "ferugik",
+        "raguzad",
+        "teneraz",
+        "zonut"
+      ],
+      "coverage": 0.2,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_05": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 4,
+      "new_items": [
+        "sitir",
+        "teneraz",
+        "zonut"
+      ],
+      "coverage": 0.15,
+      "invalid": 0,
+      "no_valid_answers": 0
+    }
+  },
+  "usage": {
+    "total_tokens": 40226,
+    "completion_tokens": 5051,
+    "calls": 32,
+    "wall_clock_s": 185.991,
+    "lines": {
+      "agents": {
+        "total_tokens": 40226,
+        "completion_tokens": 5051,
+        "calls": 32
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}

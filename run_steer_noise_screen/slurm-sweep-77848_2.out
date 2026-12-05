@@ -1,0 +1,4 @@
+node=slurmng-n2 job=77848 shard=2/3
+name, memory.total [MiB]
+NVIDIA L40, 46068 MiB
+shard 2/3: 160 units, 0 failed runs (see /scratch.hpc/giacomo.antonelli4/Multi-Agent-Framework/runs/steer_noise_screen/sweep/shard2of3.jsonl)

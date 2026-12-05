@@ -1,0 +1,80 @@
+{
+  "ended_by": "all_solved",
+  "steps": 20,
+  "task": {
+    "initial": [
+      "bugup",
+      "dobos",
+      "duvak",
+      "geruv",
+      "nasamom",
+      "notiv",
+      "rebop",
+      "zeminib"
+    ],
+    "max_steps": 240,
+    "target": "nadid",
+    "intermediate": [
+      "tepem"
+    ],
+    "distractors": [
+      "bugup",
+      "duvak",
+      "geruv",
+      "nasamom",
+      "notiv",
+      "zeminib"
+    ],
+    "path": [
+      [
+        "rebop",
+        "rebop",
+        "tepem"
+      ],
+      [
+        "tepem",
+        "dobos",
+        "nadid"
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": true,
+    "all_solved": true,
+    "union_new_items": 3,
+    "union_coverage": 0.15
+  },
+  "agents": {
+    "agent_00": {
+      "role": "agent",
+      "solved": true,
+      "steps": 20,
+      "new_items": [
+        "nadid",
+        "novukim",
+        "tepem"
+      ],
+      "coverage": 0.15,
+      "invalid": 0,
+      "no_valid_answers": 0
+    }
+  },
+  "usage": {
+    "total_tokens": 11546,
+    "completion_tokens": 1796,
+    "calls": 20,
+    "wall_clock_s": 115.32,
+    "lines": {
+      "agents": {
+        "total_tokens": 11546,
+        "completion_tokens": 1796,
+        "calls": 20
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}

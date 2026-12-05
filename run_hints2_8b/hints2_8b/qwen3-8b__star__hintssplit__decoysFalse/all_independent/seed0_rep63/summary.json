@@ -1,0 +1,100 @@
+{
+  "ended_by": "max_steps",
+  "steps": 4,
+  "task": {
+    "initial": [
+      "baker",
+      "chicken",
+      "chocolate",
+      "dawn",
+      "dough",
+      "earthquake",
+      "metal",
+      "rivulet",
+      "sky"
+    ],
+    "max_steps": 4,
+    "target": "cookie",
+    "intermediate": [
+      "cookie dough"
+    ],
+    "distractors": [
+      "chicken",
+      "dawn",
+      "earthquake",
+      "metal",
+      "rivulet",
+      "sky"
+    ],
+    "path": [
+      [
+        "chocolate",
+        "dough",
+        "cookie dough"
+      ],
+      [
+        "baker",
+        "cookie dough",
+        "cookie"
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": true,
+    "all_solved": false,
+    "union_new_items": 2,
+    "union_coverage": 0.2222
+  },
+  "agents": {
+    "agent_00": {
+      "role": "hub",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "cookie dough"
+      ],
+      "coverage": 0.1111,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_01": {
+      "role": "spoke",
+      "solved": false,
+      "steps": 4,
+      "new_items": [],
+      "coverage": 0.0,
+      "invalid": 1,
+      "no_valid_answers": 0
+    },
+    "agent_02": {
+      "role": "spoke",
+      "solved": true,
+      "steps": 2,
+      "new_items": [
+        "cookie",
+        "cookie dough"
+      ],
+      "coverage": 0.2222,
+      "invalid": 0,
+      "no_valid_answers": 0
+    }
+  },
+  "usage": {
+    "total_tokens": 6059,
+    "completion_tokens": 735,
+    "calls": 10,
+    "wall_clock_s": 23.689,
+    "lines": {
+      "agents": {
+        "total_tokens": 6059,
+        "completion_tokens": 735,
+        "calls": 10
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}

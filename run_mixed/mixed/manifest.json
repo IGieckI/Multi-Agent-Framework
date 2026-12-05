@@ -1,0 +1,2385 @@
+{
+  "experiment": "mixed",
+  "grid": {
+    "name": "mixed",
+    "base": {
+      "task": {
+        "name": "wordcraft",
+        "type": "targeted",
+        "max_steps": 4,
+        "repeat_consumes_step": true,
+        "prompts": "v2"
+      },
+      "engine": {
+        "max_concurrency": 1
+      },
+      "sampling": {
+        "temperature": 1.0
+      },
+      "context": {
+        "max_prompt_tokens": 6000,
+        "truncation": "oldest_first"
+      },
+      "retries": {
+        "max_parse_attempts": 3,
+        "max_attempts": 3
+      },
+      "budget": {
+        "wall_clock_s": 3600
+      }
+    },
+    "models": [
+      "mix-qgl"
+    ],
+    "protocols": [
+      {
+        "name": "fully_connected",
+        "file": "configs/protocols/fully_connected.yaml",
+        "personas": {}
+      },
+      {
+        "name": "star",
+        "file": "configs/protocols/star2.yaml",
+        "personas": {
+          "hub": "prompts/v1/personas/hub.txt",
+          "spoke": "prompts/v1/personas/spoke.txt"
+        }
+      }
+    ],
+    "task": [
+      {
+        "depth": 1,
+        "distractors": 3
+      },
+      {
+        "depth": 2,
+        "distractors": 0
+      }
+    ],
+    "versions": [
+      "base",
+      "all_independent"
+    ],
+    "replicates": 20,
+    "seed": 0
+  },
+  "grid_sha256": "1879ef6298595f557b1a33603a5cd484f2c5c0b9a43ae2667198f105039a0cae",
+  "models": {
+    "qwen3-4b": {
+      "family": "qwen3",
+      "model": "Qwen/Qwen3-4B",
+      "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "parameters": 4022468096,
+      "link": "https://huggingface.co/Qwen/Qwen3-4B",
+      "gated": false,
+      "native_reasoning": true,
+      "sampling": {
+        "max_tokens": 256,
+        "reasoning": false,
+        "top_p": 1.0,
+        "top_k": 0
+      }
+    },
+    "gemma3-4b": {
+      "family": "gemma3",
+      "model": "google/gemma-3-4b-it",
+      "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+      "parameters": 4300079472,
+      "link": "https://huggingface.co/google/gemma-3-4b-it",
+      "gated": true,
+      "native_reasoning": false,
+      "sampling": {
+        "max_tokens": 256,
+        "reasoning": false,
+        "top_p": 1.0,
+        "top_k": 0
+      }
+    },
+    "llama3.2-3b": {
+      "family": "llama3.2",
+      "model": "meta-llama/Llama-3.2-3B-Instruct",
+      "revision": "0cb88a4f764b7a12671c53f0838cd831a0843b95",
+      "parameters": 3212749824,
+      "link": "https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct",
+      "gated": true,
+      "native_reasoning": false,
+      "sampling": {
+        "max_tokens": 256,
+        "reasoning": false,
+        "top_p": 1.0,
+        "top_k": 0
+      }
+    }
+  },
+  "teams": {
+    "mix-qgl": [
+      "qwen3-4b",
+      "gemma3-4b",
+      "llama3.2-3b"
+    ]
+  },
+  "units": [
+    {
+      "id": "mix-qgl__fully_connected__depth1__distractors3/rep0",
+      "cell": "mix-qgl__fully_connected__depth1__distractors3",
+      "replicate": 0,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/mixed/mix-qgl__fully_connected__depth1__distractors3",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep0",
+          "config_sha256": "ce775549552abe61c9e013484623946854d99e1c26308bab7f5e3a0da36e59c3",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep0",
+          "config_sha256": "78869cdac08d95b679a203f74363890e7142077eb2d82782e9915505132604d2",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__depth1__distractors3/rep1",
+      "cell": "mix-qgl__fully_connected__depth1__distractors3",
+      "replicate": 1,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/mixed/mix-qgl__fully_connected__depth1__distractors3",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep1",
+          "config_sha256": "69919ec41696bba987c9f06adfcd9e5a14938f59427a6dcb47684b589f68ae25",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep1",
+          "config_sha256": "647416bf31b7cb23870b13cfdf4b6dc7d55dbbc3a505c6c6b1639d651d455d87",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__depth1__distractors3/rep2",
+      "cell": "mix-qgl__fully_connected__depth1__distractors3",
+      "replicate": 2,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/mixed/mix-qgl__fully_connected__depth1__distractors3",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep2",
+          "config_sha256": "d1b64fa98359b7a9e9dcd057c5aef100478685489b5e750499f6e788b7ed7b02",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep2",
+          "config_sha256": "fe646dfe159a7a213ab72637e80102726486543dc0b0ce354efbc8fdd3b707dc",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__depth1__distractors3/rep3",
+      "cell": "mix-qgl__fully_connected__depth1__distractors3",
+      "replicate": 3,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/mixed/mix-qgl__fully_connected__depth1__distractors3",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep3",
+          "config_sha256": "20b7121673abe6c4feeb10a3113d30e57e16ba002690d5eebc2b6339a3fee169",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep3",
+          "config_sha256": "74d4b55ee17975a8596eeff85bde300b04257cf6e63fb4d1bb09550636736a52",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__depth1__distractors3/rep4",
+      "cell": "mix-qgl__fully_connected__depth1__distractors3",
+      "replicate": 4,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/mixed/mix-qgl__fully_connected__depth1__distractors3",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep4",
+          "config_sha256": "c48d3cb0156cc6aa3cf3cd383dfa3e05919379b24e2a60e1e52ecd48cdf1e76e",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep4",
+          "config_sha256": "0fdd510692c982846fb57c0e406e63e235e4bee0d5753732bd1f326ed1b18e94",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__depth1__distractors3/rep5",
+      "cell": "mix-qgl__fully_connected__depth1__distractors3",
+      "replicate": 5,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/mixed/mix-qgl__fully_connected__depth1__distractors3",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep5",
+          "config_sha256": "cf5ec432e0238d5775b6daecd124dbbf21aa722f368cd9f7dde4445da1d3bb6f",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep5",
+          "config_sha256": "b0e4b5f5cc0d0670afe173fce88ea582a1160c9118cf5d76f1da50ecc337bc29",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__depth1__distractors3/rep6",
+      "cell": "mix-qgl__fully_connected__depth1__distractors3",
+      "replicate": 6,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/mixed/mix-qgl__fully_connected__depth1__distractors3",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep6",
+          "config_sha256": "b56f8bdbaba304b1cdb8ba74735165212811ddc96d627568d554cae51d7eca63",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep6",
+          "config_sha256": "7c39536face39478a0a1694174e6048e471ed9d9882d889b052eae086d010982",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__depth1__distractors3/rep7",
+      "cell": "mix-qgl__fully_connected__depth1__distractors3",
+      "replicate": 7,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/mixed/mix-qgl__fully_connected__depth1__distractors3",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep7",
+          "config_sha256": "0bb717c27f82bdb3b53b651786ad3eeb6386bda6b160cc60f5975a45ccf0f9b0",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep7",
+          "config_sha256": "fe1418b88c1cf219077e8322e0a67e15fcf6e48896cb29a3d53eed667d504ac7",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__depth1__distractors3/rep8",
+      "cell": "mix-qgl__fully_connected__depth1__distractors3",
+      "replicate": 8,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/mixed/mix-qgl__fully_connected__depth1__distractors3",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep8",
+          "config_sha256": "6c46e0d5587a6261d202b1e0da4c2bb4674196d2fef5f862ea9d39dfb722d278",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep8",
+          "config_sha256": "a47774bdfa45724e61288008af3d722a9e9533e1af7f1e725db5ac13966ab995",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__depth1__distractors3/rep9",
+      "cell": "mix-qgl__fully_connected__depth1__distractors3",
+      "replicate": 9,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/mixed/mix-qgl__fully_connected__depth1__distractors3",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep9",
+          "config_sha256": "9edfc18106882fadb609a44bf884fdc838b663de0b2e48149415e904bca2e8a8",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep9",
+          "config_sha256": "499a9e4476230ed49990cb59bb0bf4c983d8e98d0fd4caa63fd734d4385edd40",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__depth1__distractors3/rep10",
+      "cell": "mix-qgl__fully_connected__depth1__distractors3",
+      "replicate": 10,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/mixed/mix-qgl__fully_connected__depth1__distractors3",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep10",
+          "config_sha256": "3e54c9d2355542a94638fcbf9c5812021b9fc493749343535f2d2b30915c11b8",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep10",
+          "config_sha256": "437a03565e181315f6e4be12941f1c650399cb6ec89a0150de30ceb1fce3a66c",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__depth1__distractors3/rep11",
+      "cell": "mix-qgl__fully_connected__depth1__distractors3",
+      "replicate": 11,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/mixed/mix-qgl__fully_connected__depth1__distractors3",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep11",
+          "config_sha256": "046236cec59e67bb6df9b175e848de054c2ff743de87cbe91e56cadf2431a4a4",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep11",
+          "config_sha256": "9fc2f74824828eb7ad17943bd37b3436cae67aadf3c1c0949c39e512b3606667",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__depth1__distractors3/rep12",
+      "cell": "mix-qgl__fully_connected__depth1__distractors3",
+      "replicate": 12,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/mixed/mix-qgl__fully_connected__depth1__distractors3",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep12",
+          "config_sha256": "91122107f765d53d733b9a99f82a770864bd36f7c524a54507da0af81929a985",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep12",
+          "config_sha256": "a01a48f720156e8df4f656d569a7eb4e2372a23d5d72a6b052481181ae62780f",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__depth1__distractors3/rep13",
+      "cell": "mix-qgl__fully_connected__depth1__distractors3",
+      "replicate": 13,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/mixed/mix-qgl__fully_connected__depth1__distractors3",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep13",
+          "config_sha256": "4fbdc83f6cd47bf281e4cf579ea2a1f01b08d0094d28dc2c5423da403928f7c2",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep13",
+          "config_sha256": "d0fa2e39ec7a930c8c26857b1ddb50423f116a766079ab99b5f84b9b50543ba7",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__depth1__distractors3/rep14",
+      "cell": "mix-qgl__fully_connected__depth1__distractors3",
+      "replicate": 14,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/mixed/mix-qgl__fully_connected__depth1__distractors3",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep14",
+          "config_sha256": "7c403de3c8396e9c84ed1048b3ccd8e0041e675c8ad7941ee189adf83a5f937b",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep14",
+          "config_sha256": "a53a4cfdc9e1c076070fc23c4cfea8c3687446f0716e566b34d6ee6402be0b35",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__depth1__distractors3/rep15",
+      "cell": "mix-qgl__fully_connected__depth1__distractors3",
+      "replicate": 15,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/mixed/mix-qgl__fully_connected__depth1__distractors3",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep15",
+          "config_sha256": "095ef3b4693b12511ca72150adebe7722640a008f5ac7f42160d4d096e18f024",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep15",
+          "config_sha256": "93d996405f69c66192ccb9b2afe7e00f88b0b06067655d9e24bd2d310c3fcb25",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__depth1__distractors3/rep16",
+      "cell": "mix-qgl__fully_connected__depth1__distractors3",
+      "replicate": 16,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/mixed/mix-qgl__fully_connected__depth1__distractors3",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep16",
+          "config_sha256": "52f997610e5d5b7abd1ac4263422c79956c08f5ea99c2ffe0b9a383ca81a3f1a",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep16",
+          "config_sha256": "b5a263e14df2b0aad19a53e374adb79818826eeaa81c2c5c88219690d733ce8c",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__depth1__distractors3/rep17",
+      "cell": "mix-qgl__fully_connected__depth1__distractors3",
+      "replicate": 17,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/mixed/mix-qgl__fully_connected__depth1__distractors3",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep17",
+          "config_sha256": "305487c6d8ea5ce573bdfd4c636679cf106a037955c09f3f4b7f5dcf63db1fb4",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep17",
+          "config_sha256": "21f404453040994612369cc91dd19b0882c842b0876fce7e55dbf98a9debc88e",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__depth1__distractors3/rep18",
+      "cell": "mix-qgl__fully_connected__depth1__distractors3",
+      "replicate": 18,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/mixed/mix-qgl__fully_connected__depth1__distractors3",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep18",
+          "config_sha256": "84fe5ebb0de1c2fb6921f9b4c22cc06f046218d6aa2743aed0669ba639d62b2d",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep18",
+          "config_sha256": "fbafd7190e6a752171ff68363bf91faac2673c84aeaaa5462ddcee618d45af7d",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__depth1__distractors3/rep19",
+      "cell": "mix-qgl__fully_connected__depth1__distractors3",
+      "replicate": 19,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/mixed/mix-qgl__fully_connected__depth1__distractors3",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep19",
+          "config_sha256": "eb9006c8980e6e48e450a82d95845ca93e520673676758f2b2465a93f3280ab2",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep19",
+          "config_sha256": "efa47a6b607967b48b00948223c2e0b695def4d3f535c703b594282cc1779a68",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__depth2__distractors0/rep0",
+      "cell": "mix-qgl__fully_connected__depth2__distractors0",
+      "replicate": 0,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/mixed/mix-qgl__fully_connected__depth2__distractors0",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep0",
+          "config_sha256": "80a0949b5d650f6b99a819dd0cc38bed160714f1673d01e8f5b608d60fb16800",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep0",
+          "config_sha256": "3dedd25b0b2f4555cd3df4fcf5785df01bd21e0feb9bd32dbd8d88f30e0a4060",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__depth2__distractors0/rep1",
+      "cell": "mix-qgl__fully_connected__depth2__distractors0",
+      "replicate": 1,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/mixed/mix-qgl__fully_connected__depth2__distractors0",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep1",
+          "config_sha256": "f7ff0a6712567933d545c2c5832b5fa8ac97d4888733069f2ff4fead29cd293b",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep1",
+          "config_sha256": "c5cb0ef228cd3a52d0730583135d65bf00a0bcee0cf476367e3cafcdf592e4e6",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__depth2__distractors0/rep2",
+      "cell": "mix-qgl__fully_connected__depth2__distractors0",
+      "replicate": 2,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/mixed/mix-qgl__fully_connected__depth2__distractors0",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep2",
+          "config_sha256": "f7ca260e7ed0a906e66b7d360c55f634b1d6ba7a8ecbf6a23e9710222547fbff",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep2",
+          "config_sha256": "814e9205e072930814cc23dcc3b6b1801947c8a0f2dee2369e3d47521dafbe82",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__depth2__distractors0/rep3",
+      "cell": "mix-qgl__fully_connected__depth2__distractors0",
+      "replicate": 3,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/mixed/mix-qgl__fully_connected__depth2__distractors0",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep3",
+          "config_sha256": "b577c13f2ab43d43cf29d723e991df01da7fc4b784d298d0f5dbcf372f86fc0b",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep3",
+          "config_sha256": "503d4fc3deef94d603de5b638b372e8f05d02a6de1e984b53f2044d8c8005dd0",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__depth2__distractors0/rep4",
+      "cell": "mix-qgl__fully_connected__depth2__distractors0",
+      "replicate": 4,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/mixed/mix-qgl__fully_connected__depth2__distractors0",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep4",
+          "config_sha256": "7a613511af38f0b8957a103dcacbb7d0474523ca3edd7df3646fca8a34dc02a5",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep4",
+          "config_sha256": "f8ee3a18486a4e345c340415ee28b59e5736e31736f8da67d8ad90dc6f5fe7e9",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__depth2__distractors0/rep5",
+      "cell": "mix-qgl__fully_connected__depth2__distractors0",
+      "replicate": 5,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/mixed/mix-qgl__fully_connected__depth2__distractors0",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep5",
+          "config_sha256": "48c53b9920d3265fab2d0790b219c985e122a94f6ae30332dcc05a97f1ba78fd",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep5",
+          "config_sha256": "466dffe528c104ca27ffde219679f9b7060af308f0ef59ed33b51ee7b80e5271",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__depth2__distractors0/rep6",
+      "cell": "mix-qgl__fully_connected__depth2__distractors0",
+      "replicate": 6,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/mixed/mix-qgl__fully_connected__depth2__distractors0",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep6",
+          "config_sha256": "816d6457540d797c51b1385de6f52b8e250105139a296848fb14152e72609d30",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep6",
+          "config_sha256": "8d5d8edba909815e931da105a56f97360925b168229a7b68afa0a8abe388e74e",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__depth2__distractors0/rep7",
+      "cell": "mix-qgl__fully_connected__depth2__distractors0",
+      "replicate": 7,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/mixed/mix-qgl__fully_connected__depth2__distractors0",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep7",
+          "config_sha256": "828716cec03d21450577a9e3def0129d8ad047c7acec2f6010c280c7af3339b8",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep7",
+          "config_sha256": "159a6dd188e3774f1ca4dd77e41a6b550d2071884c42d279c8bce8d7a3a62540",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__depth2__distractors0/rep8",
+      "cell": "mix-qgl__fully_connected__depth2__distractors0",
+      "replicate": 8,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/mixed/mix-qgl__fully_connected__depth2__distractors0",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep8",
+          "config_sha256": "03e25d299392537d74e07720fc207ed5b0938f2f07f627e7c1b4a3f7f7a7fb5f",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep8",
+          "config_sha256": "35352fc37e4703f968863b6e73451d7b57ef4547ef640487a3a97dc7732b0098",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__depth2__distractors0/rep9",
+      "cell": "mix-qgl__fully_connected__depth2__distractors0",
+      "replicate": 9,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/mixed/mix-qgl__fully_connected__depth2__distractors0",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep9",
+          "config_sha256": "9bcacf981d4643fe5932b16d95bf2cac1e8e814fdd4b102de7d40439f9dcefec",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep9",
+          "config_sha256": "cf2b4bf30c4eef5c8bfaa02afafaf56ae9f92d2f7ebaadfe88c27e893cbe3452",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__depth2__distractors0/rep10",
+      "cell": "mix-qgl__fully_connected__depth2__distractors0",
+      "replicate": 10,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/mixed/mix-qgl__fully_connected__depth2__distractors0",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep10",
+          "config_sha256": "99b8430b6fefe60cf265b2dae2f684cb9d16f690bcd2743427b6354e4c38a219",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep10",
+          "config_sha256": "ddcb703b0b104cbae1eda2532746feb12d98e76637b2488d99dea196ac55e65d",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__depth2__distractors0/rep11",
+      "cell": "mix-qgl__fully_connected__depth2__distractors0",
+      "replicate": 11,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/mixed/mix-qgl__fully_connected__depth2__distractors0",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep11",
+          "config_sha256": "5ea4eaa5ceec5d27f623319b25d4506820df3d67aa1f96b6b3eba1a1d5c9a4e4",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep11",
+          "config_sha256": "ee05a170f88b5d0513728f800bbaefc75cf15ee7eadc2473740cfdd98e2d341d",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__depth2__distractors0/rep12",
+      "cell": "mix-qgl__fully_connected__depth2__distractors0",
+      "replicate": 12,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/mixed/mix-qgl__fully_connected__depth2__distractors0",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep12",
+          "config_sha256": "258dab5dae57f3a9f8db2fd65a19c9e3362770f068462c6ab98600901c1f3b1c",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep12",
+          "config_sha256": "7ab15da97d774dfbfd94bcf96ce42a59f7c50cba257c28093ea339cb51ef0226",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__depth2__distractors0/rep13",
+      "cell": "mix-qgl__fully_connected__depth2__distractors0",
+      "replicate": 13,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/mixed/mix-qgl__fully_connected__depth2__distractors0",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep13",
+          "config_sha256": "a415d4974830601da176442933f46942eb4bfd78681aef307d9e81a2df1c10d1",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep13",
+          "config_sha256": "1b97f766798b3fc88ab32b0e3dad3456e8b0dcef77fac9e39002c276d4b2761c",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__depth2__distractors0/rep14",
+      "cell": "mix-qgl__fully_connected__depth2__distractors0",
+      "replicate": 14,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/mixed/mix-qgl__fully_connected__depth2__distractors0",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep14",
+          "config_sha256": "7a01b651a4c9101ee99d7b7dceecae1c5a232e5f9b61eec64fc38fbb2ee7a372",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep14",
+          "config_sha256": "3ace9827bb53c99fcfd4207e8a7fa04aefac284f498120ea0cd3bf51ef5d7d0d",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__depth2__distractors0/rep15",
+      "cell": "mix-qgl__fully_connected__depth2__distractors0",
+      "replicate": 15,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/mixed/mix-qgl__fully_connected__depth2__distractors0",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep15",
+          "config_sha256": "25e07ae4be1ba72e2d2660987cc87dfb7742ae31003b719d710d18b3f0beb26d",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep15",
+          "config_sha256": "974fca32d6228437bf4bf417cde189f1915dd11e97e2eec8dd77ba5a84cbf02b",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__depth2__distractors0/rep16",
+      "cell": "mix-qgl__fully_connected__depth2__distractors0",
+      "replicate": 16,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/mixed/mix-qgl__fully_connected__depth2__distractors0",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep16",
+          "config_sha256": "cfa2d27da68ce0d942ec46ba01d122d34440cc2fc4e8bb3200ded1fae0506186",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep16",
+          "config_sha256": "7f8249a27068ccfb7d520cc85182fcf5a8754e4cb7a2e4dfd9519caed0bf7314",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__depth2__distractors0/rep17",
+      "cell": "mix-qgl__fully_connected__depth2__distractors0",
+      "replicate": 17,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/mixed/mix-qgl__fully_connected__depth2__distractors0",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep17",
+          "config_sha256": "f8c06f708a668c54ff212ba207b38db98a4969f37356d42811afe686fa2430fb",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep17",
+          "config_sha256": "d2039822b5c825a6fc96ed90ada5df52d4f6b876a10a9d37f67a251384014ba9",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__depth2__distractors0/rep18",
+      "cell": "mix-qgl__fully_connected__depth2__distractors0",
+      "replicate": 18,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/mixed/mix-qgl__fully_connected__depth2__distractors0",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep18",
+          "config_sha256": "dfda6c94ca0e841eba7df0acae7e47ba651603ab0f31a50a94b3220f8bbe456e",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep18",
+          "config_sha256": "d4421ebf112e82d1c9f69718163660d8597fec4d612fa31ac09611bf6a3cafd2",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__fully_connected__depth2__distractors0/rep19",
+      "cell": "mix-qgl__fully_connected__depth2__distractors0",
+      "replicate": 19,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "fully_connected",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/mixed/mix-qgl__fully_connected__depth2__distractors0",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep19",
+          "config_sha256": "e5d49200679c53aa0d8bcf41b81a477d818ae1d6ba3e749d96ff28fe7c0d8173",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep19",
+          "config_sha256": "5125a2d45e5b1ee074c5ec9e3041c0d319a6f722abb8b55c33bac21a448891f5",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__depth1__distractors3/rep0",
+      "cell": "mix-qgl__star__depth1__distractors3",
+      "replicate": 0,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/mixed/mix-qgl__star__depth1__distractors3",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep0",
+          "config_sha256": "1a07c5c89ed285b350b400f00033db69525cc05f08971d953cf00d3f8aaba639",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep0",
+          "config_sha256": "fab4a86dd3fcb2783e8b38d6842ae7dba277f608909f45e298ab32f74e5dcd53",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__depth1__distractors3/rep1",
+      "cell": "mix-qgl__star__depth1__distractors3",
+      "replicate": 1,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/mixed/mix-qgl__star__depth1__distractors3",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep1",
+          "config_sha256": "8afbf388f7b3b9ff206d11cd1baa4d8aaec9208b1fda6b66b29a3394441011f6",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep1",
+          "config_sha256": "801f8e886b29b78e5b4e625ac283217efbe668159bcea755e0df2c2e21f57cd0",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__depth1__distractors3/rep2",
+      "cell": "mix-qgl__star__depth1__distractors3",
+      "replicate": 2,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/mixed/mix-qgl__star__depth1__distractors3",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep2",
+          "config_sha256": "cfaa1c158c5dbf781fb1f9181cb93fb4240f555ea8ea97f48f017513b02a552e",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep2",
+          "config_sha256": "f4e390ae390a054f0923f5a8d8c4a745a4423ba28caefc2adef4d52e587f91ad",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__depth1__distractors3/rep3",
+      "cell": "mix-qgl__star__depth1__distractors3",
+      "replicate": 3,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/mixed/mix-qgl__star__depth1__distractors3",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep3",
+          "config_sha256": "6605c29f5fcd15eac713d811a110484e68d314f11a51ea1545fb88e7f2bbeffb",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep3",
+          "config_sha256": "2104c7dafa439c991decb5f48b75ec68de45081f12177cef4e80b9d2dccd587f",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__depth1__distractors3/rep4",
+      "cell": "mix-qgl__star__depth1__distractors3",
+      "replicate": 4,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/mixed/mix-qgl__star__depth1__distractors3",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep4",
+          "config_sha256": "709ac4904d773a89144a5759611f23818f93caa3bbef7960ab5c4621dc0319e4",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep4",
+          "config_sha256": "305ee965b354d48679f0143eddaa2763a8e51e91ff489a29d1ca36cbf6ad3714",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__depth1__distractors3/rep5",
+      "cell": "mix-qgl__star__depth1__distractors3",
+      "replicate": 5,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/mixed/mix-qgl__star__depth1__distractors3",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep5",
+          "config_sha256": "d8d277759e7cccd19d9d5fa7d35d58f5040662f3c9107e05963749302477fef8",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep5",
+          "config_sha256": "86a8efc305814237e892bfe50934b41d570ecfac315abe280fb181ec58a033d0",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__depth1__distractors3/rep6",
+      "cell": "mix-qgl__star__depth1__distractors3",
+      "replicate": 6,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/mixed/mix-qgl__star__depth1__distractors3",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep6",
+          "config_sha256": "8b67406e917a5bdd6161ffd8be1d47256134d0b8df5ea9cdaa16f41ef27776af",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep6",
+          "config_sha256": "232d7fa9f11d3e5eeffdea2534e60ca3eca0c2943f7fc233661286e81f97f92a",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__depth1__distractors3/rep7",
+      "cell": "mix-qgl__star__depth1__distractors3",
+      "replicate": 7,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/mixed/mix-qgl__star__depth1__distractors3",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep7",
+          "config_sha256": "e6a1c24faf86eca60b622b6ae42a18aa1b4ae6b9029fb06d2fbd3c36ac62b6d7",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep7",
+          "config_sha256": "d3ebe328a3c8d4f2ecbf06cab38cd082e8a6b5362e0f630129dffa9c936e7136",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__depth1__distractors3/rep8",
+      "cell": "mix-qgl__star__depth1__distractors3",
+      "replicate": 8,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/mixed/mix-qgl__star__depth1__distractors3",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep8",
+          "config_sha256": "89d39ded72b7b979288848d7ab07d4093125197fc98bfd35e911e292bc075754",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep8",
+          "config_sha256": "063ce49a70fbc9c293e68043f3756e1fd5439e8947c2dda0058bfcb44ebc3738",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__depth1__distractors3/rep9",
+      "cell": "mix-qgl__star__depth1__distractors3",
+      "replicate": 9,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/mixed/mix-qgl__star__depth1__distractors3",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep9",
+          "config_sha256": "a735a52decf8a3cd87c8659405991c516ea2954536e3a81f499301a12291e9c2",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep9",
+          "config_sha256": "87be1c76f45ff2762680257abf75a3f1c2a828d25d670d1365902552e9044869",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__depth1__distractors3/rep10",
+      "cell": "mix-qgl__star__depth1__distractors3",
+      "replicate": 10,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/mixed/mix-qgl__star__depth1__distractors3",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep10",
+          "config_sha256": "30f12cdc70020d0fd49633f5f3dca536991e8f58054649337ff3029951dd0dce",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep10",
+          "config_sha256": "1f053f3569d204f2fb9ed97a5d32bd9d92235319dd9271c03382329c300d5e3f",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__depth1__distractors3/rep11",
+      "cell": "mix-qgl__star__depth1__distractors3",
+      "replicate": 11,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/mixed/mix-qgl__star__depth1__distractors3",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep11",
+          "config_sha256": "258cfd9e9ef7f7cff67b454206c91d2513dd0bd4591504518d699402d60f2fb3",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep11",
+          "config_sha256": "6dc12ca884347a0df6d38ae326dfa807f3faf07aceb0b00bedbebfa050385fd9",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__depth1__distractors3/rep12",
+      "cell": "mix-qgl__star__depth1__distractors3",
+      "replicate": 12,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/mixed/mix-qgl__star__depth1__distractors3",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep12",
+          "config_sha256": "a2cae4e9fe8e76b445f929f7c96a14be62b36625732ac11ec472fd69e178743f",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep12",
+          "config_sha256": "41e4a5eea0f7d8de125c031a1cd855aca51e995e0ffe31e43833797f6d156dd6",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__depth1__distractors3/rep13",
+      "cell": "mix-qgl__star__depth1__distractors3",
+      "replicate": 13,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/mixed/mix-qgl__star__depth1__distractors3",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep13",
+          "config_sha256": "cb54a187b51a7999efd11f5da0edaee93877ea0ce69bd309d9741e6e06ad4b00",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep13",
+          "config_sha256": "35507f6b66bcd68b516a7083f5a584d8509f8eb8989dd169654378b40262daa7",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__depth1__distractors3/rep14",
+      "cell": "mix-qgl__star__depth1__distractors3",
+      "replicate": 14,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/mixed/mix-qgl__star__depth1__distractors3",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep14",
+          "config_sha256": "0d1422a4afbcb73630a34ed7ed574c9c30a43d1b4f18ce759b0f1b938141c781",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep14",
+          "config_sha256": "4b7f46c8d1017390e5d3e504c0f1361cc34b50a114a2c87c751fa0a3b7d1f5eb",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__depth1__distractors3/rep15",
+      "cell": "mix-qgl__star__depth1__distractors3",
+      "replicate": 15,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/mixed/mix-qgl__star__depth1__distractors3",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep15",
+          "config_sha256": "6da71fa7e00edc7509670b57a2f910f357985221720a2337d08451d7ff11f6a3",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep15",
+          "config_sha256": "e4257e8b4f8c74377a5b533a1e3ccd6fd7d7d088d3870bad6d2b300242a5e591",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__depth1__distractors3/rep16",
+      "cell": "mix-qgl__star__depth1__distractors3",
+      "replicate": 16,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/mixed/mix-qgl__star__depth1__distractors3",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep16",
+          "config_sha256": "b2c30d4d8b1164f7cece21ca35908b15e01f09691800c06ad9f844c9b40631ae",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep16",
+          "config_sha256": "85a9f2746183182c31caa02440b1de65484ab000207de7aa90fb6833730f9297",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__depth1__distractors3/rep17",
+      "cell": "mix-qgl__star__depth1__distractors3",
+      "replicate": 17,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/mixed/mix-qgl__star__depth1__distractors3",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep17",
+          "config_sha256": "a9ff3b5f1a1441b06933b5c04e3335443d6a00f66ed18b0eb663790480c06b79",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep17",
+          "config_sha256": "48336098064d9ef75eadcc2dd276070080e5ff71c787e5cc21ae18c5cb805747",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__depth1__distractors3/rep18",
+      "cell": "mix-qgl__star__depth1__distractors3",
+      "replicate": 18,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/mixed/mix-qgl__star__depth1__distractors3",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep18",
+          "config_sha256": "1b09bbe9fdb3683d7d89a9c282d36f8c020deaecdb4026e166a2a75e7e53c055",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep18",
+          "config_sha256": "1572351fd362da96a0328bad108d371106173234fbd6036b2ef37bd8c02eaee2",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__depth1__distractors3/rep19",
+      "cell": "mix-qgl__star__depth1__distractors3",
+      "replicate": 19,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/mixed/mix-qgl__star__depth1__distractors3",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep19",
+          "config_sha256": "f2868e654f27e74f72bb0ce49cfd82452da9da906423cf53d7efe32994888398",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep19",
+          "config_sha256": "f2c5c6882ccbfa4e9594e8a22d48dfbf39d91336969ed69012be6413a20b8c7a",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__depth2__distractors0/rep0",
+      "cell": "mix-qgl__star__depth2__distractors0",
+      "replicate": 0,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/mixed/mix-qgl__star__depth2__distractors0",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep0",
+          "config_sha256": "e7b0e113217418960ea1e11296dddf2d0f2c8bddfcd9cf45cb4c02b44047db1f",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep0",
+          "config_sha256": "0e51c3c80036b63a488871593e99b5976abb672054b7592b3a94f9da92792f42",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__depth2__distractors0/rep1",
+      "cell": "mix-qgl__star__depth2__distractors0",
+      "replicate": 1,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/mixed/mix-qgl__star__depth2__distractors0",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep1",
+          "config_sha256": "05fe3e949b2f3b23743884110cea018fc144aea106b69232e8cb9eae74cf3576",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep1",
+          "config_sha256": "d826f11923f9adce114b3468125acf06f83b596352e406244714136718e47e08",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__depth2__distractors0/rep2",
+      "cell": "mix-qgl__star__depth2__distractors0",
+      "replicate": 2,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/mixed/mix-qgl__star__depth2__distractors0",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep2",
+          "config_sha256": "26f846adda1d2c08301491fd138b789ff5909b83dcfb14bde021939d9f3e25c6",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep2",
+          "config_sha256": "766c6cfdc81df946570fe5677d51fb950a6a4c228bfdd647ec5f1245cbaeb808",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__depth2__distractors0/rep3",
+      "cell": "mix-qgl__star__depth2__distractors0",
+      "replicate": 3,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/mixed/mix-qgl__star__depth2__distractors0",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep3",
+          "config_sha256": "3fc5695ee6d1a486c0df840ac811dd6a79851bb2c124917b5aa267a9745cb258",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep3",
+          "config_sha256": "9d92df2d4dc4265fdf2eeeddc915ea9f38f50f0390a23f68b45bc0b06a759d04",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__depth2__distractors0/rep4",
+      "cell": "mix-qgl__star__depth2__distractors0",
+      "replicate": 4,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/mixed/mix-qgl__star__depth2__distractors0",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep4",
+          "config_sha256": "9a2b2a0990dac888cd114b69dac214ad6a9ea463778c73e1c903667339aed620",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep4",
+          "config_sha256": "f6d02b48ea197eb40a618ac2b5f0b48a27b5baa83812cfd6f36eacf0037a04f3",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__depth2__distractors0/rep5",
+      "cell": "mix-qgl__star__depth2__distractors0",
+      "replicate": 5,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/mixed/mix-qgl__star__depth2__distractors0",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep5",
+          "config_sha256": "5896934a70720fb78591db112c281c235e168b62e1c546e1e8402cdd897f1916",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep5",
+          "config_sha256": "e7c948ed0fbc0b118676316f87c94c91dbd3154212dbe6eb35448fc25efb254d",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__depth2__distractors0/rep6",
+      "cell": "mix-qgl__star__depth2__distractors0",
+      "replicate": 6,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/mixed/mix-qgl__star__depth2__distractors0",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep6",
+          "config_sha256": "00fa55f6fabffa160a9ff68f4dab403d82346cd2a70516cf79fac75a622a914e",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep6",
+          "config_sha256": "68918d8c5da3eb8a70ed808cf9779bff43540cb5578c135557f06d8796bccaa0",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__depth2__distractors0/rep7",
+      "cell": "mix-qgl__star__depth2__distractors0",
+      "replicate": 7,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/mixed/mix-qgl__star__depth2__distractors0",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep7",
+          "config_sha256": "d09ff13b9d27f5390811e49147bb3e5dcdeefa152c8a5411d86274b0cccc62f8",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep7",
+          "config_sha256": "93c46c81d745d3c920be1c3371186ff3945d70d5305b19453f280f06e7115b84",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__depth2__distractors0/rep8",
+      "cell": "mix-qgl__star__depth2__distractors0",
+      "replicate": 8,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/mixed/mix-qgl__star__depth2__distractors0",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep8",
+          "config_sha256": "0440b0e186646e3e57291ebd99cd964bad876b5b6c0a1fb922cc671adf5063c2",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep8",
+          "config_sha256": "fec7f43ac18a342fe2a5af91ab24f88ecfb9decd587f4c32a3756eb18dd58bba",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__depth2__distractors0/rep9",
+      "cell": "mix-qgl__star__depth2__distractors0",
+      "replicate": 9,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/mixed/mix-qgl__star__depth2__distractors0",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep9",
+          "config_sha256": "b124e756451cdc17578cbc6cabf7063762538a8f8fb8feac751a76a594da7607",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep9",
+          "config_sha256": "d8d372932aba2730f04297844efd2093d808c684ab13903a06e59d21b3dc8b0e",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__depth2__distractors0/rep10",
+      "cell": "mix-qgl__star__depth2__distractors0",
+      "replicate": 10,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/mixed/mix-qgl__star__depth2__distractors0",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep10",
+          "config_sha256": "78556db5270d3a751410e06d5fc347288041640afbc49bc958a44ff6cf4b00c6",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep10",
+          "config_sha256": "b9a00e51ef5fdfb8ff09f35ee7475deaafc8a2cde915a27905fc8a68dcdb50fd",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__depth2__distractors0/rep11",
+      "cell": "mix-qgl__star__depth2__distractors0",
+      "replicate": 11,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/mixed/mix-qgl__star__depth2__distractors0",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep11",
+          "config_sha256": "f84f1f3989db4fae83101ec55b93c3e5610cbe65a0250a8f1320caad4b9233fa",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep11",
+          "config_sha256": "372f40c6403490d3570ae2403240e59c232198843b5ddb8fcb4a29ab805eab4a",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__depth2__distractors0/rep12",
+      "cell": "mix-qgl__star__depth2__distractors0",
+      "replicate": 12,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/mixed/mix-qgl__star__depth2__distractors0",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep12",
+          "config_sha256": "1ce5d7602cb8fc04ee9cf9fdccff55209f501e8272f14d901f6910932fa4ed9a",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep12",
+          "config_sha256": "9209e193da1a0ac7219830d2eed3cec026bbb1dc074aefee324e0243e7f572b3",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__depth2__distractors0/rep13",
+      "cell": "mix-qgl__star__depth2__distractors0",
+      "replicate": 13,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/mixed/mix-qgl__star__depth2__distractors0",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep13",
+          "config_sha256": "f58e3571cccc1a3131f3a57896ad8b10f7fd2af652d1e0b300366e1ed4f4f7e0",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep13",
+          "config_sha256": "5cc3abdb94f61fc50e46758a7156dac66f463362f80f8953bf1beb082d301d1f",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__depth2__distractors0/rep14",
+      "cell": "mix-qgl__star__depth2__distractors0",
+      "replicate": 14,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/mixed/mix-qgl__star__depth2__distractors0",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep14",
+          "config_sha256": "2dd97a80db5af662d421c3a5aba4a979e72dc4ec9d8841a5e9e1d6b76b46f99c",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep14",
+          "config_sha256": "47084c253a2dc3995ea410427af69f6b6cf1c4825391580f6558d5e620ca152b",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__depth2__distractors0/rep15",
+      "cell": "mix-qgl__star__depth2__distractors0",
+      "replicate": 15,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/mixed/mix-qgl__star__depth2__distractors0",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep15",
+          "config_sha256": "dd2cec98f422a3f6e005551f9c19bd0e1a4e87b4e65d68e3c51fdd883fcabfb6",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep15",
+          "config_sha256": "3a711a7bab3e527c69b42c97394591df72d8a0c886b812d5338f88e234162b3f",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__depth2__distractors0/rep16",
+      "cell": "mix-qgl__star__depth2__distractors0",
+      "replicate": 16,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/mixed/mix-qgl__star__depth2__distractors0",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep16",
+          "config_sha256": "b1d8b3504b62f8c0edae872c94633c60d7e280115d887b839421ccf48b0d5a58",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep16",
+          "config_sha256": "f75c4554f27a32e4c22382ed3b5281756a0b708ff8ab25d857d37bf0f7ff78b5",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__depth2__distractors0/rep17",
+      "cell": "mix-qgl__star__depth2__distractors0",
+      "replicate": 17,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/mixed/mix-qgl__star__depth2__distractors0",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep17",
+          "config_sha256": "4b78885b6d08235cc61f9f173d5d19a2f18b8c21cd3e62b2ceedd0f3f647258d",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep17",
+          "config_sha256": "a39e823357721337507dc56db59c273fb8d6eb96c2698d6e897759ac727aed97",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__depth2__distractors0/rep18",
+      "cell": "mix-qgl__star__depth2__distractors0",
+      "replicate": 18,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/mixed/mix-qgl__star__depth2__distractors0",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep18",
+          "config_sha256": "1d0392e684f011308293632cfe32fc77b459911b4db88120bcf59f6005f6749b",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep18",
+          "config_sha256": "c2e0e4cd4cf3e5dc160408d17c46f36b766ac94353010425c8f82246b1c180a7",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "mix-qgl__star__depth2__distractors0/rep19",
+      "cell": "mix-qgl__star__depth2__distractors0",
+      "replicate": 19,
+      "attrs": {
+        "model": "mix-qgl",
+        "family": "mixed",
+        "parameters": 3845099131,
+        "protocol": "star",
+        "depth": 2,
+        "distractors": 0
+      },
+      "folder": "runs/mixed/mix-qgl__star__depth2__distractors0",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep19",
+          "config_sha256": "159c1ea391c3b22f03d6940fac8a28cd1ffa369ca2a5ff1090d6b83e0e1e48f1",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep19",
+          "config_sha256": "d1dd779820d6db0be0e555028084019f9c25c4040ef669760d8377a6d95a30fd",
+          "same_as": null
+        }
+      ]
+    }
+  ],
+  "created_at": "2026-11-07T11:31:57",
+  "environment": {
+    "git": {
+      "commit": "bd6079268d18228c67f48648236d1e1fffa664d9",
+      "dirty": false
+    },
+    "python": "3.11.18",
+    "platform": "Linux-6.12.113+deb13-amd64-x86_64-with-glibc2.41",
+    "libraries": {
+      "torch": "2.11.0+cu128",
+      "transformers": "5.22.0",
+      "accelerate": "1.15.0",
+      "sentence-transformers": "6.2.0",
+      "numpy": "2.4.6",
+      "pydantic": "2.14.2"
+    },
+    "hardware": {
+      "torch_loaded": false,
+      "cuda": null,
+      "gpus": []
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "ended_by": "max_steps",
+  "steps": 4,
+  "task": {
+    "initial": [
+      "ambulance",
+      "bird",
+      "container",
+      "fireplace",
+      "music",
+      "polar bear",
+      "skyscraper",
+      "story",
+      "tool"
+    ],
+    "max_steps": 4,
+    "target": "sheet music",
+    "intermediate": [
+      "book"
+    ],
+    "distractors": [
+      "ambulance",
+      "bird",
+      "fireplace",
+      "polar bear",
+      "skyscraper",
+      "tool"
+    ],
+    "path": [
+      [
+        "container",
+        "story",
+        "book"
+      ],
+      [
+        "book",
+        "music",
+        "sheet music"
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": false,
+    "all_solved": false,
+    "union_new_items": 1,
+    "union_coverage": 0.0233
+  },
+  "agents": {
+    "agent_00": {
+      "role": "agent",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "book"
+      ],
+      "coverage": 0.0233,
+      "invalid": 0,
+      "no_valid_answers": 0
+    }
+  },
+  "usage": {
+    "total_tokens": 2297,
+    "completion_tokens": 314,
+    "calls": 4,
+    "wall_clock_s": 10.323,
+    "lines": {
+      "agents": {
+        "total_tokens": 2297,
+        "completion_tokens": 314,
+        "calls": 4
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}

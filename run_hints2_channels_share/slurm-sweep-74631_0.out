@@ -1,0 +1,4 @@
+node=slurmng-n3 job=74631 shard=0/1
+name, memory.total [MiB]
+NVIDIA L40, 46068 MiB
+shard 0/1: 80 units, 0 failed runs (see /scratch.hpc/giacomo.antonelli4/Multi-Agent-Framework/runs/hints2_channels_share/sweep/shard0of1.jsonl)

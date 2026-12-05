@@ -1,0 +1,144 @@
+{
+  "ended_by": "max_steps",
+  "steps": 4,
+  "task": {
+    "initial": [
+      "bivorur",
+      "gafopak",
+      "gunetut",
+      "kefub",
+      "pokoz",
+      "rokib",
+      "sutenod",
+      "vadimof",
+      "vituput"
+    ],
+    "max_steps": 4,
+    "target": "rapat",
+    "intermediate": [
+      "gefiruv"
+    ],
+    "distractors": [
+      "bivorur",
+      "gafopak",
+      "pokoz",
+      "rokib",
+      "vadimof",
+      "vituput"
+    ],
+    "path": [
+      [
+        "kefub",
+        "sutenod",
+        "gefiruv"
+      ],
+      [
+        "gunetut",
+        "gefiruv",
+        "rapat"
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": true,
+    "all_solved": false,
+    "union_new_items": 12,
+    "union_coverage": 0.0286
+  },
+  "agents": {
+    "agent_00": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "bakef",
+        "dutiv",
+        "garovob",
+        "votazod"
+      ],
+      "coverage": 0.0095,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_01": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 4,
+      "new_items": [
+        "gefiruv",
+        "rapat"
+      ],
+      "coverage": 0.0048,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_02": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "boser",
+        "butudem",
+        "fegibov"
+      ],
+      "coverage": 0.0072,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_03": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "dutiv",
+        "turen"
+      ],
+      "coverage": 0.0048,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_04": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "boser",
+        "dutiv",
+        "somet"
+      ],
+      "coverage": 0.0072,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_05": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "boser",
+        "fupusus"
+      ],
+      "coverage": 0.0048,
+      "invalid": 0,
+      "no_valid_answers": 1
+    }
+  },
+  "usage": {
+    "total_tokens": 43221,
+    "completion_tokens": 4117,
+    "calls": 33,
+    "wall_clock_s": 265.745,
+    "lines": {
+      "agents": {
+        "total_tokens": 43221,
+        "completion_tokens": 4117,
+        "calls": 33
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}

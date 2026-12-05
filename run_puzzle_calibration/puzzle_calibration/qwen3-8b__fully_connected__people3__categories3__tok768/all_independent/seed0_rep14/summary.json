@@ -1,0 +1,173 @@
+{
+  "ended_by": "budget:steps",
+  "steps": 1,
+  "task": {
+    "people": [
+      "Elsa",
+      "Fabio",
+      "Ivo"
+    ],
+    "categories": [
+      [
+        "House",
+        [
+          "blue",
+          "red",
+          "yellow"
+        ]
+      ],
+      [
+        "Pet",
+        [
+          "dog",
+          "parrot",
+          "rabbit"
+        ]
+      ],
+      [
+        "Drink",
+        [
+          "milk",
+          "tea",
+          "water"
+        ]
+      ]
+    ],
+    "solution": [
+      [
+        "Elsa",
+        [
+          "yellow",
+          "rabbit",
+          "milk"
+        ]
+      ],
+      [
+        "Fabio",
+        [
+          "red",
+          "dog",
+          "tea"
+        ]
+      ],
+      [
+        "Ivo",
+        [
+          "blue",
+          "parrot",
+          "water"
+        ]
+      ]
+    ],
+    "solution_text": "Elsa: yellow, rabbit, milk; Fabio: red, dog, tea; Ivo: blue, parrot, water",
+    "clues": [
+      "The parrot owner lives in the blue house.",
+      "Fabio owns the dog.",
+      "Elsa lives in the yellow house.",
+      "The tea drinker owns the dog.",
+      "The parrot owner drinks water."
+    ],
+    "clue_data": [
+      [
+        "same",
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        "is",
+        1,
+        1,
+        0
+      ],
+      [
+        "is",
+        0,
+        0,
+        2
+      ],
+      [
+        "same",
+        2,
+        1,
+        1,
+        0
+      ],
+      [
+        "same",
+        1,
+        1,
+        2,
+        2
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": true,
+    "all_solved": false,
+    "vote_solved": 1.0
+  },
+  "agents": {
+    "agent_00": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 1,
+      "cells_correct": 1.0,
+      "no_valid_answers": 0
+    },
+    "agent_01": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 1,
+      "cells_correct": 1.0,
+      "no_valid_answers": 0
+    },
+    "agent_02": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 1,
+      "cells_correct": 0.0,
+      "no_valid_answers": 1
+    },
+    "agent_03": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 1,
+      "cells_correct": 0.0,
+      "no_valid_answers": 1
+    },
+    "agent_04": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 1,
+      "cells_correct": 1.0,
+      "no_valid_answers": 0
+    },
+    "agent_05": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 1,
+      "cells_correct": 1.0,
+      "no_valid_answers": 0
+    }
+  },
+  "usage": {
+    "total_tokens": 12435,
+    "completion_tokens": 7374,
+    "calls": 12,
+    "wall_clock_s": 231.355,
+    "lines": {
+      "agents": {
+        "total_tokens": 12435,
+        "completion_tokens": 7374,
+        "calls": 12
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}

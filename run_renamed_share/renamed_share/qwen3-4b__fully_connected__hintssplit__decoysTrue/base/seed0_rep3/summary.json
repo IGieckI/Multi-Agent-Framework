@@ -1,0 +1,138 @@
+{
+  "ended_by": "max_steps",
+  "steps": 4,
+  "task": {
+    "initial": [
+      "bugup",
+      "dobos",
+      "duvak",
+      "geruv",
+      "nasamom",
+      "notiv",
+      "rebop",
+      "zeminib"
+    ],
+    "max_steps": 4,
+    "target": "nadid",
+    "intermediate": [
+      "tepem"
+    ],
+    "distractors": [
+      "bugup",
+      "duvak",
+      "geruv",
+      "nasamom",
+      "notiv",
+      "zeminib"
+    ],
+    "path": [
+      [
+        "rebop",
+        "rebop",
+        "tepem"
+      ],
+      [
+        "tepem",
+        "dobos",
+        "nadid"
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": false,
+    "all_solved": false,
+    "union_new_items": 7,
+    "union_coverage": 0.35
+  },
+  "agents": {
+    "agent_00": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "namip",
+        "setevez"
+      ],
+      "coverage": 0.1,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_01": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "tepem"
+      ],
+      "coverage": 0.05,
+      "invalid": 1,
+      "no_valid_answers": 0
+    },
+    "agent_02": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "nagoboz",
+        "tepem",
+        "todebok"
+      ],
+      "coverage": 0.15,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_03": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "sezud"
+      ],
+      "coverage": 0.05,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_04": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "setevez",
+        "sobupod"
+      ],
+      "coverage": 0.1,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_05": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "namip",
+        "setevez"
+      ],
+      "coverage": 0.1,
+      "invalid": 0,
+      "no_valid_answers": 0
+    }
+  },
+  "usage": {
+    "total_tokens": 32259,
+    "completion_tokens": 3367,
+    "calls": 29,
+    "wall_clock_s": 218.863,
+    "lines": {
+      "agents": {
+        "total_tokens": 32259,
+        "completion_tokens": 3367,
+        "calls": 29
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "ended_by": "max_steps",
+  "steps": 4,
+  "task": {
+    "initial": [
+      "derumek",
+      "nimarez",
+      "ninoned",
+      "rikumoz",
+      "sarikob",
+      "sereker",
+      "suged",
+      "vanunov",
+      "zobazip"
+    ],
+    "max_steps": 4,
+    "target": "kesip",
+    "intermediate": [
+      "bovadob"
+    ],
+    "distractors": [
+      "derumek",
+      "ninoned",
+      "rikumoz",
+      "sereker",
+      "suged",
+      "zobazip"
+    ],
+    "path": [
+      [
+        "nimarez",
+        "vanunov",
+        "bovadob"
+      ],
+      [
+        "sarikob",
+        "bovadob",
+        "kesip"
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": false,
+    "all_solved": false,
+    "union_new_items": 4,
+    "union_coverage": 0.0305
+  },
+  "agents": {
+    "agent_00": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "dugun",
+        "rimufoz"
+      ],
+      "coverage": 0.0153,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_01": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "rimufoz"
+      ],
+      "coverage": 0.0076,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_02": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "dugun",
+        "rimufoz"
+      ],
+      "coverage": 0.0153,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_03": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "bovadob",
+        "nomez",
+        "rimufoz"
+      ],
+      "coverage": 0.0229,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_04": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "nomez"
+      ],
+      "coverage": 0.0076,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_05": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "dugun",
+        "rimufoz"
+      ],
+      "coverage": 0.0153,
+      "invalid": 1,
+      "no_valid_answers": 0
+    }
+  },
+  "usage": {
+    "total_tokens": 29326,
+    "completion_tokens": 2681,
+    "calls": 27,
+    "wall_clock_s": 99.784,
+    "lines": {
+      "agents": {
+        "total_tokens": 29326,
+        "completion_tokens": 2681,
+        "calls": 27
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}

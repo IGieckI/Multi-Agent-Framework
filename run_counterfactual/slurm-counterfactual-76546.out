@@ -1,0 +1,12 @@
+node=ws2gpu1-ng job=76546 model=qwen3-4b grids=/scratch.hpc/giacomo.antonelli4/Multi-Agent-Framework/runs/renamed /scratch.hpc/giacomo.antonelli4/Multi-Agent-Framework/runs/renamed_share /scratch.hpc/giacomo.antonelli4/Multi-Agent-Framework/runs/main --cells fully_connected
+name, memory.total [MiB]
+NVIDIA GeForce RTX 2080 Ti, 11264 MiB
+qwen3-4b: Qwen/Qwen3-4B on cuda:0 in torch.float16
+20 runs, 2284 s
+40 runs, 4838 s
+60 runs, 10173 s
+80 runs, 15770 s
+100 runs, 22697 s
+120 runs, 29792 s
+140 runs, 31038 s
+qwen3-4b: 159 runs scored in 34303 s; cached vs full forward, largest |difference| 0.1719 nats over 150 runs

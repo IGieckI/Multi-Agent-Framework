@@ -1,0 +1,20 @@
+node=slurmng-n3 job=74715 model=qwen3-8b grids=runs/main runs/hints2_8b
+name, memory.total [MiB]
+NVIDIA L40, 46068 MiB
+qwen3-8b: Qwen/Qwen3-8B on cuda:0 in torch.bfloat16
+100 runs, 132 s
+200 runs, 372 s
+300 runs, 454 s
+400 runs, 622 s
+500 runs, 983 s
+600 runs, 1101 s
+700 runs, 1452 s
+800 runs, 1721 s
+900 runs, 1937 s
+1000 runs, 2359 s
+1100 runs, 2418 s
+1200 runs, 2556 s
+1300 runs, 2721 s
+1400 runs, 2891 s
+1500 runs, 3078 s
+qwen3-8b: 1560 runs scored in 3187 s

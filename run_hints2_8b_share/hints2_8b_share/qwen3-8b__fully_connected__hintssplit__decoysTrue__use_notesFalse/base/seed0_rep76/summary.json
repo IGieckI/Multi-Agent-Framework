@@ -1,0 +1,138 @@
+{
+  "ended_by": "max_steps",
+  "steps": 4,
+  "task": {
+    "initial": [
+      "airplane",
+      "cloud",
+      "cold",
+      "container",
+      "heat",
+      "painter",
+      "safe",
+      "unicorn",
+      "wire"
+    ],
+    "max_steps": 4,
+    "target": "snow",
+    "intermediate": [
+      "rain"
+    ],
+    "distractors": [
+      "airplane",
+      "container",
+      "painter",
+      "safe",
+      "unicorn",
+      "wire"
+    ],
+    "path": [
+      [
+        "cloud",
+        "heat",
+        "rain"
+      ],
+      [
+        "cold",
+        "rain",
+        "snow"
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": true,
+    "all_solved": false,
+    "union_new_items": 3,
+    "union_coverage": 0.1034
+  },
+  "agents": {
+    "agent_00": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "fridge"
+      ],
+      "coverage": 0.0345,
+      "invalid": 1,
+      "no_valid_answers": 1
+    },
+    "agent_01": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 4,
+      "new_items": [
+        "fridge",
+        "rain",
+        "snow"
+      ],
+      "coverage": 0.1034,
+      "invalid": 1,
+      "no_valid_answers": 0
+    },
+    "agent_02": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 4,
+      "new_items": [
+        "fridge",
+        "rain",
+        "snow"
+      ],
+      "coverage": 0.1034,
+      "invalid": 1,
+      "no_valid_answers": 0
+    },
+    "agent_03": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 3,
+      "new_items": [
+        "rain",
+        "snow"
+      ],
+      "coverage": 0.069,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_04": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [],
+      "coverage": 0.0,
+      "invalid": 1,
+      "no_valid_answers": 2
+    },
+    "agent_05": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 3,
+      "new_items": [
+        "rain",
+        "snow"
+      ],
+      "coverage": 0.069,
+      "invalid": 0,
+      "no_valid_answers": 1
+    }
+  },
+  "usage": {
+    "total_tokens": 34379,
+    "completion_tokens": 4602,
+    "calls": 32,
+    "wall_clock_s": 163.327,
+    "lines": {
+      "agents": {
+        "total_tokens": 34379,
+        "completion_tokens": 4602,
+        "calls": 32
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}

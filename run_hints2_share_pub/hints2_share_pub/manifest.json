@@ -1,0 +1,5418 @@
+{
+  "experiment": "hints2_share_pub",
+  "grid": {
+    "name": "hints2_share_pub",
+    "base": {
+      "task": {
+        "name": "wordcraft",
+        "type": "targeted",
+        "max_steps": 4,
+        "repeat_consumes_step": true,
+        "prompts": "v2",
+        "depth": 2,
+        "distractors": 6,
+        "notes": 2,
+        "allow_shortcuts": false,
+        "share_notes": true
+      },
+      "engine": {
+        "max_concurrency": 1,
+        "publish_on_no_op": true
+      },
+      "sampling": {
+        "temperature": 1.0
+      },
+      "context": {
+        "max_prompt_tokens": 6000,
+        "truncation": "oldest_first"
+      },
+      "retries": {
+        "max_parse_attempts": 3,
+        "max_attempts": 3
+      },
+      "budget": {
+        "wall_clock_s": 3600
+      }
+    },
+    "models": [
+      "qwen3-4b",
+      "gemma3-4b",
+      "qwen3-8b"
+    ],
+    "protocols": [
+      {
+        "name": "fully_connected",
+        "file": "configs/protocols/fully_connected.yaml",
+        "personas": {}
+      }
+    ],
+    "task": [
+      {
+        "hints": "split",
+        "decoys": true
+      },
+      {
+        "hints": "split",
+        "decoys": false
+      }
+    ],
+    "versions": [
+      "base"
+    ],
+    "replicates": 40,
+    "seed": 0
+  },
+  "grid_sha256": "159e6ddadd4a6aa37f531c2dfbb68f1f98959ba1ee6d9e035124214705b71b85",
+  "models": {
+    "qwen3-4b": {
+      "family": "qwen3",
+      "model": "Qwen/Qwen3-4B",
+      "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "parameters": 4022468096,
+      "link": "https://huggingface.co/Qwen/Qwen3-4B",
+      "gated": false,
+      "native_reasoning": true,
+      "sampling": {
+        "max_tokens": 256,
+        "reasoning": false,
+        "top_p": 1.0,
+        "top_k": 0
+      }
+    },
+    "gemma3-4b": {
+      "family": "gemma3",
+      "model": "google/gemma-3-4b-it",
+      "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+      "parameters": 4300079472,
+      "link": "https://huggingface.co/google/gemma-3-4b-it",
+      "gated": true,
+      "native_reasoning": false,
+      "sampling": {
+        "max_tokens": 256,
+        "reasoning": false,
+        "top_p": 1.0,
+        "top_k": 0
+      }
+    },
+    "qwen3-8b": {
+      "family": "qwen3",
+      "model": "Qwen/Qwen3-8B",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "parameters": 8190735360,
+      "link": "https://huggingface.co/Qwen/Qwen3-8B",
+      "gated": false,
+      "native_reasoning": true,
+      "sampling": {
+        "max_tokens": 256,
+        "reasoning": false,
+        "top_p": 1.0,
+        "top_k": 0
+      }
+    }
+  },
+  "teams": {},
+  "units": [
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep0",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 0,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep0",
+          "config_sha256": "af95fcec032230ea7372ab489ad5d5a8b97c2438c045811c7d906a29b01f162e",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep1",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 1,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep1",
+          "config_sha256": "8902d13910f33e056e7ab91a0dc8ffad227c39b5970dea7979c105ec81b18608",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep2",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 2,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep2",
+          "config_sha256": "ae5fa3661f881723bc183943773a3c41f69ae109d1dd88c13a29391cf65af698",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep3",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 3,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep3",
+          "config_sha256": "01fefff5d2a4fb1fded5e199256b3e3376b8f5357981ec4f2ceb963c876d8d1e",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep4",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 4,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep4",
+          "config_sha256": "fb34dc8171a6fb2b527c8528e81963c0b8772917cf6b9c2073c62b7c94a02149",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep5",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 5,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep5",
+          "config_sha256": "3a3d06c84a2e6c297d9286fefeeab7ef9fb65317f00e94726b6c5223d0bcfdcc",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep6",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 6,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep6",
+          "config_sha256": "d29c9249dea778e08a860744e869567b18811fd03402e7e4079183a58b76ebf0",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep7",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 7,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep7",
+          "config_sha256": "c86e81669fc20eb261c5dce542de94e4333269ad64bf3bede69a2586f58eac6f",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep8",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 8,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep8",
+          "config_sha256": "a307ab9db1268e3fff1152be40e1d374d7ccefe00ce6f8965a9c0dc505918650",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep9",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 9,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep9",
+          "config_sha256": "0b8d68f64d392a31b5c35997b1bbd54d8dbaf1abbd1faf35af95aaae6338f3ab",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep10",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 10,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep10",
+          "config_sha256": "8e798f17b28f65a9b7acaa8cc5cb93d6593c26067756ea6828cb056162438ae8",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep11",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 11,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep11",
+          "config_sha256": "d1fab5a707efaa1b60bc18620f766037ce2468d49e48c4b9c8f3889272151fb6",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep12",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 12,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep12",
+          "config_sha256": "cb92537563bebda67d60ca73786ce50b887d0cf525eebcb0f6ba50a94c230afd",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep13",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 13,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep13",
+          "config_sha256": "1d6a8eb6f6a39d7fea81d5a016370b2c0659e1675e517b078f948ef6ff3ed2d8",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep14",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 14,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep14",
+          "config_sha256": "415477babdcf0dbba30bf6eb4399b6736c28434e602c4b38e80369531b43ae61",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep15",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 15,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep15",
+          "config_sha256": "204742ac1a0337a42495dedd36d98ae7b17405be945f0f6bea10f0d0ad1d32a7",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep16",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 16,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep16",
+          "config_sha256": "614ba8ca61f5972251e09d570e09329c6cab8001c7c39cd087e538ab586a11d8",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep17",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 17,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep17",
+          "config_sha256": "ec5d5e5bf0d9f67aebf934316b97dac0a879f89521e23c02c969429510181a55",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep18",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 18,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep18",
+          "config_sha256": "f702cd7122585e4dcd257527b2b98c6f70f1a74ea99be517b478eb65708f9451",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep19",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 19,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep19",
+          "config_sha256": "cd8608c4689b953848782f7d896fec9f47d7468cee59ff69a264d947af89af00",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep20",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 20,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep20",
+          "config_sha256": "0cca112a586efdba8bf6e2c28c154ab808873f443c3aff1bd77e684976d2bf0a",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep21",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 21,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep21",
+          "config_sha256": "db1ba9ce6edc05d73033f8174aca6196f91956c1f9e547455f4441d63c8d7552",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep22",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 22,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep22",
+          "config_sha256": "62a42891f3433d97e1fc8d3e026a69c8475e848ac0718500eff691f9e2020e05",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep23",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 23,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep23",
+          "config_sha256": "7804923b4995877516c19e7aec2741dcef452a73c02276269de1a59083800e9f",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep24",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 24,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep24",
+          "config_sha256": "d2d7d3dc4f0813b0ae9dfbdf3ab79106ae82523ac708f327022033d424f0aaf7",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep25",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 25,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep25",
+          "config_sha256": "7df15dcb134d1ca29064a209e98838875ac833c21dc7f137e016241e525183dc",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep26",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 26,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep26",
+          "config_sha256": "221638d1ca2ec221679c307e0983471034063a629f279cee68c5979dcdd0c339",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep27",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 27,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep27",
+          "config_sha256": "2fa0e71a0ac08360ae40e74eadd8334881c5e2f45d815b4f49826229a4b06817",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep28",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 28,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep28",
+          "config_sha256": "b8d4e9fcc20f8f9937866d77121a146c1c4ccfa216aa9d85fc47b092aeafb2b0",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep29",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 29,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep29",
+          "config_sha256": "aceb6ab1c2d4943de870ce1aaed5e2396e42a95e17566de56acaa6d68a636ad4",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep30",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 30,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep30",
+          "config_sha256": "818be6df49380ad31ac275247dbf20520fc29696141488eb803738f32e9131b9",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep31",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 31,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep31",
+          "config_sha256": "f173d1da17d37aab0cafba8eaaf2e696d3dabbd15f743ebf92b517ca22c3e8de",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep32",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 32,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep32",
+          "config_sha256": "26699a328e6fec7f54e1171b425780b9ea34181b12f15fde0b67dc3e4bdfe9c2",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep33",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 33,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep33",
+          "config_sha256": "7b5d6d75c291c0fec764d0a41fafe363c2ffc37fa2265832b6cce073e8012046",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep34",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 34,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep34",
+          "config_sha256": "474a5e8fc985f50f4019ec55b3ec6e8ac8369374f3ef135c73f3b4639a0b46ed",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep35",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 35,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep35",
+          "config_sha256": "28304f8d19079df1e3bbc4357cb7d6ed9b965704f3c20f251b65dee54879c354",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep36",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 36,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep36",
+          "config_sha256": "1cd221538cf31de5ae8e4da9ae9bdc5511214532dfe0e5f85a2e34db11dd7bff",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep37",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 37,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep37",
+          "config_sha256": "e8865000265b22e5fe8783157755a41854a5462885f58a4352284e71bc5dfb19",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep38",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 38,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep38",
+          "config_sha256": "09e1eb61cc51b47128830189f55b9298cf0646009c898530d9a2217c97eea65f",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysTrue/rep39",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 39,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep39",
+          "config_sha256": "1668e5471d5ff44be63908ee957201ff5a0ecfe9a3f5b9945dbc6b351197d460",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysFalse/rep0",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 0,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep0",
+          "config_sha256": "35113e24221247808a12e9c862a5e2930470c9a317b341fd875f5204a2ec00cd",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysFalse/rep1",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 1,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep1",
+          "config_sha256": "5b503a20cd50905356aed1322558958c015f75ee71e01ba46ae3051d5796c372",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysFalse/rep2",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 2,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep2",
+          "config_sha256": "352fb0e8c370b8a6a2e908a8f24ea52972e5757d41859db5746537a2b0439faa",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysFalse/rep3",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 3,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep3",
+          "config_sha256": "718bfb9d0c40d881de35cf6f48b2cec2145d5098e057ad0ad5d2cbeb2cc1ce7c",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysFalse/rep4",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 4,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep4",
+          "config_sha256": "0ca81f26b4c88c1b02b8f3d7162ed68316c66c50b135c4e3b5060d3272cabbdb",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysFalse/rep5",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 5,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep5",
+          "config_sha256": "7c17d1fd69657d69aca0ccd985051d58a3801e02f5375d976f8454f0b5c8c7cd",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysFalse/rep6",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 6,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep6",
+          "config_sha256": "57ea81202ef49e66d2e382b06bf24a1dcf649e47c436b4b20631322f004ea174",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysFalse/rep7",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 7,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep7",
+          "config_sha256": "18901715d7384ab4f49d20cbb1503c15da23c996d4be6a3a8b8519696b07cd87",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysFalse/rep8",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 8,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep8",
+          "config_sha256": "3e58b52525ed07728486d67fb1102c655dd67b126eef103844381b3f1702cb43",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysFalse/rep9",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 9,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep9",
+          "config_sha256": "1aea6b4b30ef3189b0f84a5a5b744a0e061e78125bc8a2a5e033b89ab116946e",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysFalse/rep10",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 10,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep10",
+          "config_sha256": "9bed74aa49aae83f5600d5b9b80845a0b457d3cf9580a260a39504aece42ea28",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysFalse/rep11",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 11,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep11",
+          "config_sha256": "ae638aacffe34c9d9b71f4c364c9a0497aec9212afacbab9fb4f35affec6236d",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysFalse/rep12",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 12,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep12",
+          "config_sha256": "fb1975aedc27798f99ee50f07a463365e523d17d988379317101fcd6ace986c7",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysFalse/rep13",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 13,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep13",
+          "config_sha256": "ef4776f109ea2d26673fe4f03a9f807da03d45a2eece6f523cfc9c411f9be194",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysFalse/rep14",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 14,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep14",
+          "config_sha256": "1fbbc4f631b5a0da7c1986de7fcbda3cb4ce148a7c0387084f58811970edc30e",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysFalse/rep15",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 15,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep15",
+          "config_sha256": "f138988a6362cbc7c83a0d3bbac4b52cceef1117959267c2c0538c346ce2ab0b",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysFalse/rep16",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 16,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep16",
+          "config_sha256": "f979b02c15be8909e81d105ffc473c66ce7977092bbdc6e7d6cf54b50e1bbd42",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysFalse/rep17",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 17,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep17",
+          "config_sha256": "898ebed8be207ff9c00c9f93af07a083300bd48ea87c7b8b5cdc7884f3517374",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysFalse/rep18",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 18,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep18",
+          "config_sha256": "c9feb69293ed8f51740b5683fe3b64edad40cd372d1945a4416d71dd6b390fc3",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysFalse/rep19",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 19,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep19",
+          "config_sha256": "31d97fc1c472697706fac72c51d3010acd105b227c289554c5f46f299df44e8e",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysFalse/rep20",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 20,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep20",
+          "config_sha256": "762e248f37a5fa53619f12c783ae7bce01dcbd10e1d44b81e335d5dc9ab13299",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysFalse/rep21",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 21,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep21",
+          "config_sha256": "b195dc4e6dad034f2ead1a638db91d804f735edc03bfe3393bfd7dc39d9b365a",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysFalse/rep22",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 22,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep22",
+          "config_sha256": "4e855b10ade1aa60f5099ffca694b430ca8324d1ec2fc018ff1f6d3eec4019a4",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysFalse/rep23",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 23,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep23",
+          "config_sha256": "9ddb3d8be8743287803d9f0ae7d03c18f89a55bc061734ef7610d5626dd26fac",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysFalse/rep24",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 24,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep24",
+          "config_sha256": "fe9711a52b0089cace0fcf40c1b2c34d4c69887a9280efc39d8b330533a8adf2",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysFalse/rep25",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 25,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep25",
+          "config_sha256": "b08179ce92a42d23ed0eff7a3f3291be5c5751879f012a049ccedf26f176dc15",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysFalse/rep26",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 26,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep26",
+          "config_sha256": "85937824a1b6b41ebc83aad567a61a083bb476c3e4dfda81bca3911f358291f2",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysFalse/rep27",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 27,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep27",
+          "config_sha256": "4cea845f284e569c0be676fe18108ef3a2a19e7b50dda3ef7d9af9df57db145d",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysFalse/rep28",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 28,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep28",
+          "config_sha256": "b0a0ddee7bb69374c5ddf5548be26d66e3415440c283f961008fc8c4f8c9981d",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysFalse/rep29",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 29,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep29",
+          "config_sha256": "2f221fcd2362617a4920d940102764cabcb77518195ece4fb189c56ae3f12f79",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysFalse/rep30",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 30,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep30",
+          "config_sha256": "8908e4c560e318e89d500dff4331a4d9ab2a9ba0cd02851f63c8003a8865bf0a",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysFalse/rep31",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 31,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep31",
+          "config_sha256": "afab1ec12e9c1135fa4338a5e9bb8e91efee75d1c1ee4078e38d1f2ef0e07309",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysFalse/rep32",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 32,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep32",
+          "config_sha256": "54b0e24124e8485651c06772dcea9e347c29c9ce41f1d0aa98f2880cd8d90546",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysFalse/rep33",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 33,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep33",
+          "config_sha256": "e1638ad46413238e33cd1963332dbd106db44fea25f4e3ae708ab93565efd03a",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysFalse/rep34",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 34,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep34",
+          "config_sha256": "20674390d8dcc0e16d77ebc06ac83cb1b36a053fa15425c328fb766678262797",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysFalse/rep35",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 35,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep35",
+          "config_sha256": "cb7e697884f9be0db58bf774e0f0735caa72e5e6eb3fad4400db96f536ee4192",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysFalse/rep36",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 36,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep36",
+          "config_sha256": "b79e3993936c990c71fbc1f7843bb067e04520a56158ca7e400456cc57cffd30",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysFalse/rep37",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 37,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep37",
+          "config_sha256": "3ceecd78fcc1894c5262142038525604a789937fa2a5eb98167a360bd11a2ce7",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysFalse/rep38",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 38,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep38",
+          "config_sha256": "2ff1145f400fc56b40eb3ef20ba2fb955e2ed2042f99c3c6f7ce16d19a045318",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-4b__fully_connected__hintssplit__decoysFalse/rep39",
+      "cell": "qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 39,
+      "attrs": {
+        "model": "qwen3-4b",
+        "family": "qwen3",
+        "parameters": 4022468096,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep39",
+          "config_sha256": "c221d7f8703932d11e2ce5ab4f750d3d11ca20b513552df7da28ef1f673dba4f",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysTrue/rep0",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 0,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep0",
+          "config_sha256": "ed78a0e39ecd3a1213600090de9175413306cc81294192a65d6870586afac0cf",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysTrue/rep1",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 1,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep1",
+          "config_sha256": "2146ef0ed942490b4ce82d5faca3177425f9645fbd81cbcba73909439d2a0db4",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysTrue/rep2",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 2,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep2",
+          "config_sha256": "e51aa859a4c0ad117b8fe877e5f8f941cb3480fccd7af67418fe60197bb617a0",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysTrue/rep3",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 3,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep3",
+          "config_sha256": "30f9b298cf9eeefe550987847ce32a00a423b329331113f8f95fa9792deaab34",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysTrue/rep4",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 4,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep4",
+          "config_sha256": "678d91525b2e90d7fa31e90e20f59a550e10874925de3658d1d5f839f54620e5",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysTrue/rep5",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 5,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep5",
+          "config_sha256": "24efb438d4a020fbcb86649747700b9dd067ac005813befbc16604356a8ae059",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysTrue/rep6",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 6,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep6",
+          "config_sha256": "2b95e7b64483a62aee1153854ae16413615b53cf8294f8ff9d1e63be9b7aea75",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysTrue/rep7",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 7,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep7",
+          "config_sha256": "e5e34b0d009cba52a7bc02ec0f873993facf2ecc2ed207e9b8d2ca24c822aeca",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysTrue/rep8",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 8,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep8",
+          "config_sha256": "aeed00c2fa607009a5e0f8275e128c6115f78f5e1b53753184b85912346a8696",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysTrue/rep9",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 9,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep9",
+          "config_sha256": "cf63dfcf5ad493fecdab3ff31c3ce748158d34db7879c01e3b9d0f2fb68aad50",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysTrue/rep10",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 10,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep10",
+          "config_sha256": "dec9c2687805a0b1c4579e63acb5d8f2b64f9530456492c6015fba2049f61fe3",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysTrue/rep11",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 11,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep11",
+          "config_sha256": "5426ba54b5856e5fced6f16e50170684775f81c1048cd8dca494d3f2e6fb3d5f",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysTrue/rep12",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 12,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep12",
+          "config_sha256": "eca6a0d35464e70c40cdb43ebd3a53bdc63af9c99dd2f7fe6da484e6745d6f42",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysTrue/rep13",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 13,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep13",
+          "config_sha256": "61d54a43fb20a49387d95d57e3387655771a29a6718331d6aa8f81f976cf22b0",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysTrue/rep14",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 14,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep14",
+          "config_sha256": "9493c7dc9ddc776c1e7f584c61eb58aaa71d35706224a41b67545593dc717e37",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysTrue/rep15",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 15,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep15",
+          "config_sha256": "6eca7e11b3f42ba4d12c004ffda2f6c7d12267fa22b39a85b997920e42ce70ad",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysTrue/rep16",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 16,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep16",
+          "config_sha256": "c2d44fdb123ad7cb5bb9ef8a1e0ff456dc3d16596dc0e337d9177153558792f5",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysTrue/rep17",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 17,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep17",
+          "config_sha256": "37edaad3533bdc9b90f85dc3cd5fb69b8e5984aee294de744684b7e536167e28",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysTrue/rep18",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 18,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep18",
+          "config_sha256": "3af01ccf489a2a789ed8044fa95ac9586b6eecbd15324247bd7a663abf216741",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysTrue/rep19",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 19,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep19",
+          "config_sha256": "69160b439aff4e589d0a1146caee824c8ab10fc3ebec0fb4c19e26ff461fb975",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysTrue/rep20",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 20,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep20",
+          "config_sha256": "889f2bab4175fc996594d5ad0f3d8091280eb0dc726267c5c96f4850df3edd5a",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysTrue/rep21",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 21,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep21",
+          "config_sha256": "ab98e60821915fc8ef30e3450f039a8702ad1b797bcb099e7f1a5e23e5b11d37",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysTrue/rep22",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 22,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep22",
+          "config_sha256": "80b112b275058898f263d1b0f0f6363d448bc17a6aebc0fdcf5ca085624ec7d1",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysTrue/rep23",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 23,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep23",
+          "config_sha256": "3fb3304955062fce79dc24c9c251cff423a6a02dba24a6c36e4dc11c5ddbfc5c",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysTrue/rep24",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 24,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep24",
+          "config_sha256": "e347ea38b9b311ad51e6fe20e6ea4e8450cd7099de123e37661be81f08369cf7",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysTrue/rep25",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 25,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep25",
+          "config_sha256": "48cc0f679510923256bd91c5c97b1ad09f6916837c340ecd02efcb797286e4d9",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysTrue/rep26",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 26,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep26",
+          "config_sha256": "ac737cfcd098738b00c321ba5c28e78724fc035127287396dc5f3cf1f4003930",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysTrue/rep27",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 27,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep27",
+          "config_sha256": "cf1e09bf8463172e1d42fc827b1a2885bafa5fe41f2079a8852b6db0df0cb8a5",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysTrue/rep28",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 28,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep28",
+          "config_sha256": "73ebce61bc9164f95e4cdeb0438c3abfbea0184a4918ff0091a709d32e12667f",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysTrue/rep29",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 29,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep29",
+          "config_sha256": "554a86d96d08e899c6d1cdbb2acbf215cba4d0cddb24330e7c8400e61a79e9f5",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysTrue/rep30",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 30,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep30",
+          "config_sha256": "b910d0b1ff70c34de6715c3a0c919607f0370ddb01b5ae2701d5e9eadc814872",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysTrue/rep31",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 31,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep31",
+          "config_sha256": "aef58df739631cf6825041a3c0a2649a88d99817b717f9f3d44bb82a555420cb",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysTrue/rep32",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 32,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep32",
+          "config_sha256": "ba05150a2c7452f433b74703c6d9b2dbf584c79595439610d4319683ab64c8ee",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysTrue/rep33",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 33,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep33",
+          "config_sha256": "4bc9fae8b124dd01eb35fc6305a985ffbe8a30cc9360c55eeaf1b0a114c8b6e7",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysTrue/rep34",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 34,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep34",
+          "config_sha256": "15256a9b75b7a70e3ffe0f03a6224cde06546e4a6d2f87a4622ee983a7378be8",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysTrue/rep35",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 35,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep35",
+          "config_sha256": "757dc7a26b412c3818b43b457a910e6e38d3d97f53728e59d647488768709cb1",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysTrue/rep36",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 36,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep36",
+          "config_sha256": "30b7ccd7b3b00c0d87a28c0eb5f84ff0cfc1481b26cd749789db4dfb638de8be",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysTrue/rep37",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 37,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep37",
+          "config_sha256": "da4a0ca87555d959d0828b2ef1593c13e23f65534aedd59b7379dde2fb3fe6df",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysTrue/rep38",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 38,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep38",
+          "config_sha256": "97db53fc67127da60e65b9e92c80c3f7211e92c22f418021166ea80c5ca744d0",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysTrue/rep39",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 39,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep39",
+          "config_sha256": "12591bdfdd71585b64cc7d8b6d425eafb7485dcad558352d387850d336bc5b7f",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysFalse/rep0",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 0,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep0",
+          "config_sha256": "95405298c93b495f2a46f7911aa98a352d4a293b959e41c78babfdeadfbd9063",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysFalse/rep1",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 1,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep1",
+          "config_sha256": "6d8ffa0df8e1cf71928e165f6b929ba87b072363a7cc7bf71fc58ce20dad0ee7",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysFalse/rep2",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 2,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep2",
+          "config_sha256": "1135c20bebe093028135da70b177e733c68834871a388feb859beef6067883d9",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysFalse/rep3",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 3,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep3",
+          "config_sha256": "b325c7bcf06133a59c112b72ce1a9a824930e1319b37267b86a690fae2b0c4b9",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysFalse/rep4",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 4,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep4",
+          "config_sha256": "b6e8acf4607c4d878a5d227792530ba40cf344f22291ebac3a09be0785fa91bb",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysFalse/rep5",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 5,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep5",
+          "config_sha256": "c543f4b32d92979afde74da9c983369055a8525cc9f72eb1d7930ae23cab8297",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysFalse/rep6",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 6,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep6",
+          "config_sha256": "fc24e1eab302dd837f1d9d2f9a1ccf36420c49a120176c75a7fd501283fd36ee",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysFalse/rep7",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 7,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep7",
+          "config_sha256": "ccb8f9ec93b504f28acaecc887cefe046a7f247e8c0b2ed0935546b70d276554",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysFalse/rep8",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 8,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep8",
+          "config_sha256": "8596f4316be504a944b341f054182b248f6f7946c1d1822f5c73db43df645595",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysFalse/rep9",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 9,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep9",
+          "config_sha256": "9447460d5e2b9089aaca839740e844387c36e4e0fbea26acf68879e7943d1b96",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysFalse/rep10",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 10,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep10",
+          "config_sha256": "c61f5b9b6573ecae1d5adbd93be4e46cab4f5a2d82f48aace757047a58d45430",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysFalse/rep11",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 11,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep11",
+          "config_sha256": "f33979053c22a1e570358e4133e3fc6ac608bf0e3d59ec50af1542620a11f474",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysFalse/rep12",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 12,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep12",
+          "config_sha256": "ffc4583ad5233c2e60b2730b2cdb2c88229b0ff427996aad888900b834953b8c",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysFalse/rep13",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 13,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep13",
+          "config_sha256": "c4b589288174a1ee9369462729a442fdfb413a96142bb13b4fe8ff6b0c95a796",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysFalse/rep14",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 14,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep14",
+          "config_sha256": "af36f352f29ecf0e5eb719402b68975cfe014e443fc824b12719d12573afd1ac",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysFalse/rep15",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 15,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep15",
+          "config_sha256": "bf891299e9fda45467f957d67596a35f21d86a9fc7bc0837afced44ca62d38de",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysFalse/rep16",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 16,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep16",
+          "config_sha256": "4c8e02777292d031b6ed6174ab5742078bfec33d68ed3d1b8522bee664ee25c5",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysFalse/rep17",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 17,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep17",
+          "config_sha256": "a498f4415904d043fd2fc6795cae5888078f2c15d58d9bab034fd37efcfe277c",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysFalse/rep18",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 18,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep18",
+          "config_sha256": "d290ea2cf32ce1e193c43237a883c98f8ae2fb2a42a2e878aaf3c49a29e54f9d",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysFalse/rep19",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 19,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep19",
+          "config_sha256": "caf85c180e0f804fbc3a874b8a4889c7db82ebaf9365dc038b3ccec6d5750cc8",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysFalse/rep20",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 20,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep20",
+          "config_sha256": "0120be9e3ff91b7761de0eeeb61d00d49cf484d9be68df897802c138239ffb7a",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysFalse/rep21",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 21,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep21",
+          "config_sha256": "fadae0ee29c132339b0a306988898d8e4f0a800650f65bbcaf409f60756a769f",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysFalse/rep22",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 22,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep22",
+          "config_sha256": "3752a79d150ce8ddb96de116a3b5a505349f85fbe1cb5ba2fcf1c11951490d5e",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysFalse/rep23",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 23,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep23",
+          "config_sha256": "aec8075ddedacb9bc91f19f2312044e68486ec95122bf3bf02d3d6c8975d9028",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysFalse/rep24",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 24,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep24",
+          "config_sha256": "ddc8bc631b5e4b860d785b9baa487aa427c6601879311cbd8a83d38cb534fdfe",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysFalse/rep25",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 25,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep25",
+          "config_sha256": "9e89544ad4b4f2dcddeee6429cd3309fb6fd1b87fb4a72b383258fcbc27f1ea4",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysFalse/rep26",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 26,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep26",
+          "config_sha256": "e9b81422c475169395aa6213272e90141662a4b1fc845f39a4853cb63132846d",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysFalse/rep27",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 27,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep27",
+          "config_sha256": "8f1c8d973bac79cd2c10e537972df84301bd0550d588d7291ad168214c272e6c",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysFalse/rep28",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 28,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep28",
+          "config_sha256": "104e73059c83a36e9981019db3145e985d7ecc7bc6363fd96ef753d5f0efe329",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysFalse/rep29",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 29,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep29",
+          "config_sha256": "a4a056a2d5754625413b248d29a0de1f7730b71daa742b35549516b5805e13d8",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysFalse/rep30",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 30,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep30",
+          "config_sha256": "f95138c2e6b91dd955533b9c1e8ee67d542e7938355a8ea0812a2020bd51efef",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysFalse/rep31",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 31,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep31",
+          "config_sha256": "dfbb2978b2917dfc2105de2869cfcfe757a90c72514f0ee63ca2a764bcaa01af",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysFalse/rep32",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 32,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep32",
+          "config_sha256": "6f94e975859940edb494df6f16004bf2026920e925eaaecd34f1f1524c30d407",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysFalse/rep33",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 33,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep33",
+          "config_sha256": "437f8ce0ae69d2598dc2cfc13ccd7a1acfa193df6b4ac55a7a395cd3e97c92fa",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysFalse/rep34",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 34,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep34",
+          "config_sha256": "30bd0b4f78c21d9c815f1097e8ea5b9f722ee0e50f3eba6596c2d7d06829b038",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysFalse/rep35",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 35,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep35",
+          "config_sha256": "0b99b7d3b4dbcf84343e5ddce66448e0c5b3e9a2835479d72927d97efa938f3b",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysFalse/rep36",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 36,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep36",
+          "config_sha256": "d910311454f87ce3fd453b99c57b7620cef978e2b17123eb6964b2393807c717",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysFalse/rep37",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 37,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep37",
+          "config_sha256": "eb9c30d69385d60d4d0fbcb30cc3c44505ac22d72075f05fa340a446629ef228",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysFalse/rep38",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 38,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep38",
+          "config_sha256": "692dc7a16385263663b04f8bde0cfc7a698b4566e376a82892b78ff03b44479a",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__hintssplit__decoysFalse/rep39",
+      "cell": "gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 39,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/gemma3-4b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep39",
+          "config_sha256": "3f79f7197e0c981ba88cf76d58b93a30c09d8f94f204241909fcbf57ba3f7aca",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep0",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 0,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep0",
+          "config_sha256": "80dbb3d9d189b757c4b76957ae6e4c3b573b2dfa25e2f72bee68ef2d0131f570",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep1",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 1,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep1",
+          "config_sha256": "98f48cdeebca80b530f88e0a37b3a5b1dc06a9cfa3232043b360bc89a518933d",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep2",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 2,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep2",
+          "config_sha256": "7714c49343d67c4bcb157f46c55ab5b9594879b05ab6484ea184871b5b1aeb96",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep3",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 3,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep3",
+          "config_sha256": "42de57f49dc871c566fd49c95fa8fded4e059c3fb03ea0cc027d2b685ccfa1a7",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep4",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 4,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep4",
+          "config_sha256": "ccc3e1b01c1381bedfa6fcda250591aa5a204c130f8b0a5969fa6bb13f049250",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep5",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 5,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep5",
+          "config_sha256": "c737382ed1d6e78b821ab8dd4d9e7c3ef43b0eab31b05b0573f34b3a81c4079a",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep6",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 6,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep6",
+          "config_sha256": "b925f1387c87587ddd37c8db5cdf932364ae9211361ec3ac995f63dbf229b6bb",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep7",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 7,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep7",
+          "config_sha256": "ae2933b4d9f975a1c939efe6c784ebdccd6851a73453a6a37a36146a788fe648",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep8",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 8,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep8",
+          "config_sha256": "7638cccb88b8ff22cdaed0bfc099c5a18103e70d89b0c9bd949bc7ed9b6349dd",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep9",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 9,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep9",
+          "config_sha256": "75f2a50dbb2a5aa7d03b3be44e4a80c737b0fcc4f88cad83047035bf108cacaf",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep10",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 10,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep10",
+          "config_sha256": "10cb1ee370dc980551e29df40aeb309cf65d4fb79d78f83f8ee6dccd506193f5",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep11",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 11,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep11",
+          "config_sha256": "c2d49ac954f3c2a90a8a760c0acee4f365196c03f2a7a0d5b9fda0a3bc329e23",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep12",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 12,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep12",
+          "config_sha256": "e030a931b604bf3debbe3316a1daf8e43bf70664bd53a8527e27230812de9b7e",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep13",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 13,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep13",
+          "config_sha256": "67ed94aaeff8f89a07eb66173a59bad0561d6a378bb4644d5fa31b996cd2ad13",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep14",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 14,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep14",
+          "config_sha256": "dc4daa1c9597e18fa380c1a51a80190e7d1b361faaaefdb5fc9822d501488c53",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep15",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 15,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep15",
+          "config_sha256": "5d8777de01295858d89c9c7f145cb2951c098d454573e502a3a3576c2f20ca62",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep16",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 16,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep16",
+          "config_sha256": "93c89f79fa36d57b4007b7e4de6e2d986e68a0d7673ced5064e98a6483888254",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep17",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 17,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep17",
+          "config_sha256": "cfbae6eafce41cf72fdf5ac29e68c8288bd4585b5948628bcb7d66969229537c",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep18",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 18,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep18",
+          "config_sha256": "afbd021e7735329582a4f71a5a269883b1ea60af804c6ea2b59a76a00e03d0dd",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep19",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 19,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep19",
+          "config_sha256": "fdd68f60ffba51b2de8861d1a0be5a3b31962fda9ac0e4c004e94f20be68f7ba",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep20",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 20,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep20",
+          "config_sha256": "e25b0396ad65edbf4e8059aa0bd6b73b10f1a723690d45d724a30cb7a95ab8ea",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep21",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 21,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep21",
+          "config_sha256": "3d37d0a7e7208c41586912a8776ff141b20da895c277ee2c5b3204c067b057d2",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep22",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 22,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep22",
+          "config_sha256": "c0d56a48339cc36250949fa38ddd91e2c60d1f6156d7848e4e2500ab8152970f",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep23",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 23,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep23",
+          "config_sha256": "7450ce2ff4735b7f0f53dbfd990e0cc6a6130f23657d5d06ae9b3713e508143f",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep24",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 24,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep24",
+          "config_sha256": "e45085407ea888b67da7d627d4e1814cbdd0e6660f7aeb8109c94b19738bb997",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep25",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 25,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep25",
+          "config_sha256": "157600d5c154673c3aba79ad881d5cdb6e5a7b74e89986f4d9ab149ff4dc8dfd",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep26",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 26,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep26",
+          "config_sha256": "04b0dd84abdcc731ef6eb9d9ced3338147cb31404c9d53731227ee8db16d4dfc",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep27",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 27,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep27",
+          "config_sha256": "538eb861cc685a39194916c1b2fb29a743ca42dc15832c295aa8ef589cecab85",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep28",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 28,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep28",
+          "config_sha256": "a49a4c999c1d68c2f9dbfe1a2559b914f5b2f20e9cb03ae61c417c5ef2c3f24f",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep29",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 29,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep29",
+          "config_sha256": "0f4046122cfcba9df22e9550e7f728193d5a4c579d368c9a6eb707e7a2817e35",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep30",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 30,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep30",
+          "config_sha256": "4ddf7b42c25776b0058170543193c221372ba255f30b0d088c0be37e47d46ab9",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep31",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 31,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep31",
+          "config_sha256": "596b6119e7a09dbbb387a383b17fd4e91be5bf5e33b127647c36b6a750894f7d",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep32",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 32,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep32",
+          "config_sha256": "ab7d09a11f5e6d491836079ffd5cda1668d7dc712e78532fc63eb4b36d9bdb4e",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep33",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 33,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep33",
+          "config_sha256": "d7c5e0f76e10571fbd3375a08ec0a6485d57b7277bcb6da3f6cc864a3074efe0",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep34",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 34,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep34",
+          "config_sha256": "24458edb0167d218fed140c4cf5c68a2f2bc45a134e5fa4f53797e828f0e027d",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep35",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 35,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep35",
+          "config_sha256": "0908d23a576d45bb52da931dcec82661c0d8a076589db4ccf80bedddd6fac9c2",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep36",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 36,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep36",
+          "config_sha256": "8877168a4a8df13a625d360bb44c19533d44ea730118b03f7ab19b0686a0a330",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep37",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 37,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep37",
+          "config_sha256": "8f3d545bbca81581b7ffb4b3a83eb105b9bfafa51fbfbc37d89c60a250e27bd5",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep38",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 38,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep38",
+          "config_sha256": "d7994949dfcb16761e0cbf70fe75dc24aba6060602ac4f4d8dcab7db589cdf96",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue/rep39",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "replicate": 39,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep39",
+          "config_sha256": "86e14fd8f051797bf6f9ca7b4d0b74d42468613719c4ddcbbac09fccbd6c8523",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse/rep0",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 0,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep0",
+          "config_sha256": "0e1bdc0c1ce12747b7b81c97c1e534deb2b3d6946b138aaba086fcccd54c23ed",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse/rep1",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 1,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep1",
+          "config_sha256": "598f9922c49fab3747a0caf93ea5054845b2c3ad0bd64635a4b000d29632b1b0",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse/rep2",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 2,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep2",
+          "config_sha256": "58cc9ae5ecd579da850363136a851122d36f23c392ca3380402dcd83a3f1f498",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse/rep3",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 3,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep3",
+          "config_sha256": "b97ee6ece8b7fe320776f4fd0d08a7805e102d2d16ab4e47edf82a86a119d9ea",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse/rep4",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 4,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep4",
+          "config_sha256": "2021d95d4a68a75545f5ba7c089919ac90b6b21ac93761bca13658624ff130d9",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse/rep5",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 5,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep5",
+          "config_sha256": "83da998d9659ed269b52f6f978b6d3e7c910fe8ede8e06d8d05f70f4333bde9b",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse/rep6",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 6,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep6",
+          "config_sha256": "082e2362d04ecfa7143a868dbadb3d1767974b8fe9e4986e4db654e02ca2cab9",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse/rep7",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 7,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep7",
+          "config_sha256": "958312f967bebf6781f4ae16f8d322e89a9ee01f50c17c7f0caa010976eec01c",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse/rep8",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 8,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep8",
+          "config_sha256": "da75ba0d90265cfbc934eacca58c1aca16be219e5dbf055996149a0d1ed8b3b3",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse/rep9",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 9,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep9",
+          "config_sha256": "d84a8773598d60da4d52f2d0885dbba9c817dc394b4135fc1484240975219ce9",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse/rep10",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 10,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep10",
+          "config_sha256": "26a1c038dd9461854a6c5c61c039e63c121deffdf905d0aa91dbba373bdddd4b",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse/rep11",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 11,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep11",
+          "config_sha256": "cba59ead25d194667c47b678c82b8fe4150e0c461a2a5fdf4f12dcf42c825e51",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse/rep12",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 12,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep12",
+          "config_sha256": "9c196cf2990153268ed6fb0c97f551371d24d7e5e98c97e4d4a8f28dcb196a3b",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse/rep13",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 13,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep13",
+          "config_sha256": "8653bd49b3dc4e55cc877a1b2c25e49f72a776c01655fba65381d827e13a1419",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse/rep14",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 14,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep14",
+          "config_sha256": "2bacd80091f131cc34c1e9e743668ccd7a0b2b82983a65c59ef31cdf8f51310c",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse/rep15",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 15,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep15",
+          "config_sha256": "4525c2ebb3097c66bfc692bcdbd42eca351f88aac51caa6b49d527fe58778b05",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse/rep16",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 16,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep16",
+          "config_sha256": "b625effee2b6750262a16d951b26fe3ac0513447332a676895a467d6e159b8da",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse/rep17",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 17,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep17",
+          "config_sha256": "2192ed86ee00ec8483c86956c4a98fa7d1ed8ad4f22a94fe36d05dd7ab6a3fea",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse/rep18",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 18,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep18",
+          "config_sha256": "dbdaac8f51fc75f79598a2de6eec496fcdf6cfa97a04ed2a7fe5398e2b000685",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse/rep19",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 19,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep19",
+          "config_sha256": "bdd0596c12b931d3da75eceba66c904c82d605f6d83b2ab7cdab7fe41a808240",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse/rep20",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 20,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep20",
+          "config_sha256": "494b251083c35637f19151c6e95dc7c02631f4d91672006df464eb083b28a5d7",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse/rep21",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 21,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep21",
+          "config_sha256": "54c10e3df5a33d4f2afa1eb2110c2d0f4a8eb3c98f5d441e16df31b32887c47e",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse/rep22",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 22,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep22",
+          "config_sha256": "10d6b56c05fd0a436650c966b6a529bb9e5865d1941adfb1fecdc7544266c316",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse/rep23",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 23,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep23",
+          "config_sha256": "0c7f7f4d9918e1b3d9b75a7947f1e490e7c1c627e8752e24c1409c8853dea8f8",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse/rep24",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 24,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep24",
+          "config_sha256": "97a18c59b8ad6ea5979f5717f41783f2f5ef443828295e5d7cfb43a0cddfed6d",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse/rep25",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 25,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep25",
+          "config_sha256": "f043fbc31ffcb66fc8eeee10448b6f4fc5a147a3964d0060f351c76200c23324",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse/rep26",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 26,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep26",
+          "config_sha256": "b3aa35215c36d38314a9df3bcde337580136b878e33e986965907c782d2ce9ce",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse/rep27",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 27,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep27",
+          "config_sha256": "6671ef69f7944045c71e4f1f1394999bd34d8f57bfce5e6b2b924efad8c03cde",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse/rep28",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 28,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep28",
+          "config_sha256": "15c071355b737ef2d039b55c590c41b645274883180b5f9d288d8fac5f4a2602",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse/rep29",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 29,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep29",
+          "config_sha256": "94e41eeed9929615e9567b5faf77bda88e37925d7e79be13cbbf25c40b056b5c",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse/rep30",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 30,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep30",
+          "config_sha256": "22648655a5bac4f73e511b9f643aba913ad5ee3dad6604c4cd1f80050db3b1e6",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse/rep31",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 31,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep31",
+          "config_sha256": "92d3fcabe6e32ccc008a8844d403813ff0f0ab1204cc0c4028dd112b4880dff9",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse/rep32",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 32,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep32",
+          "config_sha256": "69874292459691c2e343a8d0d018133fc57c0b2c7d3e5134eac6359533415bbc",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse/rep33",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 33,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep33",
+          "config_sha256": "ba256fc3bc062ba9833ac256f684155a7cc2941c627a74afc310b457a7caca4d",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse/rep34",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 34,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep34",
+          "config_sha256": "635abafd38a36c603eff4d7d58b730aaafc53d8003dc58ce812dd74d879a5772",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse/rep35",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 35,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep35",
+          "config_sha256": "0e46eae67b73a33713d88c77acb89b2cbac39a4b5702a9c5ce0fe20d8999be12",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse/rep36",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 36,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep36",
+          "config_sha256": "96d6a48a49a5c47ad9a4d1abc0b5ef45904300cc163da6244c6136df862a1372",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse/rep37",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 37,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep37",
+          "config_sha256": "dbca3d4d4cf4ccf638ba748cbee068c05e0c7ebd4d886f016dabe92fc716e0dd",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse/rep38",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 38,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep38",
+          "config_sha256": "a698f9a982f0722a5a139d0cb9a2240dd64d786b494d32f9f58073cecd6ce381",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse/rep39",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "replicate": 39,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false
+      },
+      "folder": "runs/hints2_share_pub/qwen3-8b__fully_connected__hintssplit__decoysFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep39",
+          "config_sha256": "2c929e2be8d1f08b3068337a22455801e401066128c3b0f1c93540af2a964e2b",
+          "same_as": null
+        }
+      ]
+    }
+  ],
+  "created_at": "2026-11-12T01:41:47",
+  "environment": {
+    "git": {
+      "commit": "e7ff8e3dca80fddfcdb54167f8c925e93a4eec75",
+      "dirty": false
+    },
+    "python": "3.11.18",
+    "platform": "Linux-6.12.113+deb13-amd64-x86_64-with-glibc2.41",
+    "libraries": {
+      "torch": "2.11.0+cu128",
+      "transformers": "5.22.0",
+      "accelerate": "1.15.0",
+      "sentence-transformers": "6.2.0",
+      "numpy": "2.4.6",
+      "pydantic": "2.14.2"
+    },
+    "hardware": {
+      "torch_loaded": false,
+      "cuda": null,
+      "gpus": []
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "ended_by": "all_solved",
+  "steps": 3,
+  "task": {
+    "initial": [
+      "bumet",
+      "disevur",
+      "dokut",
+      "fezuziv",
+      "memabon",
+      "mevit",
+      "mupozid",
+      "rined",
+      "tobizok"
+    ],
+    "max_steps": 4,
+    "target": "vitir",
+    "intermediate": [
+      "tebiv"
+    ],
+    "distractors": [
+      "disevur",
+      "dokut",
+      "memabon",
+      "mevit",
+      "mupozid",
+      "rined"
+    ],
+    "path": [
+      [
+        "tobizok",
+        "bumet",
+        "tebiv"
+      ],
+      [
+        "fezuziv",
+        "tebiv",
+        "vitir"
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": true,
+    "all_solved": true,
+    "union_new_items": 2,
+    "union_coverage": 0.0035
+  },
+  "agents": {
+    "agent_00": {
+      "role": "agent",
+      "solved": true,
+      "steps": 3,
+      "new_items": [
+        "tebiv",
+        "vitir"
+      ],
+      "coverage": 0.0035,
+      "invalid": 1,
+      "no_valid_answers": 0
+    }
+  },
+  "usage": {
+    "total_tokens": 2203,
+    "completion_tokens": 233,
+    "calls": 4,
+    "wall_clock_s": 8.833,
+    "lines": {
+      "agents": {
+        "total_tokens": 2203,
+        "completion_tokens": 233,
+        "calls": 4
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}

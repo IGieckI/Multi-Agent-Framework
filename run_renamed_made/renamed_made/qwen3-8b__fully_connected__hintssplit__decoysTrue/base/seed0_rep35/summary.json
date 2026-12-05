@@ -1,0 +1,147 @@
+{
+  "ended_by": "max_steps",
+  "steps": 4,
+  "task": {
+    "initial": [
+      "dugadod",
+      "fafir",
+      "fimot",
+      "fivom",
+      "kanaf",
+      "mebit",
+      "robog",
+      "vedifag",
+      "zubun"
+    ],
+    "max_steps": 4,
+    "target": "tidizim",
+    "intermediate": [
+      "bosobok"
+    ],
+    "distractors": [
+      "fafir",
+      "fimot",
+      "kanaf",
+      "mebit",
+      "robog",
+      "vedifag"
+    ],
+    "path": [
+      [
+        "fivom",
+        "dugadod",
+        "bosobok"
+      ],
+      [
+        "bosobok",
+        "zubun",
+        "tidizim"
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": true,
+    "all_solved": false,
+    "union_new_items": 12,
+    "union_coverage": 0.0201
+  },
+  "agents": {
+    "agent_00": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "mabog",
+        "vitirok",
+        "vukop",
+        "zisor"
+      ],
+      "coverage": 0.0067,
+      "invalid": 0,
+      "no_valid_answers": 1
+    },
+    "agent_01": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 4,
+      "new_items": [
+        "bosobok",
+        "tidizim",
+        "tipag",
+        "zigag"
+      ],
+      "coverage": 0.0067,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_02": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "bosobok",
+        "dezitun",
+        "gonokuz",
+        "punupis",
+        "sapuf"
+      ],
+      "coverage": 0.0084,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_03": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "bosobok",
+        "vukop"
+      ],
+      "coverage": 0.0034,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_04": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 3,
+      "new_items": [
+        "bosobok",
+        "tidizim"
+      ],
+      "coverage": 0.0034,
+      "invalid": 1,
+      "no_valid_answers": 0
+    },
+    "agent_05": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "tipag",
+        "zigag"
+      ],
+      "coverage": 0.0034,
+      "invalid": 0,
+      "no_valid_answers": 1
+    }
+  },
+  "usage": {
+    "total_tokens": 34474,
+    "completion_tokens": 4233,
+    "calls": 30,
+    "wall_clock_s": 151.142,
+    "lines": {
+      "agents": {
+        "total_tokens": 34474,
+        "completion_tokens": 4233,
+        "calls": 30
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}

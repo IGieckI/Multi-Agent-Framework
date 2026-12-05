@@ -1,0 +1,81 @@
+{
+  "ended_by": "all_solved",
+  "steps": 2,
+  "task": {
+    "initial": [
+      "dobum",
+      "kitonum",
+      "munagev",
+      "nakevut",
+      "nedasud",
+      "tatup",
+      "tubigos",
+      "vadog",
+      "zepav"
+    ],
+    "max_steps": 240,
+    "target": "safav",
+    "intermediate": [
+      "mepob"
+    ],
+    "distractors": [
+      "dobum",
+      "munagev",
+      "nedasud",
+      "tubigos",
+      "vadog",
+      "zepav"
+    ],
+    "path": [
+      [
+        "tatup",
+        "nakevut",
+        "mepob"
+      ],
+      [
+        "mepob",
+        "kitonum",
+        "safav"
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": true,
+    "all_solved": true,
+    "union_new_items": 3,
+    "union_coverage": 0.2
+  },
+  "agents": {
+    "agent_00": {
+      "role": "agent",
+      "solved": true,
+      "steps": 2,
+      "new_items": [
+        "mepob",
+        "resud",
+        "safav"
+      ],
+      "coverage": 0.2,
+      "invalid": 0,
+      "no_valid_answers": 0
+    }
+  },
+  "usage": {
+    "total_tokens": 1112,
+    "completion_tokens": 97,
+    "calls": 2,
+    "wall_clock_s": 5.263,
+    "lines": {
+      "agents": {
+        "total_tokens": 1112,
+        "completion_tokens": 97,
+        "calls": 2
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}

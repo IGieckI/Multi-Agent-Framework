@@ -1,0 +1,4 @@
+node=ws3gpu1-ng job=74702 shard=1/4
+name, memory.total [MiB]
+NVIDIA GeForce RTX 2080 Ti, 11264 MiB
+shard 1/4: 80 units, 0 failed runs (see /scratch.hpc/giacomo.antonelli4/Multi-Agent-Framework/runs/chain/sweep/shard1of4.jsonl)

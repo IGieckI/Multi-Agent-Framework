@@ -24,3 +24,6 @@ __pycache__/
 /runs_counterfactual
 # logged turns scored again with steering vectors (scripts/steer_score.py)
 /runs_steer
+/run_counterfactual_new/
+/run_counterfactual_oldending/
+/run_counterfactual_prefix/

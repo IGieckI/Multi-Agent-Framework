@@ -1,0 +1,143 @@
+{
+  "ended_by": "max_steps",
+  "steps": 4,
+  "task": {
+    "initial": [
+      "bacteria",
+      "fire",
+      "human",
+      "juice",
+      "land",
+      "life",
+      "snow",
+      "stream",
+      "swimming pool"
+    ],
+    "max_steps": 4,
+    "target": "beaver",
+    "intermediate": [
+      "animal"
+    ],
+    "distractors": [
+      "bacteria",
+      "fire",
+      "human",
+      "juice",
+      "snow",
+      "swimming pool"
+    ],
+    "path": [
+      [
+        "land",
+        "life",
+        "animal"
+      ],
+      [
+        "animal",
+        "stream",
+        "beaver"
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": true,
+    "all_solved": false,
+    "union_new_items": 7,
+    "union_coverage": 0.0137
+  },
+  "agents": {
+    "agent_00": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [],
+      "coverage": 0.0,
+      "invalid": 2,
+      "no_valid_answers": 1
+    },
+    "agent_01": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 4,
+      "new_items": [
+        "animal",
+        "beaver",
+        "cold",
+        "snowball",
+        "snowman",
+        "soil"
+      ],
+      "coverage": 0.0117,
+      "invalid": 1,
+      "no_valid_answers": 0
+    },
+    "agent_02": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "cold",
+        "snowball",
+        "snowman"
+      ],
+      "coverage": 0.0059,
+      "invalid": 0,
+      "no_valid_answers": 1
+    },
+    "agent_03": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 3,
+      "new_items": [
+        "animal",
+        "beaver",
+        "soil"
+      ],
+      "coverage": 0.0059,
+      "invalid": 1,
+      "no_valid_answers": 0
+    },
+    "agent_04": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "swimmer"
+      ],
+      "coverage": 0.002,
+      "invalid": 1,
+      "no_valid_answers": 1
+    },
+    "agent_05": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "cold",
+        "snowball",
+        "snowman"
+      ],
+      "coverage": 0.0059,
+      "invalid": 2,
+      "no_valid_answers": 1
+    }
+  },
+  "usage": {
+    "total_tokens": 33704,
+    "completion_tokens": 3933,
+    "calls": 31,
+    "wall_clock_s": 135.34,
+    "lines": {
+      "agents": {
+        "total_tokens": 33704,
+        "completion_tokens": 3933,
+        "calls": 31
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}

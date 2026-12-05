@@ -1,0 +1,154 @@
+{
+  "experiment": "confidence_check",
+  "grid": {
+    "name": "confidence_check",
+    "base": {
+      "task": {
+        "name": "wordcraft",
+        "type": "targeted",
+        "max_steps": 4,
+        "repeat_consumes_step": true,
+        "prompts": "v2"
+      },
+      "engine": {
+        "max_concurrency": 1,
+        "log_confidence": true
+      },
+      "sampling": {
+        "temperature": 1.0
+      },
+      "context": {
+        "max_prompt_tokens": 6000,
+        "truncation": "oldest_first"
+      },
+      "retries": {
+        "max_parse_attempts": 3,
+        "max_attempts": 3
+      },
+      "budget": {
+        "wall_clock_s": 3600
+      }
+    },
+    "models": [
+      "gemma3-4b"
+    ],
+    "protocols": [
+      {
+        "name": "fully_connected",
+        "file": "configs/protocols/fully_connected.yaml",
+        "personas": {}
+      }
+    ],
+    "task": [
+      {
+        "depth": 1,
+        "distractors": 3
+      }
+    ],
+    "versions": [
+      "base",
+      "all_independent"
+    ],
+    "replicates": 2,
+    "seed": 0
+  },
+  "grid_sha256": "b5f54077e07fa7815044da6a31e7e160e65fdf27753eb3825b7d609bb697951d",
+  "models": {
+    "gemma3-4b": {
+      "family": "gemma3",
+      "model": "google/gemma-3-4b-it",
+      "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+      "parameters": 4300079472,
+      "link": "https://huggingface.co/google/gemma-3-4b-it",
+      "gated": true,
+      "native_reasoning": false,
+      "sampling": {
+        "max_tokens": 256,
+        "reasoning": false,
+        "top_p": 1.0,
+        "top_k": 0
+      }
+    }
+  },
+  "teams": {},
+  "units": [
+    {
+      "id": "gemma3-4b__fully_connected__depth1__distractors3/rep0",
+      "cell": "gemma3-4b__fully_connected__depth1__distractors3",
+      "replicate": 0,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/confidence_check/gemma3-4b__fully_connected__depth1__distractors3",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep0",
+          "config_sha256": "e62bde00312d4f445426aabeb1f2cde7eab95b9000c57766c1538fb14ad3acd0",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep0",
+          "config_sha256": "5c8a55a30bebe19566562ca77b7c8185bf67b57e9dce54a029a77f384eea66cd",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "gemma3-4b__fully_connected__depth1__distractors3/rep1",
+      "cell": "gemma3-4b__fully_connected__depth1__distractors3",
+      "replicate": 1,
+      "attrs": {
+        "model": "gemma3-4b",
+        "family": "gemma3",
+        "parameters": 4300079472,
+        "protocol": "fully_connected",
+        "depth": 1,
+        "distractors": 3
+      },
+      "folder": "runs/confidence_check/gemma3-4b__fully_connected__depth1__distractors3",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep1",
+          "config_sha256": "a6b2909607eb0b6f6722d333843ac432bbd858b1edf0dbce327f583765293557",
+          "same_as": null
+        },
+        {
+          "version": "all_independent",
+          "dir": "seed0_rep1",
+          "config_sha256": "a349638494b9af4fbdd06f2b22d35acce3ee001542474cfd86edfa5f3ec9d335",
+          "same_as": null
+        }
+      ]
+    }
+  ],
+  "created_at": "2026-11-12T15:06:33",
+  "environment": {
+    "git": {
+      "commit": "076fb11d93a11f6296fda15f056d83a6a7b71ea9",
+      "dirty": false
+    },
+    "python": "3.11.18",
+    "platform": "Linux-6.12.113+deb13-amd64-x86_64-with-glibc2.41",
+    "libraries": {
+      "torch": "2.11.0+cu128",
+      "transformers": "5.22.0",
+      "accelerate": "1.15.0",
+      "sentence-transformers": "6.2.0",
+      "numpy": "2.4.6",
+      "pydantic": "2.14.2"
+    },
+    "hardware": {
+      "torch_loaded": false,
+      "cuda": null,
+      "gpus": []
+    }
+  }
+}

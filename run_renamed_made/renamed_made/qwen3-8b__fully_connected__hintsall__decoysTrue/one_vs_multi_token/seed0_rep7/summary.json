@@ -1,0 +1,79 @@
+{
+  "ended_by": "budget:total_tokens",
+  "steps": 38,
+  "task": {
+    "initial": [
+      "bobared",
+      "kigik",
+      "segis",
+      "sidugan",
+      "sovipit",
+      "sufik",
+      "zagor",
+      "zemiz",
+      "zezef"
+    ],
+    "max_steps": 240,
+    "target": "bevapes",
+    "intermediate": [
+      "rufipoz"
+    ],
+    "distractors": [
+      "bobared",
+      "segis",
+      "sidugan",
+      "sufik",
+      "zagor",
+      "zemiz"
+    ],
+    "path": [
+      [
+        "kigik",
+        "zezef",
+        "rufipoz"
+      ],
+      [
+        "rufipoz",
+        "sovipit",
+        "bevapes"
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": false,
+    "all_solved": false,
+    "union_new_items": 1,
+    "union_coverage": 0.0043
+  },
+  "agents": {
+    "agent_00": {
+      "role": "agent",
+      "solved": false,
+      "steps": 38,
+      "new_items": [
+        "rufipoz"
+      ],
+      "coverage": 0.0043,
+      "invalid": 0,
+      "no_valid_answers": 0
+    }
+  },
+  "usage": {
+    "total_tokens": 24058,
+    "completion_tokens": 4617,
+    "calls": 38,
+    "wall_clock_s": 162.738,
+    "lines": {
+      "agents": {
+        "total_tokens": 24058,
+        "completion_tokens": 4617,
+        "calls": 38
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}

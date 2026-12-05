@@ -1,0 +1,66 @@
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:   0%|          | 1/398 [00:00<01:48,  3.67it/s]Loading weights:   9%|▉         | 37/398 [00:00<00:03, 119.17it/s]Loading weights:  15%|█▍        | 58/398 [00:00<00:02, 133.92it/s]Loading weights:  19%|█▉        | 77/398 [00:00<00:02, 145.08it/s]Loading weights:  24%|██▍       | 95/398 [00:00<00:02, 145.78it/s]Loading weights:  28%|██▊       | 113/398 [00:00<00:02, 138.57it/s]Loading weights:  34%|███▍      | 135/398 [00:01<00:01, 151.79it/s]Loading weights:  39%|███▉      | 155/398 [00:01<00:01, 163.73it/s]Loading weights:  43%|████▎     | 173/398 [00:01<00:01, 154.45it/s]Loading weights:  48%|████▊     | 190/398 [00:01<00:01, 146.82it/s]Loading weights:  53%|█████▎    | 210/398 [00:01<00:01, 157.75it/s]Loading weights:  57%|█████▋    | 227/398 [00:01<00:01, 151.98it/s]Loading weights:  62%|██████▏   | 245/398 [00:01<00:01, 149.10it/s]Loading weights:  67%|██████▋   | 265/398 [00:01<00:00, 159.10it/s]Loading weights:  71%|███████   | 282/398 [00:01<00:00, 148.43it/s]Loading weights:  75%|███████▌  | 300/398 [00:02<00:00, 149.87it/s]Loading weights:  80%|████████  | 319/398 [00:02<00:00, 158.92it/s]Loading weights:  84%|████████▍ | 336/398 [00:02<00:00, 147.07it/s]Loading weights:  89%|████████▉ | 355/398 [00:02<00:00, 149.55it/s]Loading weights:  94%|█████████▍| 375/398 [00:02<00:00, 160.42it/s]Loading weights:  98%|█████████▊| 392/398 [00:02<00:00, 151.31it/s]Loading weights: 100%|██████████| 398/398 [00:02<00:00, 147.32it/s]
+Traceback (most recent call last):
+  File "/scratch.hpc/giacomo.antonelli4/MAF-tools/scripts/counterfactual.py", line 258, in <module>
+    lines = [x for (agent, t) in sorted(here["calls"], key=lambda k: (k[1], k[0])) if t >= 1
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch.hpc/giacomo.antonelli4/MAF-tools/scripts/counterfactual.py", line 259, in <listcomp>
+    for x in [turn(here, agent, t, swap_from)] if x is not None]
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch.hpc/giacomo.antonelli4/MAF-tools/scripts/counterfactual.py", line 220, in turn
+    s = score(prompt, flat, d["sampling"]["reasoning"])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch.hpc/giacomo.antonelli4/MAF-tools/scripts/counterfactual.py", line 76, in score
+    logits = model(input_ids=ids, attention_mask=mask, logits_to_keep=width + 1).logits[:, :-1]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch.hpc/giacomo.antonelli4/venvs/mas/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch.hpc/giacomo.antonelli4/venvs/mas/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch.hpc/giacomo.antonelli4/venvs/mas/lib/python3.11/site-packages/transformers/utils/generic.py", line 943, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch.hpc/giacomo.antonelli4/venvs/mas/lib/python3.11/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 469, in forward
+    outputs: BaseModelOutputWithPast = self.model(
+                                       ^^^^^^^^^^^
+  File "/scratch.hpc/giacomo.antonelli4/venvs/mas/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch.hpc/giacomo.antonelli4/venvs/mas/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch.hpc/giacomo.antonelli4/venvs/mas/lib/python3.11/site-packages/transformers/utils/generic.py", line 1081, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch.hpc/giacomo.antonelli4/venvs/mas/lib/python3.11/site-packages/transformers/utils/output_capturing.py", line 287, in wrapper
+    outputs = func(self, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch.hpc/giacomo.antonelli4/venvs/mas/lib/python3.11/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 405, in forward
+    hidden_states = decoder_layer(
+                    ^^^^^^^^^^^^^^
+  File "/scratch.hpc/giacomo.antonelli4/venvs/mas/lib/python3.11/site-packages/transformers/modeling_layers.py", line 111, in __call__
+    return super().__call__(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch.hpc/giacomo.antonelli4/venvs/mas/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch.hpc/giacomo.antonelli4/venvs/mas/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch.hpc/giacomo.antonelli4/venvs/mas/lib/python3.11/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 299, in forward
+    hidden_states, _ = self.self_attn(
+                       ^^^^^^^^^^^^^^^
+  File "/scratch.hpc/giacomo.antonelli4/venvs/mas/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch.hpc/giacomo.antonelli4/venvs/mas/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch.hpc/giacomo.antonelli4/venvs/mas/lib/python3.11/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 258, in forward
+    attn_output, attn_weights = attention_interface(
+                                ^^^^^^^^^^^^^^^^^^^^
+  File "/scratch.hpc/giacomo.antonelli4/venvs/mas/lib/python3.11/site-packages/transformers/integrations/sdpa_attention.py", line 174, in sdpa_attention_forward
+    attn_output = torch.nn.functional.scaled_dot_product_attention(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 212.00 MiB. GPU 0 has a total capacity of 10.57 GiB of which 178.12 MiB is free. Including non-PyTorch memory, this process has 10.39 GiB memory in use. Of the allocated memory 9.73 GiB is allocated by PyTorch, and 480.86 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)

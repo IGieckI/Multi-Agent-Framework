@@ -1,0 +1,80 @@
+{
+  "ended_by": "all_solved",
+  "steps": 2,
+  "task": {
+    "initial": [
+      "energy",
+      "farmer",
+      "hammer",
+      "oil",
+      "philosophy",
+      "safe",
+      "seagull",
+      "story",
+      "wagon"
+    ],
+    "max_steps": 4,
+    "target": "bottle",
+    "intermediate": [
+      "container"
+    ],
+    "distractors": [
+      "energy",
+      "farmer",
+      "hammer",
+      "seagull",
+      "story",
+      "wagon"
+    ],
+    "path": [
+      [
+        "philosophy",
+        "safe",
+        "container"
+      ],
+      [
+        "container",
+        "oil",
+        "bottle"
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": true,
+    "all_solved": true,
+    "union_new_items": 2,
+    "union_coverage": 0.069
+  },
+  "agents": {
+    "agent_00": {
+      "role": "agent",
+      "solved": true,
+      "steps": 2,
+      "new_items": [
+        "bottle",
+        "container"
+      ],
+      "coverage": 0.069,
+      "invalid": 0,
+      "no_valid_answers": 0
+    }
+  },
+  "usage": {
+    "total_tokens": 1149,
+    "completion_tokens": 160,
+    "calls": 2,
+    "wall_clock_s": 5.483,
+    "lines": {
+      "agents": {
+        "total_tokens": 1149,
+        "completion_tokens": 160,
+        "calls": 2
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}

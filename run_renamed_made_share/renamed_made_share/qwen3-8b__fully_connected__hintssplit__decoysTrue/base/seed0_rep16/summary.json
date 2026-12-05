@@ -1,0 +1,146 @@
+{
+  "ended_by": "max_steps",
+  "steps": 4,
+  "task": {
+    "initial": [
+      "debidur",
+      "fovesum",
+      "ganuzab",
+      "gumaf",
+      "rapiren",
+      "rorozaf",
+      "rupisov",
+      "tegerat",
+      "zivar"
+    ],
+    "max_steps": 4,
+    "target": "kurezeg",
+    "intermediate": [
+      "tonimiz"
+    ],
+    "distractors": [
+      "fovesum",
+      "ganuzab",
+      "gumaf",
+      "rapiren",
+      "tegerat",
+      "zivar"
+    ],
+    "path": [
+      [
+        "debidur",
+        "rupisov",
+        "tonimiz"
+      ],
+      [
+        "rorozaf",
+        "tonimiz",
+        "kurezeg"
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": true,
+    "all_solved": false,
+    "union_new_items": 7,
+    "union_coverage": 0.1944
+  },
+  "agents": {
+    "agent_00": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 4,
+      "new_items": [
+        "kurezeg",
+        "sipog",
+        "tonimiz"
+      ],
+      "coverage": 0.0833,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_01": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 3,
+      "new_items": [
+        "febof",
+        "kurezeg",
+        "tonimiz"
+      ],
+      "coverage": 0.0833,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_02": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 4,
+      "new_items": [
+        "kurezeg",
+        "soser",
+        "tonimiz"
+      ],
+      "coverage": 0.0833,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_03": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "sipog",
+        "soser"
+      ],
+      "coverage": 0.0556,
+      "invalid": 0,
+      "no_valid_answers": 1
+    },
+    "agent_04": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "dagidik",
+        "febof",
+        "mefif",
+        "soser"
+      ],
+      "coverage": 0.1111,
+      "invalid": 0,
+      "no_valid_answers": 1
+    },
+    "agent_05": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "dagidik",
+        "febof",
+        "mefif"
+      ],
+      "coverage": 0.0833,
+      "invalid": 0,
+      "no_valid_answers": 0
+    }
+  },
+  "usage": {
+    "total_tokens": 35260,
+    "completion_tokens": 5050,
+    "calls": 27,
+    "wall_clock_s": 180.679,
+    "lines": {
+      "agents": {
+        "total_tokens": 35260,
+        "completion_tokens": 5050,
+        "calls": 27
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}

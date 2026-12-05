@@ -1,0 +1,97 @@
+{
+  "ended_by": "max_steps",
+  "steps": 4,
+  "task": {
+    "initial": [
+      "air",
+      "big",
+      "dynamite",
+      "earth",
+      "granite",
+      "house",
+      "human",
+      "space",
+      "tool"
+    ],
+    "max_steps": 4,
+    "target": "allergy",
+    "intermediate": [
+      "dust"
+    ],
+    "distractors": [
+      "big",
+      "dynamite",
+      "granite",
+      "house",
+      "space",
+      "tool"
+    ],
+    "path": [
+      [
+        "air",
+        "earth",
+        "dust"
+      ],
+      [
+        "dust",
+        "human",
+        "allergy"
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": false,
+    "all_solved": false,
+    "union_new_items": 1,
+    "union_coverage": 0.0024
+  },
+  "agents": {
+    "agent_00": {
+      "role": "hub",
+      "solved": false,
+      "steps": 4,
+      "new_items": [],
+      "coverage": 0.0,
+      "invalid": 1,
+      "no_valid_answers": 0
+    },
+    "agent_01": {
+      "role": "spoke",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "dust"
+      ],
+      "coverage": 0.0024,
+      "invalid": 1,
+      "no_valid_answers": 0
+    },
+    "agent_02": {
+      "role": "spoke",
+      "solved": false,
+      "steps": 4,
+      "new_items": [],
+      "coverage": 0.0,
+      "invalid": 2,
+      "no_valid_answers": 1
+    }
+  },
+  "usage": {
+    "total_tokens": 13149,
+    "completion_tokens": 1988,
+    "calls": 18,
+    "wall_clock_s": 65.045,
+    "lines": {
+      "agents": {
+        "total_tokens": 13149,
+        "completion_tokens": 1988,
+        "calls": 18
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}

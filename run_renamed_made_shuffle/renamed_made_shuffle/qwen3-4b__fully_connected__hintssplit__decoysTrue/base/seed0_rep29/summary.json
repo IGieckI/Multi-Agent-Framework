@@ -1,0 +1,141 @@
+{
+  "ended_by": "max_steps",
+  "steps": 4,
+  "task": {
+    "initial": [
+      "fodag",
+      "kefeg",
+      "mitebip",
+      "pegifat",
+      "regimov",
+      "sezuf",
+      "sipamig",
+      "tagom",
+      "veker"
+    ],
+    "max_steps": 4,
+    "target": "nibod",
+    "intermediate": [
+      "sobom"
+    ],
+    "distractors": [
+      "fodag",
+      "pegifat",
+      "regimov",
+      "sezuf",
+      "tagom",
+      "veker"
+    ],
+    "path": [
+      [
+        "mitebip",
+        "sipamig",
+        "sobom"
+      ],
+      [
+        "kefeg",
+        "sobom",
+        "nibod"
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": true,
+    "all_solved": false,
+    "union_new_items": 12,
+    "union_coverage": 0.0241
+  },
+  "agents": {
+    "agent_00": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "gatum"
+      ],
+      "coverage": 0.002,
+      "invalid": 0,
+      "no_valid_answers": 2
+    },
+    "agent_01": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "mirav"
+      ],
+      "coverage": 0.002,
+      "invalid": 0,
+      "no_valid_answers": 2
+    },
+    "agent_02": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "kepomag"
+      ],
+      "coverage": 0.002,
+      "invalid": 0,
+      "no_valid_answers": 3
+    },
+    "agent_03": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 2,
+      "new_items": [
+        "nibod",
+        "sobom"
+      ],
+      "coverage": 0.004,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_04": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "nisug",
+        "rifaper",
+        "ritegok",
+        "sobom"
+      ],
+      "coverage": 0.008,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_05": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "durigav",
+        "numik",
+        "pimuz",
+        "rerurik"
+      ],
+      "coverage": 0.008,
+      "invalid": 0,
+      "no_valid_answers": 0
+    }
+  },
+  "usage": {
+    "total_tokens": 55654,
+    "completion_tokens": 5740,
+    "calls": 43,
+    "wall_clock_s": 389.297,
+    "lines": {
+      "agents": {
+        "total_tokens": 55654,
+        "completion_tokens": 5740,
+        "calls": 43
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}

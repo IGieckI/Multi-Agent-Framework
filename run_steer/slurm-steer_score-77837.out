@@ -1,0 +1,3 @@
+node=slurmng-n1 job=77837 model=gemma3-4b args=/scratch.hpc/giacomo.antonelli4/Multi-Agent-Framework/runs/main /scratch.hpc/giacomo.antonelli4/Multi-Agent-Framework/runs/renamed /scratch.hpc/giacomo.antonelli4/Multi-Agent-Framework/runs/renamed_share --cells fully_connected__depth,hintssplit --batch 16
+name, memory.total [MiB]
+NVIDIA L40, 46068 MiB

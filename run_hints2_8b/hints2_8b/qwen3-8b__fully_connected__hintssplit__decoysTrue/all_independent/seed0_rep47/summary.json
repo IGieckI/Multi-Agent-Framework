@@ -1,0 +1,143 @@
+{
+  "ended_by": "max_steps",
+  "steps": 4,
+  "task": {
+    "initial": [
+      "animal",
+      "blade",
+      "boat",
+      "bread",
+      "earth",
+      "grass",
+      "human",
+      "ocean",
+      "star"
+    ],
+    "max_steps": 4,
+    "target": "grim reaper",
+    "intermediate": [
+      "scythe"
+    ],
+    "distractors": [
+      "animal",
+      "boat",
+      "bread",
+      "earth",
+      "ocean",
+      "star"
+    ],
+    "path": [
+      [
+        "blade",
+        "grass",
+        "scythe"
+      ],
+      [
+        "human",
+        "scythe",
+        "grim reaper"
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": false,
+    "all_solved": false,
+    "union_new_items": 5,
+    "union_coverage": 0.0108
+  },
+  "agents": {
+    "agent_00": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "blood",
+        "corpse"
+      ],
+      "coverage": 0.0043,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_01": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "blood",
+        "corpse"
+      ],
+      "coverage": 0.0043,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_02": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "blood",
+        "corpse",
+        "family",
+        "love"
+      ],
+      "coverage": 0.0086,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_03": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "blood",
+        "corpse"
+      ],
+      "coverage": 0.0043,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_04": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "blood",
+        "corpse",
+        "scythe"
+      ],
+      "coverage": 0.0065,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_05": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "blood",
+        "corpse"
+      ],
+      "coverage": 0.0043,
+      "invalid": 0,
+      "no_valid_answers": 0
+    }
+  },
+  "usage": {
+    "total_tokens": 14280,
+    "completion_tokens": 2268,
+    "calls": 24,
+    "wall_clock_s": 74.887,
+    "lines": {
+      "agents": {
+        "total_tokens": 14280,
+        "completion_tokens": 2268,
+        "calls": 24
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}

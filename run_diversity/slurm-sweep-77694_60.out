@@ -1,0 +1,4 @@
+node=ws2gpu1-ng job=77694 shard=60/480
+name, memory.total [MiB]
+NVIDIA GeForce RTX 2080 Ti, 11264 MiB
+shard 60/480: 1 units, 0 failed runs (see /scratch.hpc/giacomo.antonelli4/Multi-Agent-Framework/runs/diversity/sweep/shard60of480.jsonl)

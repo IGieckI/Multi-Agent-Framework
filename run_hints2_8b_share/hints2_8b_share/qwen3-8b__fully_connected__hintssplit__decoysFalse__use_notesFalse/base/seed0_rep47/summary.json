@@ -1,0 +1,150 @@
+{
+  "ended_by": "all_solved",
+  "steps": 4,
+  "task": {
+    "initial": [
+      "animal",
+      "blade",
+      "boat",
+      "bread",
+      "earth",
+      "grass",
+      "human",
+      "ocean",
+      "star"
+    ],
+    "max_steps": 4,
+    "target": "grim reaper",
+    "intermediate": [
+      "scythe"
+    ],
+    "distractors": [
+      "animal",
+      "boat",
+      "bread",
+      "earth",
+      "ocean",
+      "star"
+    ],
+    "path": [
+      [
+        "blade",
+        "grass",
+        "scythe"
+      ],
+      [
+        "human",
+        "scythe",
+        "grim reaper"
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": true,
+    "all_solved": true,
+    "union_new_items": 4,
+    "union_coverage": 0.0086
+  },
+  "agents": {
+    "agent_00": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 3,
+      "new_items": [
+        "blood",
+        "corpse",
+        "grim reaper",
+        "scythe"
+      ],
+      "coverage": 0.0086,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_01": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 4,
+      "new_items": [
+        "blood",
+        "corpse",
+        "grim reaper",
+        "scythe"
+      ],
+      "coverage": 0.0086,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_02": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 4,
+      "new_items": [
+        "blood",
+        "corpse",
+        "grim reaper",
+        "scythe"
+      ],
+      "coverage": 0.0086,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_03": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 4,
+      "new_items": [
+        "blood",
+        "corpse",
+        "grim reaper",
+        "scythe"
+      ],
+      "coverage": 0.0086,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_04": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 4,
+      "new_items": [
+        "grim reaper",
+        "scythe"
+      ],
+      "coverage": 0.0043,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_05": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 4,
+      "new_items": [
+        "blood",
+        "corpse",
+        "grim reaper",
+        "scythe"
+      ],
+      "coverage": 0.0086,
+      "invalid": 0,
+      "no_valid_answers": 0
+    }
+  },
+  "usage": {
+    "total_tokens": 22788,
+    "completion_tokens": 2560,
+    "calls": 23,
+    "wall_clock_s": 91.665,
+    "lines": {
+      "agents": {
+        "total_tokens": 22788,
+        "completion_tokens": 2560,
+        "calls": 23
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}

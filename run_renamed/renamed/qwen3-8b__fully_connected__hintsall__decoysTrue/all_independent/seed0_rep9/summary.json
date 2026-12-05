@@ -1,0 +1,139 @@
+{
+  "ended_by": "max_steps",
+  "steps": 4,
+  "task": {
+    "initial": [
+      "doziz",
+      "funip",
+      "guped",
+      "kovik",
+      "manipuv",
+      "mepipik",
+      "pafebon",
+      "sozopet",
+      "tigap"
+    ],
+    "max_steps": 4,
+    "target": "tifef",
+    "intermediate": [
+      "sufigog"
+    ],
+    "distractors": [
+      "guped",
+      "kovik",
+      "mepipik",
+      "pafebon",
+      "sozopet",
+      "tigap"
+    ],
+    "path": [
+      [
+        "doziz",
+        "manipuv",
+        "sufigog"
+      ],
+      [
+        "funip",
+        "sufigog",
+        "tifef"
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": true,
+    "all_solved": false,
+    "union_new_items": 2,
+    "union_coverage": 0.0667
+  },
+  "agents": {
+    "agent_00": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 2,
+      "new_items": [
+        "sufigog",
+        "tifef"
+      ],
+      "coverage": 0.0667,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_01": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 4,
+      "new_items": [
+        "sufigog"
+      ],
+      "coverage": 0.0333,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_02": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 2,
+      "new_items": [
+        "sufigog",
+        "tifef"
+      ],
+      "coverage": 0.0667,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_03": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 2,
+      "new_items": [
+        "sufigog",
+        "tifef"
+      ],
+      "coverage": 0.0667,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_04": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 2,
+      "new_items": [
+        "sufigog",
+        "tifef"
+      ],
+      "coverage": 0.0667,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_05": {
+      "role": "explorer",
+      "solved": true,
+      "steps": 2,
+      "new_items": [
+        "sufigog",
+        "tifef"
+      ],
+      "coverage": 0.0667,
+      "invalid": 0,
+      "no_valid_answers": 0
+    }
+  },
+  "usage": {
+    "total_tokens": 7995,
+    "completion_tokens": 1373,
+    "calls": 14,
+    "wall_clock_s": 44.566,
+    "lines": {
+      "agents": {
+        "total_tokens": 7995,
+        "completion_tokens": 1373,
+        "calls": 14
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}

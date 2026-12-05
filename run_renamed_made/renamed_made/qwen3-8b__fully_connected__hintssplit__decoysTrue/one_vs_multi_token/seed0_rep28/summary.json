@@ -1,0 +1,79 @@
+{
+  "ended_by": "budget:total_tokens",
+  "steps": 45,
+  "task": {
+    "initial": [
+      "bakupun",
+      "borofed",
+      "damat",
+      "diken",
+      "mevoson",
+      "nimugaf",
+      "sovoniz",
+      "sugipet",
+      "tirazuz"
+    ],
+    "max_steps": 240,
+    "target": "pizuz",
+    "intermediate": [
+      "tugureg"
+    ],
+    "distractors": [
+      "bakupun",
+      "borofed",
+      "damat",
+      "mevoson",
+      "sovoniz",
+      "sugipet"
+    ],
+    "path": [
+      [
+        "diken",
+        "nimugaf",
+        "tugureg"
+      ],
+      [
+        "tugureg",
+        "tirazuz",
+        "pizuz"
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": false,
+    "all_solved": false,
+    "union_new_items": 1,
+    "union_coverage": 0.0069
+  },
+  "agents": {
+    "agent_00": {
+      "role": "agent",
+      "solved": false,
+      "steps": 45,
+      "new_items": [
+        "tugureg"
+      ],
+      "coverage": 0.0069,
+      "invalid": 0,
+      "no_valid_answers": 0
+    }
+  },
+  "usage": {
+    "total_tokens": 28317,
+    "completion_tokens": 5150,
+    "calls": 45,
+    "wall_clock_s": 182.019,
+    "lines": {
+      "agents": {
+        "total_tokens": 28317,
+        "completion_tokens": 5150,
+        "calls": 45
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}

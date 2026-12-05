@@ -1,0 +1,79 @@
+{
+  "ended_by": "all_solved",
+  "steps": 1,
+  "task": {
+    "initial": [
+      "explosion",
+      "flute",
+      "graveyard",
+      "pilot",
+      "rat",
+      "skyscraper",
+      "spotlight",
+      "wind",
+      "wood"
+    ],
+    "max_steps": 4,
+    "target": "pan flute",
+    "intermediate": [
+      "flute"
+    ],
+    "distractors": [
+      "explosion",
+      "graveyard",
+      "pilot",
+      "rat",
+      "skyscraper",
+      "spotlight"
+    ],
+    "path": [
+      [
+        "wind",
+        "wood",
+        "flute"
+      ],
+      [
+        "flute",
+        "flute",
+        "pan flute"
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": true,
+    "all_solved": true,
+    "union_new_items": 1,
+    "union_coverage": 0.0769
+  },
+  "agents": {
+    "agent_00": {
+      "role": "agent",
+      "solved": true,
+      "steps": 1,
+      "new_items": [
+        "pan flute"
+      ],
+      "coverage": 0.0769,
+      "invalid": 0,
+      "no_valid_answers": 0
+    }
+  },
+  "usage": {
+    "total_tokens": 554,
+    "completion_tokens": 64,
+    "calls": 1,
+    "wall_clock_s": 2.189,
+    "lines": {
+      "agents": {
+        "total_tokens": 554,
+        "completion_tokens": 64,
+        "calls": 1
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}

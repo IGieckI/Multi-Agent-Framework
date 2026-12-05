@@ -1,0 +1,175 @@
+{
+  "ended_by": "budget:steps",
+  "steps": 1,
+  "task": {
+    "initial": [
+      "big",
+      "hill",
+      "rope"
+    ],
+    "max_steps": 4,
+    "target": "cable car",
+    "intermediate": [
+      "mountain"
+    ],
+    "distractors": [],
+    "path": [
+      [
+        "big",
+        "hill",
+        "mountain"
+      ],
+      [
+        "mountain",
+        "rope",
+        "cable car"
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": false,
+    "all_solved": false,
+    "union_new_items": 1,
+    "union_coverage": 0.1
+  },
+  "agents": {
+    "agent_00": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 1,
+      "new_items": [],
+      "coverage": 0.0,
+      "invalid": 0,
+      "no_valid_answers": 1
+    },
+    "agent_01": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 1,
+      "new_items": [],
+      "coverage": 0.0,
+      "invalid": 0,
+      "no_valid_answers": 1
+    },
+    "agent_02": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 1,
+      "new_items": [
+        "mountain"
+      ],
+      "coverage": 0.1,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_03": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 1,
+      "new_items": [
+        "mountain"
+      ],
+      "coverage": 0.1,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_04": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 1,
+      "new_items": [
+        "mountain"
+      ],
+      "coverage": 0.1,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_05": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 1,
+      "new_items": [],
+      "coverage": 0.0,
+      "invalid": 0,
+      "no_valid_answers": 1
+    },
+    "agent_06": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 1,
+      "new_items": [
+        "mountain"
+      ],
+      "coverage": 0.1,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_07": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 1,
+      "new_items": [],
+      "coverage": 0.0,
+      "invalid": 0,
+      "no_valid_answers": 1
+    },
+    "agent_08": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 1,
+      "new_items": [
+        "mountain"
+      ],
+      "coverage": 0.1,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_09": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 1,
+      "new_items": [
+        "mountain"
+      ],
+      "coverage": 0.1,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_10": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 1,
+      "new_items": [],
+      "coverage": 0.0,
+      "invalid": 0,
+      "no_valid_answers": 1
+    },
+    "agent_11": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 1,
+      "new_items": [],
+      "coverage": 0.0,
+      "invalid": 0,
+      "no_valid_answers": 1
+    }
+  },
+  "usage": {
+    "total_tokens": 19555,
+    "completion_tokens": 6912,
+    "calls": 27,
+    "wall_clock_s": 301.634,
+    "lines": {
+      "agents": {
+        "total_tokens": 19555,
+        "completion_tokens": 6912,
+        "calls": 27
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}

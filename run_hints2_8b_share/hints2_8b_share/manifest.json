@@ -68,10 +68,10 @@
     "versions": [
       "base"
     ],
-    "replicates": 40,
+    "replicates": 80,
     "seed": 0
   },
-  "grid_sha256": "4bdce23d0f15173c78054f856d06ff5f31a7e32d3ede01a2353c035760e7ace3",
+  "grid_sha256": "26a543bae542ca86453d0598391d2509d8cbc20c90d66bfdd9081a073b8373fa",
   "models": {
     "qwen3-8b": {
       "family": "qwen3",
@@ -89,6 +89,7 @@
       }
     }
   },
+  "teams": {},
   "units": [
     {
       "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse/rep0",
@@ -108,7 +109,7 @@
         {
           "version": "base",
           "dir": "seed0_rep0",
-          "config_sha256": "bd775c54f7a2a380ebb40735799fc13e24a2dd1843ed37df8308d6395e0874ad",
+          "config_sha256": "ddfca5702035b1fdc6a255dfafbd621ae66848b32225d39cfe44c75dc2d0c3ca",
           "same_as": null
         }
       ]
@@ -131,7 +132,7 @@
         {
           "version": "base",
           "dir": "seed0_rep1",
-          "config_sha256": "6b76759585fa064fc41a13f0b2b7c80914aa397fd875c554eff34e13347da01c",
+          "config_sha256": "fa9f8f78968204d3649ad6dc10cbe529eaa0b94c6db42359f70aaaa30157f109",
           "same_as": null
         }
       ]
@@ -154,7 +155,7 @@
         {
           "version": "base",
           "dir": "seed0_rep2",
-          "config_sha256": "620db64d13dab02e29dab4c5ad753fe90f4994c22b108d652188e32f65e445f5",
+          "config_sha256": "53ccca8da3f49114bae5b8e2cc80718266fa86a4fe2a41264104b96d2cfee0f4",
           "same_as": null
         }
       ]
@@ -177,7 +178,7 @@
         {
           "version": "base",
           "dir": "seed0_rep3",
-          "config_sha256": "7a1c7d96d810b9ed7579c0ed7d85e5142e5b4ad3f0e23048fe69050bb88f013b",
+          "config_sha256": "0e09e1d3edea891f000dd9bad3bff820b99d673517b091143d4e874b25e678b6",
           "same_as": null
         }
       ]
@@ -200,7 +201,7 @@
         {
           "version": "base",
           "dir": "seed0_rep4",
-          "config_sha256": "acfa23b89c33af8f0636e45d975d81f71f22193e1997a4ce00190b765a4bbacf",
+          "config_sha256": "18d84c4f338f7782612237f8f4785cf21187afa7606b98af4a888ba4984592e6",
           "same_as": null
         }
       ]
@@ -223,7 +224,7 @@
         {
           "version": "base",
           "dir": "seed0_rep5",
-          "config_sha256": "aa599e91aeb32cf1e7b1cfb37b2bf16a8b3ea9f2f67ff29e83e1f45197439d30",
+          "config_sha256": "f3e064aca195313ef4aedf2e8a0e121eac5a0e66f29c58c73a1c6c22b363e760",
           "same_as": null
         }
       ]
@@ -246,7 +247,7 @@
         {
           "version": "base",
           "dir": "seed0_rep6",
-          "config_sha256": "9ce2a6a41202e6e26dfd3682d5eeac5003df7b8f5b9c1a3bfea44480368198d5",
+          "config_sha256": "82f0ff2370d5e24bce178015d60710832e9c0cccf0ce54264e1c68f2257c0fa0",
           "same_as": null
         }
       ]
@@ -269,7 +270,7 @@
         {
           "version": "base",
           "dir": "seed0_rep7",
-          "config_sha256": "481a7545e55bbe3054f3aa4d1606512b9b486b74d582f893f4c7b2cc482491d4",
+          "config_sha256": "a97b36637d8c248268180bdbcb95d6e1c7f0fcb464a6cd2c234cbe3e98b7475e",
           "same_as": null
         }
       ]
@@ -292,7 +293,7 @@
         {
           "version": "base",
           "dir": "seed0_rep8",
-          "config_sha256": "e1d7686e3b271a98544cc8f1c0a409f2eba9c3705fa7b748d185a03d85563b1c",
+          "config_sha256": "d8afa9756fd112dbed8a70ad1fa8ffaf9e79c8f5e27f368f8f03e574e4f7491d",
           "same_as": null
         }
       ]
@@ -315,7 +316,7 @@
         {
           "version": "base",
           "dir": "seed0_rep9",
-          "config_sha256": "1b98e4f18b3ef1773e15c2ee6d6b8f73431fb98def959e3400eb847fb67d6c87",
+          "config_sha256": "02b0e24e57f9f4b3f490d4020afe6e901dd34a29b6df3b1d8929e746dc09c804",
           "same_as": null
         }
       ]
@@ -338,7 +339,7 @@
         {
           "version": "base",
           "dir": "seed0_rep10",
-          "config_sha256": "8b1657555a9367bac6b238e029556fd196426a1f9d723fc42162a346d55ddf99",
+          "config_sha256": "015aaa8b9d92446bc65baa8be0f649532c13faf86121db0d0f9f302799db3e2d",
           "same_as": null
         }
       ]
@@ -361,7 +362,7 @@
         {
           "version": "base",
           "dir": "seed0_rep11",
-          "config_sha256": "9cfe55031733fc358c44ed21419bbd4b086a5cb5196551213a6af7c66f54cf03",
+          "config_sha256": "3b2d21e181e89a69bd9d8a40e4877865925802be4aa70897b3d07367232901e8",
           "same_as": null
         }
       ]
@@ -384,7 +385,7 @@
         {
           "version": "base",
           "dir": "seed0_rep12",
-          "config_sha256": "b5feeadb19db39c8fb322b791e337fd9e4107a9437d15b4bfc6184a9cdb471de",
+          "config_sha256": "ea1dfdf64eb3a1244526d82a0d0f89b8520630c62eecc49ed7a2aa06d6bbbeaa",
           "same_as": null
         }
       ]
@@ -407,7 +408,7 @@
         {
           "version": "base",
           "dir": "seed0_rep13",
-          "config_sha256": "a23dcccceade69e8b9bab51f4f31e67e25334182bee0183e1e6af61b900d3529",
+          "config_sha256": "06186acde1603387b8222402681635c33a45ac6f7e2fa86238b9adcbea6575bd",
           "same_as": null
         }
       ]
@@ -430,7 +431,7 @@
         {
           "version": "base",
           "dir": "seed0_rep14",
-          "config_sha256": "c3a714a6cdf71dfeb40a91b1f8729452f0587731462e6d58094e69d869f43538",
+          "config_sha256": "4b52b89ef7bdc59ce750daf4768d5d8931c438c18abc202d7d7021f04d290435",
           "same_as": null
         }
       ]
@@ -453,7 +454,7 @@
         {
           "version": "base",
           "dir": "seed0_rep15",
-          "config_sha256": "3c3b345af90df2ee54870f0f5e76f0bf6f5a4c1ba70c3861cc69cc56a90af926",
+          "config_sha256": "dc3addc40159a53a6b0420896aa8398e29782371716ee38b65b2b74402201e4e",
           "same_as": null
         }
       ]
@@ -476,7 +477,7 @@
         {
           "version": "base",
           "dir": "seed0_rep16",
-          "config_sha256": "dc02c7f90dabef94c4ef4f81def21812e6e568e80ee17b985035db0e0a5be945",
+          "config_sha256": "d0141bad4d505cefb17920dcca6cf7c110f476259370ff39a2008207f436af88",
           "same_as": null
         }
       ]
@@ -499,7 +500,7 @@
         {
           "version": "base",
           "dir": "seed0_rep17",
-          "config_sha256": "a81469b212325d7e7b5a8f65987cdc51fe43c2b36074456bcd808e4275905673",
+          "config_sha256": "4a58a53eddb3f0fdb088283597e367021152adc58c19298b77420f1709fbc664",
           "same_as": null
         }
       ]
@@ -522,7 +523,7 @@
         {
           "version": "base",
           "dir": "seed0_rep18",
-          "config_sha256": "104ff7bc3daa2cce108c1d2edaffbe16a31131bfa7dfe9ce14cff562d3f64c58",
+          "config_sha256": "1185ccf9db21d5a693cdaba57eac3ad793074ba886c6cc4062f069be482986d4",
           "same_as": null
         }
       ]
@@ -545,7 +546,7 @@
         {
           "version": "base",
           "dir": "seed0_rep19",
-          "config_sha256": "4e9a15b936adf786fcd64db17e3397c9857c0a65d8ee6289c3422ba17f72a14e",
+          "config_sha256": "b9c6c159c845b5084ad42d0c93595000ed04f0529ce3942829642eadec8f7ab4",
           "same_as": null
         }
       ]
@@ -568,7 +569,7 @@
         {
           "version": "base",
           "dir": "seed0_rep20",
-          "config_sha256": "253d8912d33c81613fe89854b268ea9d3fa9dfe637291a7265d1eb7acc1d6632",
+          "config_sha256": "5236ab5a5555b9bba232a30d6439295d160c80f95bb66f3175378a78263053d2",
           "same_as": null
         }
       ]
@@ -591,7 +592,7 @@
         {
           "version": "base",
           "dir": "seed0_rep21",
-          "config_sha256": "5140268fd937b775c765f73c60400475928a02286a0b800f36656002218fcc5a",
+          "config_sha256": "6f4c710ce9fad0c30ec947d37eadfc02ce3a0d97b7aa9fda68b532f6515028eb",
           "same_as": null
         }
       ]
@@ -614,7 +615,7 @@
         {
           "version": "base",
           "dir": "seed0_rep22",
-          "config_sha256": "5024fa6ab4d7a59174da172ea3ddabd544d388737829b2e4f5d3704ce9a1f2d1",
+          "config_sha256": "6c5209e16d5b120ec400415dedd51a3c2b5e79bb245e680a75b2ff91d5c35b77",
           "same_as": null
         }
       ]
@@ -637,7 +638,7 @@
         {
           "version": "base",
           "dir": "seed0_rep23",
-          "config_sha256": "cfde0be5c6ce73620acbfbc5ec40b04d7e29c24390b04c6d4b6e4b43b40e9bd8",
+          "config_sha256": "8fc75186c461cb3c11962a107d537e44c67b888848dfac0bd9fb66bc2a3d2989",
           "same_as": null
         }
       ]
@@ -660,7 +661,7 @@
         {
           "version": "base",
           "dir": "seed0_rep24",
-          "config_sha256": "7cdf0cd6c18e3dac223650de1a4d6f0c7bd23a768592fcb31953835a36ef76f8",
+          "config_sha256": "e6f55aec2ea213ed2d4a475d1da874cec00975d42d196ede0ad71ebad4965da7",
           "same_as": null
         }
       ]
@@ -683,7 +684,7 @@
         {
           "version": "base",
           "dir": "seed0_rep25",
-          "config_sha256": "89e89ddd9053567643f19ec1d43935f5d35437b4f117239125792361157a7bfd",
+          "config_sha256": "3e13e9cdf7be497f8185e996488faff9c9f5b20d7b01ada94186f73be4130381",
           "same_as": null
         }
       ]
@@ -706,7 +707,7 @@
         {
           "version": "base",
           "dir": "seed0_rep26",
-          "config_sha256": "8d92485f2e2fa18f90561fd3bfbfaa8ce8323a6b7a0dda2260e19113d72a0a04",
+          "config_sha256": "1105526933e24c549672bcbd870789ca73697555d9efcde27737bd0a3faa92da",
           "same_as": null
         }
       ]
@@ -729,7 +730,7 @@
         {
           "version": "base",
           "dir": "seed0_rep27",
-          "config_sha256": "32509e8cdd555b1a4f1cdd45887c2efe2cdd63769a6360b7ab4f64172f81c3f0",
+          "config_sha256": "4cbddd62ad48127bca622733816ef5d86b0b324ac073dcb48904f8c3933795a5",
           "same_as": null
         }
       ]
@@ -752,7 +753,7 @@
         {
           "version": "base",
           "dir": "seed0_rep28",
-          "config_sha256": "34357f47f9a0dd4b9b61ae8add4af61e5fccbce1bd38e2d0560e9d28efedc7f9",
+          "config_sha256": "26eab7b139d3b0fc314f6ac6ba3edad548b32598bac0559dc51a98c01f28fd07",
           "same_as": null
         }
       ]
@@ -775,7 +776,7 @@
         {
           "version": "base",
           "dir": "seed0_rep29",
-          "config_sha256": "515774ed43ae7b1a9519dcb5705f411df0052ec3d57a7ad814ca023cdff83fe7",
+          "config_sha256": "acc6848d540509b5da17d9eb3a0038b7775a89fc0633f112d50be5c2d10ab3e6",
           "same_as": null
         }
       ]
@@ -798,7 +799,7 @@
         {
           "version": "base",
           "dir": "seed0_rep30",
-          "config_sha256": "ffb238c492f44c16c0889fd9bc718cdba6ef393dff9d792eaba18a792a9b0c8e",
+          "config_sha256": "7f87629447e6e53d61315254ef1a5173db4a89b725cdab6c5b7cbda40d292b51",
           "same_as": null
         }
       ]
@@ -821,7 +822,7 @@
         {
           "version": "base",
           "dir": "seed0_rep31",
-          "config_sha256": "6bf55a91300c945e8f76d42b31969aa7c0fc569c825e74fb31f84dd91db27209",
+          "config_sha256": "a3335ad47c0521b3bf3e0de45425845984045bad1cdb01dc989d39752e73843b",
           "same_as": null
         }
       ]
@@ -844,7 +845,7 @@
         {
           "version": "base",
           "dir": "seed0_rep32",
-          "config_sha256": "35d859901352361e467c48c9b576be3a49456a50122c9eba828204b3fd029440",
+          "config_sha256": "638755fdc6f712b2084726ee003378a657f0fd929c5296006f88c04ed063d78e",
           "same_as": null
         }
       ]
@@ -867,7 +868,7 @@
         {
           "version": "base",
           "dir": "seed0_rep33",
-          "config_sha256": "9dc65e3e40f6e5be3697a384da886b357f146dd1ee58ac81004b5eef29d9fe95",
+          "config_sha256": "6e6d14bf1ad6d70cebad0369199ef678b8ae63202b3424d446268fe6ecb9543b",
           "same_as": null
         }
       ]
@@ -890,7 +891,7 @@
         {
           "version": "base",
           "dir": "seed0_rep34",
-          "config_sha256": "87e7e5bd4c914ad5f6a0fdcad2ec05622a35984ddd00e712be1cfddee9ea72c1",
+          "config_sha256": "6bc848abdccf6d81ff2925ba579bcffede6550180f3604ea3516f58fdeb906db",
           "same_as": null
         }
       ]
@@ -913,7 +914,7 @@
         {
           "version": "base",
           "dir": "seed0_rep35",
-          "config_sha256": "4e277c948770ff05da2f9f21a4dc34d2f52e266dbf41ac660f181ad316b4adee",
+          "config_sha256": "c41af767e877f053611f6bb61579f22d8bc390a88486d127a5bdf5aeaaba4198",
           "same_as": null
         }
       ]
@@ -936,7 +937,7 @@
         {
           "version": "base",
           "dir": "seed0_rep36",
-          "config_sha256": "31b18aa3ac5cab1ab4eec8fd93dcb6f6574bdc071e0217f1feb93175c476ebf9",
+          "config_sha256": "6b437316abea7da9747e46c1650ee275834b2d111b7232f363062c6c45641be3",
           "same_as": null
         }
       ]
@@ -959,7 +960,7 @@
         {
           "version": "base",
           "dir": "seed0_rep37",
-          "config_sha256": "fed655bc3dd5a25762160cbada3d3b1ada2d8272683ea38d5fe4499004e26559",
+          "config_sha256": "de06d511d31860b90a6c92a76d4feda481b8cdec8c37790d491db02e1c1e52c9",
           "same_as": null
         }
       ]
@@ -982,7 +983,7 @@
         {
           "version": "base",
           "dir": "seed0_rep38",
-          "config_sha256": "f4b0d76fda02808299458f647d2d1b6e9cc2e9c1c1eeb4bbbdd43eed4c3bbfd2",
+          "config_sha256": "a321074359a1ea480b94829996feee61cbbed6708842c2852914c613940c59bf",
           "same_as": null
         }
       ]
@@ -1005,7 +1006,927 @@
         {
           "version": "base",
           "dir": "seed0_rep39",
-          "config_sha256": "b8f6db2949a0008e47882035f42e055bb397a4a9f7aa6835876046764567dbf7",
+          "config_sha256": "436abfe3c14a5623e5ecb7c043136374823354bf65f13f970c983227a473b6ec",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse/rep40",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "replicate": 40,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep40",
+          "config_sha256": "c660fb8ef8ba983aa749ac14569048123e2833cd66989f1d15de08b7574ee1ee",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse/rep41",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "replicate": 41,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep41",
+          "config_sha256": "d67c5b4c7385495f56e3a23008fb9bf08e611a7990422a7a8db0328607ae86d1",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse/rep42",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "replicate": 42,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep42",
+          "config_sha256": "d3eaa299dff1e33377b50ead0a1d4b8bf9dc74ea03c732bf000210c3c3d95102",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse/rep43",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "replicate": 43,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep43",
+          "config_sha256": "0b93d6eb45f938ef2748ce6987f0da66e15e0484bef5108a9b1232f6d8f409e2",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse/rep44",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "replicate": 44,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep44",
+          "config_sha256": "0f78051e37d7fdcaf8e5f96a91614f00ffd23cd59bca6262676d23e92a7666bf",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse/rep45",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "replicate": 45,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep45",
+          "config_sha256": "948b43f1cb809b60b6a32f4421cd418b8f1b12206aa67f9da28ae5b6b88abf8d",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse/rep46",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "replicate": 46,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep46",
+          "config_sha256": "928cc250132c3afffaf1eb99e199936f0b4fcc54617b27e1d9d417067deb6f35",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse/rep47",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "replicate": 47,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep47",
+          "config_sha256": "e837b0983eda4b18cbaba0abf3fd3bb328f950c55dab7ea2a9e77fe2d7e9f098",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse/rep48",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "replicate": 48,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep48",
+          "config_sha256": "5f15373d5deef62d6da4636e1fef2ac43bc944a21c18a2baf64983a9e1f2197e",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse/rep49",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "replicate": 49,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep49",
+          "config_sha256": "e22a324bcb96eac5212cd2ed99480b6b4e503a02e8d35116fff335be8543f869",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse/rep50",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "replicate": 50,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep50",
+          "config_sha256": "23380812d4f4f19a8e0e970f69c4e4ddfa18de1fe987537fbef539090e50cf17",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse/rep51",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "replicate": 51,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep51",
+          "config_sha256": "ac1680b3a0e883be77f4191e5c05156855f9318f29d7afde1e145045c39dfd40",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse/rep52",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "replicate": 52,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep52",
+          "config_sha256": "dad00a56be3471db3dedb80d474723dfc8ce7a65d6b0980a80a592f8fba8036d",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse/rep53",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "replicate": 53,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep53",
+          "config_sha256": "3a5ede21411b5957d71122ab9afdb596cc757b0fdc8909333bcf4044e9ae7784",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse/rep54",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "replicate": 54,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep54",
+          "config_sha256": "d4c28396d505427319abd087ec102eafa52e04c91b32c2718a90fdd1f714c746",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse/rep55",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "replicate": 55,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep55",
+          "config_sha256": "deb233f3ed3e91e5d3ef7947bcb182e78e18cafd65da16e7e8cc7479deebb7ce",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse/rep56",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "replicate": 56,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep56",
+          "config_sha256": "195a64bf71e06ac20d574123874fad1d470cec3b65306d6f175b601971d6dee8",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse/rep57",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "replicate": 57,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep57",
+          "config_sha256": "cbcca1fd42ca5bb667b955fca5c5eeb0e4cc352deef5e9c4889f5cb419012a39",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse/rep58",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "replicate": 58,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep58",
+          "config_sha256": "112ca943d8cb10761e2b5b915cf40eb8dec32dd5979f171c99f4328aba004024",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse/rep59",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "replicate": 59,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep59",
+          "config_sha256": "f382ff391c23dc03e4c30369f4a8418e52fa8249ba7bf8b6edf6495d04a5ca35",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse/rep60",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "replicate": 60,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep60",
+          "config_sha256": "c84acb3fa7fe2ade903ce97cabc1fd1262694d8e954430640729ab09632a2d6a",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse/rep61",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "replicate": 61,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep61",
+          "config_sha256": "82ba261d3c14a8f777ca9ac5f69dbee2da0e6c028fc31024122fa846c061d160",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse/rep62",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "replicate": 62,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep62",
+          "config_sha256": "1656ca6a923c5d553d8db225420f16791fbcdfa71076087fe1a1d27f08d51718",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse/rep63",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "replicate": 63,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep63",
+          "config_sha256": "0a2be6ad0ee108341cfafa1768ea812c019984441710285ec3c20dab3ca2ca69",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse/rep64",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "replicate": 64,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep64",
+          "config_sha256": "f7fc81c02c33e275953d068d9345040be4a5be0fcda697ce2a67aec771bc1efa",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse/rep65",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "replicate": 65,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep65",
+          "config_sha256": "a96e62ba2f8ebf01349777945e0e658988095142b82f5b9428e6559e3a2abdf8",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse/rep66",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "replicate": 66,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep66",
+          "config_sha256": "f786974a37a785d220db1e0ca87d748b01a3b03dec83aed9bf06cd0b44855330",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse/rep67",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "replicate": 67,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep67",
+          "config_sha256": "7b086f27a074b7ff29477e9a54655c8430cd80dd88b1c5c6f27ceb12037dfc58",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse/rep68",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "replicate": 68,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep68",
+          "config_sha256": "9656163221237b7d9bedcd490f718ed72afa9485931315d0c264841e45bd3af7",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse/rep69",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "replicate": 69,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep69",
+          "config_sha256": "c6f15944a1b0992415d102687b386512b97f49d53cffda0f2cdfbb29960721e6",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse/rep70",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "replicate": 70,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep70",
+          "config_sha256": "bda005422831d59f8edbcbafd1193c51d969de7c51c464e186d97530e37a4738",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse/rep71",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "replicate": 71,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep71",
+          "config_sha256": "7e8dbb1e5426b38e19ec0676be074298ca203fbc82cac468a66721ab787f8650",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse/rep72",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "replicate": 72,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep72",
+          "config_sha256": "01ac3832de5d99e67793f72cc80913c6436099d9f49c68c4e6c9f2f3b51cae64",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse/rep73",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "replicate": 73,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep73",
+          "config_sha256": "c64879fb1ca280b98fd1d36f301ac839b3bd0b887311851a24379a0c0da4f0a1",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse/rep74",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "replicate": 74,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep74",
+          "config_sha256": "66746d10abf448bb081acaef92a8794ecbd6523782d24fbf9b5809a6918bacfc",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse/rep75",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "replicate": 75,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep75",
+          "config_sha256": "ac83220d8bfc27fa369651416dbe62be5e6d8a87fb4dd08d28bdfb5b36b9bc3d",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse/rep76",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "replicate": 76,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep76",
+          "config_sha256": "8b209414081b9817d4c9278f59edef4d84d0ce898fbdecc55d75c3648496df54",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse/rep77",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "replicate": 77,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep77",
+          "config_sha256": "18c4da33953e48a51a487197333223c233360fb51a9beceaa081a6d3e82ac5ff",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse/rep78",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "replicate": 78,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep78",
+          "config_sha256": "77941b10722bfce44eccab12db3556b3ccb69b9f9a1f73083bef3b28e001be19",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse/rep79",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "replicate": 79,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep79",
+          "config_sha256": "771a487724b3d3d01b082fd319c5b87aeafeb10b3465ca295a347f651f2e6fd0",
           "same_as": null
         }
       ]
@@ -1028,7 +1949,7 @@
         {
           "version": "base",
           "dir": "seed0_rep0",
-          "config_sha256": "469dfc2fca6886d8e5de64752f1d786e32c874abd79b23b06bf297e0762783f8",
+          "config_sha256": "5a68068b07731fa5adda7cfec69bd09185fea52947fc617e5b0bdd6b80bc71fa",
           "same_as": null
         }
       ]
@@ -1051,7 +1972,7 @@
         {
           "version": "base",
           "dir": "seed0_rep1",
-          "config_sha256": "d44bacb68a272e321026c393afec4beba9f8642380a4ebfe81d83d85fa612771",
+          "config_sha256": "9d3e01cf6e1320e0fa7fcabb661f85a0c83b8b28572984e0bf624441ab74ad66",
           "same_as": null
         }
       ]
@@ -1074,7 +1995,7 @@
         {
           "version": "base",
           "dir": "seed0_rep2",
-          "config_sha256": "da830a9a308b1b2427b87359b264a8c00fbe0e4cfa0ad8c1aa236e5e861d5acc",
+          "config_sha256": "429e24eaa5290208c5f3dba8106eeb98d415ec847c5a7b882354e78468b1f819",
           "same_as": null
         }
       ]
@@ -1097,7 +2018,7 @@
         {
           "version": "base",
           "dir": "seed0_rep3",
-          "config_sha256": "cebba95c6880796706be8f7e7d7ebefd5270094b79ec2d0593f0e8b492f4bfc6",
+          "config_sha256": "e4a8d28ec75e02b90708bf25fd16589685620d21eb0890f55e545f3d20b77629",
           "same_as": null
         }
       ]
@@ -1120,7 +2041,7 @@
         {
           "version": "base",
           "dir": "seed0_rep4",
-          "config_sha256": "5b36c0cfefebcaf8cf2dd6f0caefd7ef7ffadbe247ef8309677e4b811fd746a8",
+          "config_sha256": "f51160456a611e530cf5645fd2e79985d7a1ff5a91608249aee856a2c7a0fb7d",
           "same_as": null
         }
       ]
@@ -1143,7 +2064,7 @@
         {
           "version": "base",
           "dir": "seed0_rep5",
-          "config_sha256": "31bbec0b196af5a9bd43f7f309936f2354ce4204d11bd901d44a801050d44717",
+          "config_sha256": "d2206b6f56a67bd71b0a053249e00f8a93d0c0e6d6bb23b931a666fb2a77f451",
           "same_as": null
         }
       ]
@@ -1166,7 +2087,7 @@
         {
           "version": "base",
           "dir": "seed0_rep6",
-          "config_sha256": "3ef3728e630d5064887e8061c651ce0f33541723d1508d5e2fcffbbb0b6b3065",
+          "config_sha256": "a2d8b7a90551c9cfc75dc7ffc1fe1f457935542e6cc632bcec476ceca342ac9c",
           "same_as": null
         }
       ]
@@ -1189,7 +2110,7 @@
         {
           "version": "base",
           "dir": "seed0_rep7",
-          "config_sha256": "f2b38453f4ee564880c3061bdecd1a30da9434700c5ef600ef24b7716b42b950",
+          "config_sha256": "094c207a7e522c2fb5d3372032738f26d98b4f97fa6a1816c60e0f76d0b8655f",
           "same_as": null
         }
       ]
@@ -1212,7 +2133,7 @@
         {
           "version": "base",
           "dir": "seed0_rep8",
-          "config_sha256": "ebee33bcf052c722df921bf74e1c2def87f1bf617e1e75d1da3e8ab5880d0f65",
+          "config_sha256": "b146af1f96b4494fa73954bf2df05aa12479ec6ba6a64acd96f16f2d8e7ca1ec",
           "same_as": null
         }
       ]
@@ -1235,7 +2156,7 @@
         {
           "version": "base",
           "dir": "seed0_rep9",
-          "config_sha256": "97c2f2c2946f1f408731e77ea25a6b3f60fc30515c9ac1dd5abfcd92216f7bad",
+          "config_sha256": "97a42c870322716732a1a4e0ba05ed9e2e72f54e64d6774e1a2cef11c28b1226",
           "same_as": null
         }
       ]
@@ -1258,7 +2179,7 @@
         {
           "version": "base",
           "dir": "seed0_rep10",
-          "config_sha256": "2082a8fce4661d648535f62b203ca4fb4cb03aa8a00120795fe079c8b8834103",
+          "config_sha256": "64f02728e68117a802e2e73e72a1b83c99e25b912a71b0d0f22f5465bb99fa26",
           "same_as": null
         }
       ]
@@ -1281,7 +2202,7 @@
         {
           "version": "base",
           "dir": "seed0_rep11",
-          "config_sha256": "c37f69869ec7a82d3b6720168807b4649a96d2ccc1adafee97b79a67a1417088",
+          "config_sha256": "d191f957c33baee23c259cd1302e556e7e6002b8b09ca68bb81c834df7961023",
           "same_as": null
         }
       ]
@@ -1304,7 +2225,7 @@
         {
           "version": "base",
           "dir": "seed0_rep12",
-          "config_sha256": "910f652c21e8cda320154986f12799f41e338ef2d73bd914d27b069ffd0f895c",
+          "config_sha256": "1a56f45e953be53e9e92cc83d79c09b152d890d05b3d8f263c2b6ab03f6a7779",
           "same_as": null
         }
       ]
@@ -1327,7 +2248,7 @@
         {
           "version": "base",
           "dir": "seed0_rep13",
-          "config_sha256": "9d72c328b250ed7fb47968375ca96ea416f947e0bfc1eb2227ae721cf2cfeb4d",
+          "config_sha256": "8c2489b2522d9a3d861b0de935149bdc7dae475e21b64e6d8cf0806c72164c44",
           "same_as": null
         }
       ]
@@ -1350,7 +2271,7 @@
         {
           "version": "base",
           "dir": "seed0_rep14",
-          "config_sha256": "72e6e1c7c5b4c02cdc0c796a84c95e0256483f50eb3c7b6e9fd2b8d00c15459b",
+          "config_sha256": "8c2d11958b458e052e3754d70bc102a75aef2e0dc58f33161a4fc9f54a0a5a86",
           "same_as": null
         }
       ]
@@ -1373,7 +2294,7 @@
         {
           "version": "base",
           "dir": "seed0_rep15",
-          "config_sha256": "1b5d35dbfbc5e05e0adb7c9eaf12cb005854ddb41a12f4ace6ad9bff2cf7872b",
+          "config_sha256": "360d65c3e897e819817a932ce5966129076aa94357ce3c6d255d0eb2623140a7",
           "same_as": null
         }
       ]
@@ -1396,7 +2317,7 @@
         {
           "version": "base",
           "dir": "seed0_rep16",
-          "config_sha256": "a8908e5b3d14aef99ea59a72085445480fe587e2f12da3825708b0558deb4140",
+          "config_sha256": "5769e243dd44c8bfc87b5a72b9328e4061bcb4f8a22266b726629675412d5e7d",
           "same_as": null
         }
       ]
@@ -1419,7 +2340,7 @@
         {
           "version": "base",
           "dir": "seed0_rep17",
-          "config_sha256": "08f58875f67973aedf6359b773b2aeb9509a251537e5938a9abc27dfe056f7e3",
+          "config_sha256": "e442b802bc79ce6871fad187c3b2238584b26c9dd8c0755fe2ff55dcdaa2db8d",
           "same_as": null
         }
       ]
@@ -1442,7 +2363,7 @@
         {
           "version": "base",
           "dir": "seed0_rep18",
-          "config_sha256": "3f12043f18f8fbe501974d1472aa7ad2981f5c25cd907fd23a7408419ea011a2",
+          "config_sha256": "3da1996f4908dbca2922808b9a5f0ebd931b6c54117df1cc87f09d1827ec77a6",
           "same_as": null
         }
       ]
@@ -1465,7 +2386,7 @@
         {
           "version": "base",
           "dir": "seed0_rep19",
-          "config_sha256": "efc60f653d11030adfc738900c66894c7f094280ecc7696cfdfb7fb9fa2291a5",
+          "config_sha256": "afe7d011ab79d8d4cd6068465e80ebef863557a5f4b9b5b387d51369686e83a6",
           "same_as": null
         }
       ]
@@ -1488,7 +2409,7 @@
         {
           "version": "base",
           "dir": "seed0_rep20",
-          "config_sha256": "346dd025ea3066a531e89825185fbeb74b18925f390eb909e9834bc13d2d707d",
+          "config_sha256": "019733198e47fb033b9afe4657bd544acba61d9a3f2cc175a42a27fccde2200b",
           "same_as": null
         }
       ]
@@ -1511,7 +2432,7 @@
         {
           "version": "base",
           "dir": "seed0_rep21",
-          "config_sha256": "31717e44fd735cf6e135dd319799fedd09402e421f04e8e141a72b2780c5f463",
+          "config_sha256": "22754a54019ae0d485628a24ffe8effdef72ecdb91126979a2e200aea4e2928e",
           "same_as": null
         }
       ]
@@ -1534,7 +2455,7 @@
         {
           "version": "base",
           "dir": "seed0_rep22",
-          "config_sha256": "168f8fbf496bc8a27e0346861b0d76d3a4a8d7e9fe1cc4517ff4b99632104307",
+          "config_sha256": "33a263b0458f998f5803ec3d3c66653d87d8a7f4e0d90e6b3a1f827952cffb11",
           "same_as": null
         }
       ]
@@ -1557,7 +2478,7 @@
         {
           "version": "base",
           "dir": "seed0_rep23",
-          "config_sha256": "8b088ccf302e8eba938df59a31c01a70f6eee78ef3429de421daaf2a59924e02",
+          "config_sha256": "be6fff02cfa7795920e4607c71313a82d57224378ac2aa3b388d3563b788188a",
           "same_as": null
         }
       ]
@@ -1580,7 +2501,7 @@
         {
           "version": "base",
           "dir": "seed0_rep24",
-          "config_sha256": "bdf73e510e314a9d21c8ce44f4fb340a21f4b95d7e597ed646d033292e67dae0",
+          "config_sha256": "610d141567054ab230afa04c877b36152634d965ae6a74d09b220866d3a30e79",
           "same_as": null
         }
       ]
@@ -1603,7 +2524,7 @@
         {
           "version": "base",
           "dir": "seed0_rep25",
-          "config_sha256": "6437cb55fceb9859fca07d0ec5c531389616f14160f856f78878fe69b9211537",
+          "config_sha256": "dc65c4347dc105bdcc6451df7d73ab15da6651e36195de58da127a53bf44d742",
           "same_as": null
         }
       ]
@@ -1626,7 +2547,7 @@
         {
           "version": "base",
           "dir": "seed0_rep26",
-          "config_sha256": "efdd6c0fd0b77a4fa63e259241d501fed231d17ba37a867836acf6abd6cc4f4d",
+          "config_sha256": "c726e2b3b6f213f6b170172bb7b89449070467a674938c3863a2fbc785c23ac0",
           "same_as": null
         }
       ]
@@ -1649,7 +2570,7 @@
         {
           "version": "base",
           "dir": "seed0_rep27",
-          "config_sha256": "5e89cb9f34715f4f53f7b4fff063be6793a89a81cdbd857928647f202f33aebc",
+          "config_sha256": "93ee5dfff6728e0d91d7837ebaf027440f2e67636562a41f67120855f7531413",
           "same_as": null
         }
       ]
@@ -1672,7 +2593,7 @@
         {
           "version": "base",
           "dir": "seed0_rep28",
-          "config_sha256": "54cab290180c1f5ccd02f4ba0c23c8b861395de413ebb6c01057f8db29fd0f07",
+          "config_sha256": "9af29564ec64705fb9b3b04ea04476e83e8430732899c7f35efcddf3fd413af1",
           "same_as": null
         }
       ]
@@ -1695,7 +2616,7 @@
         {
           "version": "base",
           "dir": "seed0_rep29",
-          "config_sha256": "2f9384ca4125daa0a3bed287fbd7256ae2e7b758baf8d3c14cebcf0d557b2d09",
+          "config_sha256": "77e1b804eb021e105df2415ad0d804191758bfafd0dc087cc9ddd1d61bf61f73",
           "same_as": null
         }
       ]
@@ -1718,7 +2639,7 @@
         {
           "version": "base",
           "dir": "seed0_rep30",
-          "config_sha256": "aed0287428ce4bbdb624714366488f15929d53923b457a3a42b00d6f699d91de",
+          "config_sha256": "88b50de6f1ea9cf76ed9a9a42613431692c091992de0bafc1bee235bea774e0a",
           "same_as": null
         }
       ]
@@ -1741,7 +2662,7 @@
         {
           "version": "base",
           "dir": "seed0_rep31",
-          "config_sha256": "d09cac1598fe390a7bf4d2f39b99364c8007e5fba9dbc69d55482439c5f1ae41",
+          "config_sha256": "5ecc42869e0524557edac87baf7750337cbdc55f2f6a08800fcab2155773cfff",
           "same_as": null
         }
       ]
@@ -1764,7 +2685,7 @@
         {
           "version": "base",
           "dir": "seed0_rep32",
-          "config_sha256": "c08502ea9b092f9cfc5890d1968cd695b0edb569379dd9afd2479595f3095d27",
+          "config_sha256": "08626872642f4215d2223e9be4ed3b9507c0b4f306b79d5535a5d5cdb2e9b127",
           "same_as": null
         }
       ]
@@ -1787,7 +2708,7 @@
         {
           "version": "base",
           "dir": "seed0_rep33",
-          "config_sha256": "85012b62b80c3eb259406efa945ffa700fb6131da2b77203194a2f090934913c",
+          "config_sha256": "905d27dd61c6b03d7428cf63bdc0d5cdaf8a652a106d56c1e43250f1c3bee5d7",
           "same_as": null
         }
       ]
@@ -1810,7 +2731,7 @@
         {
           "version": "base",
           "dir": "seed0_rep34",
-          "config_sha256": "48eb2d90c1bf66ee488c6c154bb5c2f478eebb4693da4c7d089813c3d58a65ea",
+          "config_sha256": "b873b70334477d9773164d5461d5e426e5e206c2e6bcd66f1909dbc11a5ec7b3",
           "same_as": null
         }
       ]
@@ -1833,7 +2754,7 @@
         {
           "version": "base",
           "dir": "seed0_rep35",
-          "config_sha256": "0922418d61035311c701e2ff5fc935a5abd30fa5ce576642c9904512701254fb",
+          "config_sha256": "46b8bca4fbad146ad03536c704a500da7fa47b6c48355698f9d01eea15ed2299",
           "same_as": null
         }
       ]
@@ -1856,7 +2777,7 @@
         {
           "version": "base",
           "dir": "seed0_rep36",
-          "config_sha256": "f817c1df7684a53a76b6747f2e3ceaf7fe92ca837ed85ec3497dbf27185d6043",
+          "config_sha256": "78a221c94d4732a588b557930d05dd0b2b96de76d294e89caa9ed75da59841b3",
           "same_as": null
         }
       ]
@@ -1879,7 +2800,7 @@
         {
           "version": "base",
           "dir": "seed0_rep37",
-          "config_sha256": "2a2ee5d73a9e15a6d6922985469b92afbf7125f6ace7a11720046d166f5b01a2",
+          "config_sha256": "cab2e9e758b08539c66ef35510a2f49b23f5c8add4084828443253141d5b9631",
           "same_as": null
         }
       ]
@@ -1902,7 +2823,7 @@
         {
           "version": "base",
           "dir": "seed0_rep38",
-          "config_sha256": "fa7b839168d7869893db357622f46cff568a307a94914d8507b493ac679fcbfa",
+          "config_sha256": "bf99c2e31335b86af902a762fc965ae83f6d148d311ba10729e2ccae8de8e49b",
           "same_as": null
         }
       ]
@@ -1925,7 +2846,927 @@
         {
           "version": "base",
           "dir": "seed0_rep39",
-          "config_sha256": "cafd997c32db91dfa0017183691cd007e73977e244a0289d5851125845d72e5d",
+          "config_sha256": "91f9fb3ae42991664990008b9cc6138418c9cc6750ccb023af88d0020be26037",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse/rep40",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "replicate": 40,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep40",
+          "config_sha256": "0c10ab322b87c94fda27f09e9e683f5cefa73ce46f252c32e0394de6b23fc679",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse/rep41",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "replicate": 41,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep41",
+          "config_sha256": "b046d0511371c111388e1b37b6cc8f93aa9be69b90fbe1101b7ed982a3514be4",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse/rep42",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "replicate": 42,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep42",
+          "config_sha256": "4ff33ae5cc90efa411d2cec53363e4d2856af5b361b41c044205d7f785217373",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse/rep43",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "replicate": 43,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep43",
+          "config_sha256": "0894e43494289071614cbbbba5d9ccfeaf56420461022c8b4b74e6950cee2da5",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse/rep44",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "replicate": 44,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep44",
+          "config_sha256": "7983445fbdf839137a35c44676b9d3491233eaee48d662f4209874a5967d523b",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse/rep45",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "replicate": 45,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep45",
+          "config_sha256": "1a1fcf52ff45e368dd45fbcef2bf56f5664fe5235bee6c1121319248ac59327d",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse/rep46",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "replicate": 46,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep46",
+          "config_sha256": "b13b24bdeddcbc70a09628fa7ecec52752d70d81e58401a9bdf517b22cb0a61a",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse/rep47",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "replicate": 47,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep47",
+          "config_sha256": "5fe45e6d15692c7fc994a71b53899b760f695c5046825ad17cad7930bbada73e",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse/rep48",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "replicate": 48,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep48",
+          "config_sha256": "d941c91154a03b3fe5ee6d92b8547086397e908f44f80d71d692c129e5146d54",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse/rep49",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "replicate": 49,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep49",
+          "config_sha256": "8dd6dfe8e2315eff8d12658a592dd198727eff4dd93be91a191d5b2e6d5a4065",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse/rep50",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "replicate": 50,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep50",
+          "config_sha256": "ce5447e51dc552f682158435cf89602785705d2b152c82a8860a85928dfffb9d",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse/rep51",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "replicate": 51,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep51",
+          "config_sha256": "cd70b779948f1281343095c3368f72bc22bc424ed1706b7ab2ae5f76962f0645",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse/rep52",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "replicate": 52,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep52",
+          "config_sha256": "42686cb1d0a3ee4add69802252d8a832a23bb0adc26b20b6655b46258fc1b389",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse/rep53",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "replicate": 53,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep53",
+          "config_sha256": "df4d9d4e2cb81f4b51df9ad58f4db3624d1f9a40b85f63e60154855a587e290c",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse/rep54",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "replicate": 54,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep54",
+          "config_sha256": "3253142217d2c702b44c514a14f118a498eff79124235d25e18979768710546c",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse/rep55",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "replicate": 55,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep55",
+          "config_sha256": "78cf5257b845939b9239a16bca9a35021ee216de86b879feb126bb922db3a622",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse/rep56",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "replicate": 56,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep56",
+          "config_sha256": "06180afeb7daff7146d9f108d273e54714c7409cc28bf4af07aaa75d2b703f64",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse/rep57",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "replicate": 57,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep57",
+          "config_sha256": "fe351a1f9ba58a406a90d2cab40eab3481e9cf8653177a8519810a05591ba6e9",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse/rep58",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "replicate": 58,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep58",
+          "config_sha256": "90a3bfb4a6df5f192f95054d981b5dc88636e3ec89beebab4453688987d4ba4f",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse/rep59",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "replicate": 59,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep59",
+          "config_sha256": "f0681e1359b607d75923b5e2d3c5342ec0240c4ffe07f53f3f9dfc00e558cb2a",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse/rep60",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "replicate": 60,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep60",
+          "config_sha256": "995ed1f02605dadd6e6723d720d2818640aa6b35c2abb6a3f38ca723b01b7907",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse/rep61",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "replicate": 61,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep61",
+          "config_sha256": "127aa8758b62120275128b0eaffda7b3b964eeb9f886fdae46ed79b852168f7c",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse/rep62",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "replicate": 62,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep62",
+          "config_sha256": "bf1ff1b453e5076c126467c782566bccfc4c55c349fb3e086839409ba19ac305",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse/rep63",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "replicate": 63,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep63",
+          "config_sha256": "1361ae09e4dc9a8ce3f1cdf906c5c1cc95a9727d9477196f988c9726170d4ac2",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse/rep64",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "replicate": 64,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep64",
+          "config_sha256": "5b78e58917615a3e604edbabc6507fbb34ae625d83a4d4c84268cf22520cd0d4",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse/rep65",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "replicate": 65,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep65",
+          "config_sha256": "afc7d6f6b43c77a949601320cd52e0552e0a89176293102f6b6dd5ce24d16025",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse/rep66",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "replicate": 66,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep66",
+          "config_sha256": "edc57c5f05132ddc82c6205512e1f3fe957be4b076203405d8376c6242a7f307",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse/rep67",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "replicate": 67,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep67",
+          "config_sha256": "fb6ac038fe3e316c5ff8e456e86e878be496c24658d28981b49a86787e6c4d7d",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse/rep68",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "replicate": 68,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep68",
+          "config_sha256": "0a9d6f361d7f334a0972380a5d610a6b2288ecc575bdce66235a267d98ccde6e",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse/rep69",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "replicate": 69,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep69",
+          "config_sha256": "59f6fd87f1d11dc0f11e75917ec0386a31ff172f5c1e2d5d06efebbc99e87cd1",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse/rep70",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "replicate": 70,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep70",
+          "config_sha256": "9e0230f9c072a00ac8c03a04020dc21f56439ce2e98015d59c7fb5115a25959e",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse/rep71",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "replicate": 71,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep71",
+          "config_sha256": "5ba6460fea1e2a8808e2db30f35e58d942344dcab0d1bfaa8f98276eba68d0aa",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse/rep72",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "replicate": 72,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep72",
+          "config_sha256": "f7b617aa827cb7cab79c744bb142412325435c61a1b6b50be529571a61c6105c",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse/rep73",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "replicate": 73,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep73",
+          "config_sha256": "6d926d82ae69c7c8d59d342626eca541dbe322419cee0dde0d81011b0f098c93",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse/rep74",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "replicate": 74,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep74",
+          "config_sha256": "9f8082dc092096c7a2b5ac4812de22ef81edfbb2fc11c64f69c409cc0e77a3c0",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse/rep75",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "replicate": 75,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep75",
+          "config_sha256": "baf6a8dd7fb2c11f191bedce0fd289886f9650b6f7dbc55b62cd4f3d37680c95",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse/rep76",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "replicate": 76,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep76",
+          "config_sha256": "5d301a9e3f8835ffb1a3a36fc010aed96a62a235b2d041d566448fff5fe5d859",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse/rep77",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "replicate": 77,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep77",
+          "config_sha256": "9f849cfea51231f69dbe88877d0cc08641cd02aeb6a79fc633ed06215c1ee5bc",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse/rep78",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "replicate": 78,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep78",
+          "config_sha256": "90b04ad8906027f623e53c1cc6f3e1ee5457bdfa567c19e451516ff25096f420",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse/rep79",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "replicate": 79,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": false
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesFalse",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep79",
+          "config_sha256": "2566094a1856b650e99a4258e7b33509482b12e23a439477a9e9835987253801",
           "same_as": null
         }
       ]
@@ -1948,7 +3789,7 @@
         {
           "version": "base",
           "dir": "seed0_rep0",
-          "config_sha256": "4d06d346a2b83e98f003d41a23478ef2d39ea485d381843fb4f3f0443e6ef895",
+          "config_sha256": "a4561ba9524783c09561719f73a92c1959fcf9540764c86b3305844cf46ffe9c",
           "same_as": null
         }
       ]
@@ -1971,7 +3812,7 @@
         {
           "version": "base",
           "dir": "seed0_rep1",
-          "config_sha256": "a98bb9002781b4192e7d7a877cf0c4ecc5375a6f0c5fc4ee292608d831ab22b0",
+          "config_sha256": "baf7fd4423dc8ecc912612ad1f7945c935f61e2e8b04fc46f0465024db52f1a6",
           "same_as": null
         }
       ]
@@ -1994,7 +3835,7 @@
         {
           "version": "base",
           "dir": "seed0_rep2",
-          "config_sha256": "2c7117d86291d971bd66ca7ab80c669afce96a9c74ddea3f80bcf23fe43968e0",
+          "config_sha256": "42491b382e5997ec197b7ac2ceb9c4933ab2ae80eb1a29ed3922e113b28c063d",
           "same_as": null
         }
       ]
@@ -2017,7 +3858,7 @@
         {
           "version": "base",
           "dir": "seed0_rep3",
-          "config_sha256": "9c8287a960e7c04d11dcef14c1fee63edddfe88fcead03840c48b1008c8d9725",
+          "config_sha256": "30e3759f3e65bef22c83355be34712e7787b809826cee852438f9f8692f68bb4",
           "same_as": null
         }
       ]
@@ -2040,7 +3881,7 @@
         {
           "version": "base",
           "dir": "seed0_rep4",
-          "config_sha256": "b7df5dbf4f4adf4fa6fea326e8a7e573d2ca514582c3a6ba0ea17dd3b67bc38f",
+          "config_sha256": "448f38d1b920d7d71c20e28e378c77f0e3afb3079e49794200900b8cb8587578",
           "same_as": null
         }
       ]
@@ -2063,7 +3904,7 @@
         {
           "version": "base",
           "dir": "seed0_rep5",
-          "config_sha256": "080217479bc0c68c68d4d70ccbe43bb599fcf36ef4262434a4df1d0ea8c9e4d8",
+          "config_sha256": "3bfcaaa329996fb31960cdea47b8b2c43cffe6c81d1682c2c624043a5e3f31e3",
           "same_as": null
         }
       ]
@@ -2086,7 +3927,7 @@
         {
           "version": "base",
           "dir": "seed0_rep6",
-          "config_sha256": "831a3e4ccf0d178ae158123fd984e24545719de1ed297946632f1ed08fdfb432",
+          "config_sha256": "a8403d1656852e34fa2da5f24e55ebe4a83dbf26ef351296688e0695e150e0f9",
           "same_as": null
         }
       ]
@@ -2109,7 +3950,7 @@
         {
           "version": "base",
           "dir": "seed0_rep7",
-          "config_sha256": "ec13c538cdc5505e267c717f582b216700c935c9bf4a1e54c5680bb2255356ed",
+          "config_sha256": "4f30363f51e21153ee09f29fa7bda1a047a9504bbcc227727f9a8fa0bd081db7",
           "same_as": null
         }
       ]
@@ -2132,7 +3973,7 @@
         {
           "version": "base",
           "dir": "seed0_rep8",
-          "config_sha256": "c9ac57da0e1d39cec6f75d068d2ebc23c55ae8efc0c69c83ca8d66466aa34706",
+          "config_sha256": "3714836eca5f48c9cf961ba2b845fa5a2d48753ebade929b235ef2127c085d1f",
           "same_as": null
         }
       ]
@@ -2155,7 +3996,7 @@
         {
           "version": "base",
           "dir": "seed0_rep9",
-          "config_sha256": "27e70b664dfe1e2ba006db9d09c0136860035c037ba209f56ad878d6ff49c1a5",
+          "config_sha256": "d78609eeaea007d08689128dc8188da535450143257464f485b162d1416576c9",
           "same_as": null
         }
       ]
@@ -2178,7 +4019,7 @@
         {
           "version": "base",
           "dir": "seed0_rep10",
-          "config_sha256": "2beeaf4d5aa8d47af49ef5b90e919a0166a999439b3ed4ed199279cb6ed6779d",
+          "config_sha256": "9af479e5a2eebfc066fad669f02f03255ef3dd4ed29c2a2bbd4eeaa5a2e06469",
           "same_as": null
         }
       ]
@@ -2201,7 +4042,7 @@
         {
           "version": "base",
           "dir": "seed0_rep11",
-          "config_sha256": "6783f71ccb4ca690cfcfc1df696c2d137277da69aac8ba2655c6d66df655a35b",
+          "config_sha256": "af5a2957fb14b6daac1ae6325f81e968d56a341f46ebb39629813fda8a82be5e",
           "same_as": null
         }
       ]
@@ -2224,7 +4065,7 @@
         {
           "version": "base",
           "dir": "seed0_rep12",
-          "config_sha256": "4df1f0b16456c95c70c639f592782ba53d1b771ec215d68346d362024ab17a4e",
+          "config_sha256": "301264c85e693ef6e28d9d495fe0748492471daaf6e7ebbbd1a3b913960ddb15",
           "same_as": null
         }
       ]
@@ -2247,7 +4088,7 @@
         {
           "version": "base",
           "dir": "seed0_rep13",
-          "config_sha256": "595422629d1b87aefdf4e377a585518aa0d8916fe97dbf83504adb59e908b15d",
+          "config_sha256": "349c74d655e8d6bb9cbdef66ecf70a17e1dbdd004f814fe1cb1ca0e35d093bfd",
           "same_as": null
         }
       ]
@@ -2270,7 +4111,7 @@
         {
           "version": "base",
           "dir": "seed0_rep14",
-          "config_sha256": "3f8ae6c787afdde759dc82c564dee81ba0c909822860ede9d7161cd8f0e6d15d",
+          "config_sha256": "c0e7a7d619eee79ca86b967b88ac8435ac3f9736ca0a51f533cdaed6543ca718",
           "same_as": null
         }
       ]
@@ -2293,7 +4134,7 @@
         {
           "version": "base",
           "dir": "seed0_rep15",
-          "config_sha256": "508883c1e431c82a905cf2e1b0a6755748b052ee899e236f744016d7b43d82f7",
+          "config_sha256": "a4a3af934e01a958201b1c8880b74db3c740e020738e846d34152dfd04055416",
           "same_as": null
         }
       ]
@@ -2316,7 +4157,7 @@
         {
           "version": "base",
           "dir": "seed0_rep16",
-          "config_sha256": "4f88642167873d8d8ede566f04230fa049aa4b358d1c0451d67567244b0da988",
+          "config_sha256": "1cb1628065ac89d94fb2d2de4643f85d1767e55bf3eb691dccc2a0f5e26c8aa6",
           "same_as": null
         }
       ]
@@ -2339,7 +4180,7 @@
         {
           "version": "base",
           "dir": "seed0_rep17",
-          "config_sha256": "1616387bfda0cedd4b046bfd5d89e456c990df5716666bd49f5fd4d34d980c8d",
+          "config_sha256": "cabbbaff2d6dca4ae33a78c2d7462139ed7950ed319d8b1aeedcd9e0b23f54e4",
           "same_as": null
         }
       ]
@@ -2362,7 +4203,7 @@
         {
           "version": "base",
           "dir": "seed0_rep18",
-          "config_sha256": "fca56d29d3e772a492d9f424f4a9e359e63ba421b09ae32d0c73e4c69f22a47a",
+          "config_sha256": "85a9f657b5861fc306124e07ee87b91b35802e6a701003138ff2a27c7afc8050",
           "same_as": null
         }
       ]
@@ -2385,7 +4226,7 @@
         {
           "version": "base",
           "dir": "seed0_rep19",
-          "config_sha256": "cb43c83373b7e770aaae1c0d6533e9ae01fa26c7b7b837896f45e12a2e081866",
+          "config_sha256": "f8f83d633353e40b329575bff3e39231cf6fe9d41427cd45454939e22528709a",
           "same_as": null
         }
       ]
@@ -2408,7 +4249,7 @@
         {
           "version": "base",
           "dir": "seed0_rep20",
-          "config_sha256": "45304ff01d358102c3ab98de3bb63b2aca345c8c823bf2b1d93f0ceec054f894",
+          "config_sha256": "6a3b31b842c677b8477ce83913bb0847ff95dd6e5d8e11608e88ab37c434727d",
           "same_as": null
         }
       ]
@@ -2431,7 +4272,7 @@
         {
           "version": "base",
           "dir": "seed0_rep21",
-          "config_sha256": "4925f7347013e7a88e318f5f668ab76629fc0f689c89ba6be7a13aebfb2e56ed",
+          "config_sha256": "021b17ca1e7d16963d092abe608a5bea2cd4844a580a6dd31a3f3d6f8394e5bc",
           "same_as": null
         }
       ]
@@ -2454,7 +4295,7 @@
         {
           "version": "base",
           "dir": "seed0_rep22",
-          "config_sha256": "ab0c39b1c108c093f773ddda839a9370795c75b9b509d2e682a8cde11a1ca5ae",
+          "config_sha256": "005c2fdbf758d7682db569d84a524f66a4527abb373510b144216bb8465fd0e0",
           "same_as": null
         }
       ]
@@ -2477,7 +4318,7 @@
         {
           "version": "base",
           "dir": "seed0_rep23",
-          "config_sha256": "500e246e7674b464995743095bf4532bdb50ec46b9c7d277ddbe59f21c1292e5",
+          "config_sha256": "1290841961a0e4bf824e1892248a3cdd9f5930fbf930de817f1232f7d5299d5c",
           "same_as": null
         }
       ]
@@ -2500,7 +4341,7 @@
         {
           "version": "base",
           "dir": "seed0_rep24",
-          "config_sha256": "0535604907e2b37aa7714235f6ef2507dea2b98115301e7703bf2e8e341522cd",
+          "config_sha256": "8bdce8391b60cde4661c06d8e7183ff0f352abc3391980ac825ef848814828bc",
           "same_as": null
         }
       ]
@@ -2523,7 +4364,7 @@
         {
           "version": "base",
           "dir": "seed0_rep25",
-          "config_sha256": "ca7110f20ee7804c72accadce4f7d13b3e78871b8c6c52ef5e8b40c686c50e13",
+          "config_sha256": "03f0c020ffd7b95bdaad2a73c71b346ef8015f2c650991f7fad0df4f4b162b5e",
           "same_as": null
         }
       ]
@@ -2546,7 +4387,7 @@
         {
           "version": "base",
           "dir": "seed0_rep26",
-          "config_sha256": "1fd10872ba59d5cc01d325b60a82acc445f3132a05339e121818f168c6379494",
+          "config_sha256": "644edfb934292cfdf689a0a944268e1d4139dfe1888231b5fa11c2454e200457",
           "same_as": null
         }
       ]
@@ -2569,7 +4410,7 @@
         {
           "version": "base",
           "dir": "seed0_rep27",
-          "config_sha256": "fca032569be8420f820521f582a33d6c6209fd287010fb03854f65069515c0ff",
+          "config_sha256": "4513578baae8808f5f0191f22926e65ff4b1cffab4a76218cba842e039da0172",
           "same_as": null
         }
       ]
@@ -2592,7 +4433,7 @@
         {
           "version": "base",
           "dir": "seed0_rep28",
-          "config_sha256": "5b41afc9740a05550af9958c328b0c05543972b0797cd05c67c50d267b38dfb8",
+          "config_sha256": "533d3e6f4c960d2523c906118b32d29d8aa0f1c281280dd5cefd76a7cb2dbc1e",
           "same_as": null
         }
       ]
@@ -2615,7 +4456,7 @@
         {
           "version": "base",
           "dir": "seed0_rep29",
-          "config_sha256": "988277f43e9c752a0a2972db9ec1010bed4492433ea45473ef885a4c3b6d857f",
+          "config_sha256": "ca3ffcd21211f7e1501d7c2a0fd1ecc468a9ad6730797472e6d76488aa5afb3d",
           "same_as": null
         }
       ]
@@ -2638,7 +4479,7 @@
         {
           "version": "base",
           "dir": "seed0_rep30",
-          "config_sha256": "a306d5f854fbccc83b39d6e86b68fa9a60a402ae2e143e8475d366152cf8aa8e",
+          "config_sha256": "7a3ca7c1e3292194f680abcbda0000c22df7e4fe77153f18733c59a58664cc67",
           "same_as": null
         }
       ]
@@ -2661,7 +4502,7 @@
         {
           "version": "base",
           "dir": "seed0_rep31",
-          "config_sha256": "92b315dbf9cab85d1ae2f40ff73e942963b472184d550f798617d6824df8b128",
+          "config_sha256": "1ce3060e9b2409e3b701954c52b93e158948b75d4fed01117f37c14998af27bb",
           "same_as": null
         }
       ]
@@ -2684,7 +4525,7 @@
         {
           "version": "base",
           "dir": "seed0_rep32",
-          "config_sha256": "74dbf4bd0ea812ff6d65707a8c7d1d8bfb4a6e58853b6aa3cbd7ae7c8125ba8c",
+          "config_sha256": "0ea6fce5a4708dd5e77540dfb00fb27c8a5fa3231ec9eb3b537c54aa836d2484",
           "same_as": null
         }
       ]
@@ -2707,7 +4548,7 @@
         {
           "version": "base",
           "dir": "seed0_rep33",
-          "config_sha256": "5bb4f6582b0d372fd8874aa9cde3af5ec1e6e5308289d67ab27f5d41af10d2d4",
+          "config_sha256": "eac721aee613c084444161147f8e4fbf586254908e2c6e43db551705b6740d59",
           "same_as": null
         }
       ]
@@ -2730,7 +4571,7 @@
         {
           "version": "base",
           "dir": "seed0_rep34",
-          "config_sha256": "6dd964dec40359f30ab917d4c628c40dfc0853d49669bc0563119b0740a3365b",
+          "config_sha256": "6a7587ca8bc333a46f7aefe13cadc39a354ead9f5497ac2eb215bad0dc8d28ad",
           "same_as": null
         }
       ]
@@ -2753,7 +4594,7 @@
         {
           "version": "base",
           "dir": "seed0_rep35",
-          "config_sha256": "dfd74887a7b1daf4c3737bb53b264d4bbd73490b06350e0663de93057178815d",
+          "config_sha256": "9eaef2b7928114c5bd395d849b30fb257d0cbc6e85d645cceffaa1cb5ff2339c",
           "same_as": null
         }
       ]
@@ -2776,7 +4617,7 @@
         {
           "version": "base",
           "dir": "seed0_rep36",
-          "config_sha256": "80333926129cf4d668b827ec12f3ad163c42779dc42060c3e3b078b969d04f1c",
+          "config_sha256": "5c41d2aed7e9d96863ccb71a23a0fca3027f333b922705464b940a0d3033186e",
           "same_as": null
         }
       ]
@@ -2799,7 +4640,7 @@
         {
           "version": "base",
           "dir": "seed0_rep37",
-          "config_sha256": "0e7b62cef712fa73130ece912ca3dc86f1d423cef65250ff576678e736fe5c64",
+          "config_sha256": "9951c2a30a66fe341a0c746d547c0f2ab9a7c99fe887bf935d5fde6730f7c8f9",
           "same_as": null
         }
       ]
@@ -2822,7 +4663,7 @@
         {
           "version": "base",
           "dir": "seed0_rep38",
-          "config_sha256": "a340d4425df6f5881df87c73d1e89e2cd84db797e361d83dee7153a6ff59f73c",
+          "config_sha256": "3fc633ca052ae0fe6331c7c673407ee990df85d3f8e1a3b98302d25047148476",
           "same_as": null
         }
       ]
@@ -2845,7 +4686,927 @@
         {
           "version": "base",
           "dir": "seed0_rep39",
-          "config_sha256": "55056b0797e30e1c650f1615a2c9ca3517deb12040d7c97af0c1f4ebfbfe1b6b",
+          "config_sha256": "05d41eacd0faa2a904f36da951b3600d064d16fc503bb0cd05dec7504c2de722",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue/rep40",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "replicate": 40,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep40",
+          "config_sha256": "26ecfd0a593e0794143fcb559b20dc2ca86bd171042c8512b05704f29665ff2a",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue/rep41",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "replicate": 41,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep41",
+          "config_sha256": "e48ce0b87f022062bacaac1bd013d3eb236e91cfdd1c2c6b5748fb6ed17655c2",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue/rep42",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "replicate": 42,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep42",
+          "config_sha256": "178dd3d7de3ef488d551837e6876758858f08debc99cde350c8f61fec2d1d201",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue/rep43",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "replicate": 43,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep43",
+          "config_sha256": "622a615a27add284581d4ce8a3f7cf775ee4376325abc7f889b869dc77c2e9c0",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue/rep44",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "replicate": 44,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep44",
+          "config_sha256": "2fc2e88f086c3c570e7b43c5fb1c4ba698ec869af1340ec08afa5c8467980c25",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue/rep45",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "replicate": 45,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep45",
+          "config_sha256": "dce87d866d0f5bbe99820d9d6d0207460a79cc4846caee499986dc965efba3e7",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue/rep46",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "replicate": 46,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep46",
+          "config_sha256": "d409eea5991143a8249d37aaa0de88e321619692137c6c76bd9f65a168aeab1c",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue/rep47",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "replicate": 47,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep47",
+          "config_sha256": "fd1f5d3c254ce8540b3a6787e67845eee56f9d977b829fa41ab57ef24139e8a2",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue/rep48",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "replicate": 48,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep48",
+          "config_sha256": "95553dbf7fd5378ea8f0b876ae05f0b34d6c29fc4158c906d833c324e3fa209f",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue/rep49",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "replicate": 49,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep49",
+          "config_sha256": "745e8095b85a707a4086a16aeff56707a4d53a776f0982a20de4d48f4b6b5294",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue/rep50",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "replicate": 50,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep50",
+          "config_sha256": "d9013e250e2235dad9d81321eb89cf51847f1c6370c7b0d6606ead101040dce2",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue/rep51",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "replicate": 51,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep51",
+          "config_sha256": "9f3dda069970c4a22ee64affd786c1a4597af09277fbb150edc574de2a87e3d4",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue/rep52",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "replicate": 52,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep52",
+          "config_sha256": "8aff97aa9548833069e67a7c32fac3db7dee994880a29057eb99f24ecab307d1",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue/rep53",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "replicate": 53,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep53",
+          "config_sha256": "f3337744f353b0f35e887165a0980157d754af59a9fcee5b392c5101fda80a8c",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue/rep54",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "replicate": 54,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep54",
+          "config_sha256": "53ed42a03f6d3bb434e8bd7d61474baebb28d89e5e2248434161b09b313ff107",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue/rep55",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "replicate": 55,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep55",
+          "config_sha256": "9392c93cfc89da6cb59927f74c053c94b5f03be5eebc94b58805066c2a852bdc",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue/rep56",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "replicate": 56,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep56",
+          "config_sha256": "09b6d7e03a497189d7403d00e001df625b4f6c43dc80b3a13c43b1f108ad07b0",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue/rep57",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "replicate": 57,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep57",
+          "config_sha256": "7baaad31234390bd6f1a97be44086532379bf1fc4b67637feb3c85809b4f1bd6",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue/rep58",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "replicate": 58,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep58",
+          "config_sha256": "e127e172cf786c221807f178f396b31f8f9e18a58b92412bc92208fea1d87900",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue/rep59",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "replicate": 59,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep59",
+          "config_sha256": "a041f1267a9aaac4cb4b1c053c9d84a6d102027db36169d3b4d9a35c2765a1ea",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue/rep60",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "replicate": 60,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep60",
+          "config_sha256": "3485c8be4b7b757a5344d72a1ef9c9dbf9acf6f0d4c96f2e64eca104f88f12f1",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue/rep61",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "replicate": 61,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep61",
+          "config_sha256": "4482ce84b0c08033c231621bc61bc6a2be7ec09c2ab62fad08dd2fc58cb71aa1",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue/rep62",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "replicate": 62,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep62",
+          "config_sha256": "e11fb52c132f18b4d04f662dd686ae74af8af2686f67498ebc69c2193f6bd62d",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue/rep63",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "replicate": 63,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep63",
+          "config_sha256": "88a3abde528fdd6efe79cad8bf893ed9f2edd9eb57dee6658448e073a9c2c46b",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue/rep64",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "replicate": 64,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep64",
+          "config_sha256": "6192a7ec89d4a4673cf4812aec86c8ee2883bd2610fa55cbce9b85c493ebd334",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue/rep65",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "replicate": 65,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep65",
+          "config_sha256": "581a129f7f028f6e884ddae46cdf89d5ed0bea6c7e475478e798cf242518e908",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue/rep66",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "replicate": 66,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep66",
+          "config_sha256": "21b6801f680cf1c7e28a4dcbd19ada1efc63554eed1ec2b9207463c46000e0fb",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue/rep67",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "replicate": 67,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep67",
+          "config_sha256": "9d24d9f66edf4afff2dc8d08cc31ddf84504fa04497a06c15d84fd80f84f402f",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue/rep68",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "replicate": 68,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep68",
+          "config_sha256": "b2833b9691fe6c61d9aa1c5e0ff854273a60006c768c75a9e89ff9e5ceb4042c",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue/rep69",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "replicate": 69,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep69",
+          "config_sha256": "4ae1aaf8420346bd699c75aca2a3f61bac5c5dc105408be2df6954f029ad8f46",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue/rep70",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "replicate": 70,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep70",
+          "config_sha256": "2ca9685d318cbfef23b0457a15f2fb920f5be21ebe798dce5eb93b18422c0549",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue/rep71",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "replicate": 71,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep71",
+          "config_sha256": "178c10bea7d8b2889bda1c16c2dfa636247ae17bc9673a0f04e63a6503bc09eb",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue/rep72",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "replicate": 72,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep72",
+          "config_sha256": "aa61f2cd5863e9225a17d094e0f4e80800b63b2876d4c8af377f8f6ee09ad90c",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue/rep73",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "replicate": 73,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep73",
+          "config_sha256": "36eae72fc00f2b3a1c164114992cf1e968c72717b0b9ca06158f72b4eaca87c1",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue/rep74",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "replicate": 74,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep74",
+          "config_sha256": "cf45f859397ede2bf0e9fb1e4a400d06c5d4240e9c1db52b4cc3f4399a78f0cd",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue/rep75",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "replicate": 75,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep75",
+          "config_sha256": "fcfb1fcdf6a8a69fb638f44f5c3a02fe11212940fe61f74aa73f7e8796d72ce0",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue/rep76",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "replicate": 76,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep76",
+          "config_sha256": "98634a12dcff109de088083df4beaf423feb6ea530ff553313777a3c10dc253f",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue/rep77",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "replicate": 77,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep77",
+          "config_sha256": "37568f338d579e8a7001cc7346cdcea6d388828c7d06e633d51c230714f48eae",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue/rep78",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "replicate": 78,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep78",
+          "config_sha256": "2cc13f77258466620e94617f15e5aaafa3858d3c2f1a14b3a3d329fd8d6c66e1",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue/rep79",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "replicate": 79,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": true,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysTrue__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep79",
+          "config_sha256": "3fe991dd49df6d354fe4c67d48d6fd344a23d4a880a8ff4ad6457f317f3a44c3",
           "same_as": null
         }
       ]
@@ -2868,7 +5629,7 @@
         {
           "version": "base",
           "dir": "seed0_rep0",
-          "config_sha256": "29a4a5f04efebc973a4e8e5695670facb60e7715dbc26ab4ae903d2dbfb13546",
+          "config_sha256": "bce0b4502d2b7cbb78950113a8acd054976c9a5a0fb5a43ce42797020f48441d",
           "same_as": null
         }
       ]
@@ -2891,7 +5652,7 @@
         {
           "version": "base",
           "dir": "seed0_rep1",
-          "config_sha256": "c699c05b06e9842eb5875c8d793dfcaef3b2572576fa08e7705afcf9fb211e2e",
+          "config_sha256": "13120336c1c5dc484ab845e7521eb5ae26f26a6074f133d034a9fd8ade693616",
           "same_as": null
         }
       ]
@@ -2914,7 +5675,7 @@
         {
           "version": "base",
           "dir": "seed0_rep2",
-          "config_sha256": "39001ebeb1c5c4e948a6cb0546c2e69511749694e22a2f46088fbb31fe698366",
+          "config_sha256": "b017de00c2c80413736c9ac16521770c7b43651216ca411ad6a9daccdc27b39e",
           "same_as": null
         }
       ]
@@ -2937,7 +5698,7 @@
         {
           "version": "base",
           "dir": "seed0_rep3",
-          "config_sha256": "48e01a31cb7e4c6c1320191ffde675d3878e5c13e7019b31c812d6fd7dcad7c5",
+          "config_sha256": "9c6fc62382aee69954e9e7b7e4f64d7c076561a0931ec2a42357b71d2c839c15",
           "same_as": null
         }
       ]
@@ -2960,7 +5721,7 @@
         {
           "version": "base",
           "dir": "seed0_rep4",
-          "config_sha256": "e879c18ff4a7c3d119b18c7e3373483b238d17c6a7b9b4c0a0302459fd4e1559",
+          "config_sha256": "f259e40bf745881b47b5f1403c0316fdadce0ea68b9887cb8779856a71eae787",
           "same_as": null
         }
       ]
@@ -2983,7 +5744,7 @@
         {
           "version": "base",
           "dir": "seed0_rep5",
-          "config_sha256": "bf5b2cc3b4e2ad3ca7f4d024ad49733df3402d469c2ba46d64c3b54ef13f5aba",
+          "config_sha256": "796c72dd33b668bb846c7f8fc752e55c623efb811c47ffc5fc7ec08a23db4c48",
           "same_as": null
         }
       ]
@@ -3006,7 +5767,7 @@
         {
           "version": "base",
           "dir": "seed0_rep6",
-          "config_sha256": "a671c638703c33eedf78d3a50ea19d22a9483d8cf389270757a3e8eced49e919",
+          "config_sha256": "4b6eda267bf850b7ee36cbdecb28152ab1516580cf8b72c6b168cf00ae48d838",
           "same_as": null
         }
       ]
@@ -3029,7 +5790,7 @@
         {
           "version": "base",
           "dir": "seed0_rep7",
-          "config_sha256": "90ca5b002b2bf53116f499ab36401ee2c8984e03582ecc32b2875d2b6cec1b8b",
+          "config_sha256": "c5cd93aad1a83190f65da61bdf854e95ee396d4c35d0cb479919a355896abfd2",
           "same_as": null
         }
       ]
@@ -3052,7 +5813,7 @@
         {
           "version": "base",
           "dir": "seed0_rep8",
-          "config_sha256": "f371ebc90c31f271dab3d679a25070218839cbd3e5865c369c039847b80f93f4",
+          "config_sha256": "26b70156646661b8ad496ca2beb91289fd90693b38aa57d333a5eba80efde938",
           "same_as": null
         }
       ]
@@ -3075,7 +5836,7 @@
         {
           "version": "base",
           "dir": "seed0_rep9",
-          "config_sha256": "5fd3bc1365cdfb2f447be0689a11cf0e5e0dce0ac7e8b2a29a76bd7b48d54319",
+          "config_sha256": "4e430461132927aed9f28bf836f6a886253dfba25b24084a7aec2e9d763dc987",
           "same_as": null
         }
       ]
@@ -3098,7 +5859,7 @@
         {
           "version": "base",
           "dir": "seed0_rep10",
-          "config_sha256": "37c5d1089726027619ce50135f4ddcede637fa26f8a31c474a939dfd7152875a",
+          "config_sha256": "30966fb460d0c00004e211ab032fa7ce8e16d857c2264ae46a263aff321bbc16",
           "same_as": null
         }
       ]
@@ -3121,7 +5882,7 @@
         {
           "version": "base",
           "dir": "seed0_rep11",
-          "config_sha256": "8dd0525b5c84b21303c722505749248cf2e77ca02f8801cc69e29dd6ae846873",
+          "config_sha256": "9a7514783057fb704c83110e758f48acd7a46514bce1628f2c5d4f895be046ee",
           "same_as": null
         }
       ]
@@ -3144,7 +5905,7 @@
         {
           "version": "base",
           "dir": "seed0_rep12",
-          "config_sha256": "26776e099a40d9f61c68fc2e1846f4b1903d7a3a2f9b3814e5c8d4004b499c54",
+          "config_sha256": "56bff4952b26c6e0a4ed37968d59e73b5bd69e6d3ac8159cffc4985bf8317856",
           "same_as": null
         }
       ]
@@ -3167,7 +5928,7 @@
         {
           "version": "base",
           "dir": "seed0_rep13",
-          "config_sha256": "2afdc92a308a9abc25161deac5eecfc4b93b89e5dea95c9ef3c144d304ddcb35",
+          "config_sha256": "3d06a12211ca096447e36ab3d7cfdb12bcad50111183924556c17097e067b23d",
           "same_as": null
         }
       ]
@@ -3190,7 +5951,7 @@
         {
           "version": "base",
           "dir": "seed0_rep14",
-          "config_sha256": "3e2a18bc7f70367bbf40149392877c3b70913e551bd4cb862f99074349746232",
+          "config_sha256": "70b1a7f076b2dd7301e1d22af6cc457f010e4cb018a0ea55695f3a47fbcfe2c8",
           "same_as": null
         }
       ]
@@ -3213,7 +5974,7 @@
         {
           "version": "base",
           "dir": "seed0_rep15",
-          "config_sha256": "63216c6a1a46f962fbf60814d6465877785c040ccbd5b13f6adc34f776c2a78d",
+          "config_sha256": "f2a371f59b59e74fdea3695a1b86cc161ab61fe6d071be704c0b54106eac4a21",
           "same_as": null
         }
       ]
@@ -3236,7 +5997,7 @@
         {
           "version": "base",
           "dir": "seed0_rep16",
-          "config_sha256": "87006f2fd457fe9ef0adf7936915394cbf1510edff7fa3dfe63fcc4f82368c1a",
+          "config_sha256": "895717864bca62a5ebb016496ad31d0389917fe73cfa25cbee83f4ddbd3a2c5c",
           "same_as": null
         }
       ]
@@ -3259,7 +6020,7 @@
         {
           "version": "base",
           "dir": "seed0_rep17",
-          "config_sha256": "08814d0d618920eaab674799f1d1da55b1fcc6b40fb15151fab93ce0aa7ab9e9",
+          "config_sha256": "64f9a69e98dc8a9aefd97e85a4f8e62b7bfaf049aa0bace716408bee1e01e399",
           "same_as": null
         }
       ]
@@ -3282,7 +6043,7 @@
         {
           "version": "base",
           "dir": "seed0_rep18",
-          "config_sha256": "d3863b7b8cc280dadd630067626f3733197d11701e024ce39a3d9550492fb21d",
+          "config_sha256": "a0011a04b95d5658d942db88973e1b337d3471865366a8de17c20eb2f09cfd16",
           "same_as": null
         }
       ]
@@ -3305,7 +6066,7 @@
         {
           "version": "base",
           "dir": "seed0_rep19",
-          "config_sha256": "fb8f7611082939e175e414b4fbf4412c306dba4fe6e33d3fb07f217ab4408917",
+          "config_sha256": "7cfdfcf7fde81a9cc2d62321e3b43c96293f99f90014c9da057dcfd08dbc7094",
           "same_as": null
         }
       ]
@@ -3328,7 +6089,7 @@
         {
           "version": "base",
           "dir": "seed0_rep20",
-          "config_sha256": "4f6d6fcf74a917578ed984ba26013194b9074be1e01c46ab94fb3276e47c92cf",
+          "config_sha256": "b76601e72bbba63d4c93a995ff5875b33c6b610e427f4c5b131dc76b6c24556b",
           "same_as": null
         }
       ]
@@ -3351,7 +6112,7 @@
         {
           "version": "base",
           "dir": "seed0_rep21",
-          "config_sha256": "84c8c385db57a944e53dbe16255776e9aa2469a455e7326b61104a254fd4c63b",
+          "config_sha256": "600d8f981b2abb86a0bed578b743024ad9b6324560bb553a24ee296812a63b1f",
           "same_as": null
         }
       ]
@@ -3374,7 +6135,7 @@
         {
           "version": "base",
           "dir": "seed0_rep22",
-          "config_sha256": "e9bc504023b6daab5356a261a65f9fb6d3a2cafc0f9e3c2f5025627d176ce29e",
+          "config_sha256": "85afd6a9f3f78bec96eaa3c0e802e20371f02a2632333c370309a258ac41fa6d",
           "same_as": null
         }
       ]
@@ -3397,7 +6158,7 @@
         {
           "version": "base",
           "dir": "seed0_rep23",
-          "config_sha256": "879a2de1d177cdebec951affcec80245ad5c58394fa639bf5727c701b9b731aa",
+          "config_sha256": "9ae54da3a18b8042b581e10ec3c13dd35bd317e59f1b456b970df11a84b0a251",
           "same_as": null
         }
       ]
@@ -3420,7 +6181,7 @@
         {
           "version": "base",
           "dir": "seed0_rep24",
-          "config_sha256": "338002c6ed85f9a930ff9e8005da26d5faf5d8ba197267d56373f4165a5b5211",
+          "config_sha256": "993a5392ddbffda2996e27c6608157e7231a190b8d361dce532f871e11a50bfd",
           "same_as": null
         }
       ]
@@ -3443,7 +6204,7 @@
         {
           "version": "base",
           "dir": "seed0_rep25",
-          "config_sha256": "7a4450f287ed74a0fb986113fc15264380d1c9aec70977ed0c1eaed83096335f",
+          "config_sha256": "6cadde94ebc6e5f69244d2b50ba628534c13e698ec8fd79c2269817f291f337c",
           "same_as": null
         }
       ]
@@ -3466,7 +6227,7 @@
         {
           "version": "base",
           "dir": "seed0_rep26",
-          "config_sha256": "5a09fea4e9c9b26170d502844622f467572284eabac73ff3563a3938c0c9c03e",
+          "config_sha256": "b6d5f150b1c7a93722721e35450049b92af5f5d23eac7efe8ec211100f571af3",
           "same_as": null
         }
       ]
@@ -3489,7 +6250,7 @@
         {
           "version": "base",
           "dir": "seed0_rep27",
-          "config_sha256": "4b8237eb1050f1bd4c12a4be2ff7ff960770e54525e4c6f410dfe9c060c35067",
+          "config_sha256": "e6a7c35e448e90c091f21cedc9c370e02c9764408933744389e0d0cb9f2b76aa",
           "same_as": null
         }
       ]
@@ -3512,7 +6273,7 @@
         {
           "version": "base",
           "dir": "seed0_rep28",
-          "config_sha256": "9d6395cb79c01dd8ba69b005664a7acc38fc37001d704a0d19e65cf2ecb9852f",
+          "config_sha256": "9a6c6d52925d6a0d4f6fc0ed2d66e25e2b90f85125e000f51de21dfb49d7c354",
           "same_as": null
         }
       ]
@@ -3535,7 +6296,7 @@
         {
           "version": "base",
           "dir": "seed0_rep29",
-          "config_sha256": "9c2365d19c0f7dd408d640ac20c884a51dbb313e46efcd37f408254c33a2ce2d",
+          "config_sha256": "2e588724b332909edf59e959f87b41bff22cb065ec941116ea49d9cd9cbeddf7",
           "same_as": null
         }
       ]
@@ -3558,7 +6319,7 @@
         {
           "version": "base",
           "dir": "seed0_rep30",
-          "config_sha256": "8b78c765d2800d143e812ef85b4d6250e1269f8794ad63b848bee29a0e1146ee",
+          "config_sha256": "16a78d52b71ee77496e06f461c077c3042889542ef814674708766771d9ca5ae",
           "same_as": null
         }
       ]
@@ -3581,7 +6342,7 @@
         {
           "version": "base",
           "dir": "seed0_rep31",
-          "config_sha256": "d57fe86b71976809cdf2e2f53f408b7c84201e02db29569a2eaffba5ac8d73fe",
+          "config_sha256": "4525a4211b7b4657e16be1607fa3b59e2fe9a658e2dfc6390b1a16211341cd84",
           "same_as": null
         }
       ]
@@ -3604,7 +6365,7 @@
         {
           "version": "base",
           "dir": "seed0_rep32",
-          "config_sha256": "92e60c46a81366e822a63562bdc75c85ab46fe1873a1816e38c4bfbfd265a415",
+          "config_sha256": "6e4062856b714f682e98e931dd10b1d01130f6cf6ab2ba98e0ed386a32f0fca3",
           "same_as": null
         }
       ]
@@ -3627,7 +6388,7 @@
         {
           "version": "base",
           "dir": "seed0_rep33",
-          "config_sha256": "8dbe0cf62b0891f1239c2d6e5a4894376795c5dae2d8536397f4b8d3c45feec6",
+          "config_sha256": "36b4ae20b01fdade4dcf0e8e2683e61b795fd5ebaa0c1e4893ed9392ddf201e8",
           "same_as": null
         }
       ]
@@ -3650,7 +6411,7 @@
         {
           "version": "base",
           "dir": "seed0_rep34",
-          "config_sha256": "898a406cd967474f1bcf402f9aff283b637d0f3ae5d94416ece46da82102c041",
+          "config_sha256": "5b30b9774a424e00ef388649980a22cf726bcf757d1986b62ccff08bfbbbaa16",
           "same_as": null
         }
       ]
@@ -3673,7 +6434,7 @@
         {
           "version": "base",
           "dir": "seed0_rep35",
-          "config_sha256": "b70b5c6a80579bfcd4f0066462caa0aa83b637e2cb4a47d91b8fd26376c08999",
+          "config_sha256": "61b01a190e3864a6f3a519b4e32a2856d903fe2d5cf6b1353ff99b38fd459a88",
           "same_as": null
         }
       ]
@@ -3696,7 +6457,7 @@
         {
           "version": "base",
           "dir": "seed0_rep36",
-          "config_sha256": "56e40da37e673abcdef928d58dc126a5010a56b982b9d31b91826691d58d9e75",
+          "config_sha256": "4c20d92b6c05f7790b7219a8bba45cc0f7fcfb6c5a8dde728d9a96ba8f02cefa",
           "same_as": null
         }
       ]
@@ -3719,7 +6480,7 @@
         {
           "version": "base",
           "dir": "seed0_rep37",
-          "config_sha256": "a3ea202baf1760e86cf9e67e88120de152ddb3181c8d56410a9a833b2de4acd6",
+          "config_sha256": "988f7181e0dd620304e647e15508c3e610df4366afef0b29acc0928c8a36df6f",
           "same_as": null
         }
       ]
@@ -3742,7 +6503,7 @@
         {
           "version": "base",
           "dir": "seed0_rep38",
-          "config_sha256": "e72424bb17adee2416311b5bafaf107383bd32b8251498b3c8cc9362828aeb9a",
+          "config_sha256": "14af7b660ef079ae77c1180b0d8ab38edef5702e9d6014aeb61021620453873e",
           "same_as": null
         }
       ]
@@ -3765,16 +6526,936 @@
         {
           "version": "base",
           "dir": "seed0_rep39",
-          "config_sha256": "f9c2761f2cc8300069665091cd215ed5fd07431d1b0b97bec344757ef0aacbe5",
+          "config_sha256": "e6f3bc12f554e94908526d9eafbd109a5d1247d345cb469e378d9d1a43b30cf9",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue/rep40",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "replicate": 40,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep40",
+          "config_sha256": "b218adae474039d48247014b310f6001fb8bddaf3175b83868ee1631f53c31f9",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue/rep41",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "replicate": 41,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep41",
+          "config_sha256": "48277b0d1f4076545c20b0c779efa94c8c9520694a69b173916b19e00ee6c5e6",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue/rep42",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "replicate": 42,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep42",
+          "config_sha256": "a532a3e43d6af5b86e2e45afcadfe500139e53043d90d89af41013a0ee8f9db5",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue/rep43",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "replicate": 43,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep43",
+          "config_sha256": "2a75561e4a07b67efb63df4acaa513493fd4de9cb23c3c1985874c08dea7672f",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue/rep44",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "replicate": 44,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep44",
+          "config_sha256": "e06a3900adc24fcb236e84cb92bc6b47a3b9612427e9395072df40b518e867bf",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue/rep45",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "replicate": 45,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep45",
+          "config_sha256": "366c26ae4ac2a41c88b98318279bc7a5519a1b8f4c1a8fc8dbfed6ff25bc0e88",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue/rep46",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "replicate": 46,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep46",
+          "config_sha256": "d24d0a7aff06b11c9e308a00d92b45772801c2687a1484b6a400054c19003e07",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue/rep47",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "replicate": 47,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep47",
+          "config_sha256": "1bafebfbd7c08c98732f8dddd047c8ac0a8483738f5f93998958ac0918d09b03",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue/rep48",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "replicate": 48,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep48",
+          "config_sha256": "ce85ecbb7c3596b937940d54873b876708b36ef561b9307c374f522544e4f83f",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue/rep49",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "replicate": 49,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep49",
+          "config_sha256": "bf0ffe07c9effb9947895d2613e2a26e0798514de68a97f4be4286cbbf52b8ed",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue/rep50",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "replicate": 50,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep50",
+          "config_sha256": "646d97899101f218abd36fc33e75cd442964802b158b2766de3883754d1b5c06",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue/rep51",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "replicate": 51,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep51",
+          "config_sha256": "2b26faf14d762d1c34ed80397e931950a2d69ddc85cb9194601b8cfa86eb3430",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue/rep52",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "replicate": 52,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep52",
+          "config_sha256": "1ca33be6b9c3aa31b849240912c8096c871dac6e5bf62501ecad0691e871454d",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue/rep53",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "replicate": 53,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep53",
+          "config_sha256": "c8fb67185cfb7ea190e1e140606500b53de32a43e67882a0cc737522616f37ad",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue/rep54",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "replicate": 54,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep54",
+          "config_sha256": "6fc5f8cb9a8c4b2e21e909977c3b14f9baecd9fb275c871fd94229c48d1c6798",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue/rep55",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "replicate": 55,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep55",
+          "config_sha256": "b9261007f6ae00762d0dce03594b0d3512b943819afa9e9fc76318c4d7766736",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue/rep56",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "replicate": 56,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep56",
+          "config_sha256": "87dacf1c2a2fefdc8d4a17a3ae38d7c215a8d627db8fe27b008e2559707639c7",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue/rep57",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "replicate": 57,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep57",
+          "config_sha256": "6433f6210a75d7101725ba27d79dcb851145dd483e3c0b91899e1b910d6050a3",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue/rep58",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "replicate": 58,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep58",
+          "config_sha256": "78e8bf9895d02ebc73b84e0835e9325267abde26607b9bb4769d8ca77547e784",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue/rep59",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "replicate": 59,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep59",
+          "config_sha256": "7d77369f0f6f45b29221de6e77431521793d73b93d43f9595b70aa706661daa7",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue/rep60",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "replicate": 60,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep60",
+          "config_sha256": "de2aa0b462fecbd55dde23c4b36102220d34c66037842af7c6f787b5a8318e52",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue/rep61",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "replicate": 61,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep61",
+          "config_sha256": "3a2e4de1ad6221137dc84e3c7809eb8633dc6a966dd9d340c5dd665bc9f12395",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue/rep62",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "replicate": 62,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep62",
+          "config_sha256": "c71f712db297a062d2afc6422ff6fffa7dd670377174edb77ae896779c3b5caa",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue/rep63",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "replicate": 63,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep63",
+          "config_sha256": "780a93e6fe086ccdcf874710ca0f33000eeef1a6b605fedb21019d25754809c9",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue/rep64",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "replicate": 64,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep64",
+          "config_sha256": "afaaa3043f4b530e6605ac91fc31b20ea057da13d0f56b74ca62c083c589bba4",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue/rep65",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "replicate": 65,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep65",
+          "config_sha256": "07f1be0017fe04d3997c297c74e2a8b09876ae050d109b2331a7b6608dd18d98",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue/rep66",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "replicate": 66,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep66",
+          "config_sha256": "7bd19fbd75a15a8d79c0323390a5b2c0f0796fcff835beab3794bf22b267d411",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue/rep67",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "replicate": 67,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep67",
+          "config_sha256": "456d8777199e48fd577ce90f4d62dfe8a0134987fa80cfa82d89e37fc6b8cf1d",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue/rep68",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "replicate": 68,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep68",
+          "config_sha256": "dd27c7bad982e0164603d0f1f2ae23c88d4303b569af583977f29ee41a82f0a3",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue/rep69",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "replicate": 69,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep69",
+          "config_sha256": "c092e75bbf1f5e47b7b1c809b35960b9e462bc9755364338f51d1b276aa97a06",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue/rep70",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "replicate": 70,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep70",
+          "config_sha256": "bdac330ad6cd6bc180a9dee4213790ec43628ada04acd6882bbac39ea1e5b786",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue/rep71",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "replicate": 71,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep71",
+          "config_sha256": "4aa95f18761a53d1d7fd3223894f499d3e9f4ae0014347405a56c2a0a12ec122",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue/rep72",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "replicate": 72,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep72",
+          "config_sha256": "f98eb2f0de005c59a8d205e6a31de7744e122392e0937ff35a4098aaf32d94a6",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue/rep73",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "replicate": 73,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep73",
+          "config_sha256": "7203bbc4070dc4f4b374360766ff291b25b01fe9cac81f8ebceb81484972b2c2",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue/rep74",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "replicate": 74,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep74",
+          "config_sha256": "bbeccbe53353ac587fd6866d47b854d901c9058716a11a42ac7c6eaaedfcb8e7",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue/rep75",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "replicate": 75,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep75",
+          "config_sha256": "e2b3264afab8c8584e5f3de35e00dde35fe263a88496f6d219e7418b72cfba72",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue/rep76",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "replicate": 76,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep76",
+          "config_sha256": "a74f9a8d99831b1c48afb38098a6c62350db0f327e8c19a297a9b342db0aa1c8",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue/rep77",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "replicate": 77,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep77",
+          "config_sha256": "66e0fe8168aa131b570492efcb0179cfb98721d17bd889f70f0b16eb3ea0649d",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue/rep78",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "replicate": 78,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep78",
+          "config_sha256": "7f4de7abe4d831af2e17aa34aa00f64ea037525b6be28439f7d26b6605461b58",
+          "same_as": null
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue/rep79",
+      "cell": "qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "replicate": 79,
+      "attrs": {
+        "model": "qwen3-8b",
+        "family": "qwen3",
+        "parameters": 8190735360,
+        "protocol": "fully_connected",
+        "hints": "split",
+        "decoys": false,
+        "use_notes": true
+      },
+      "folder": "runs/hints2_8b_share/qwen3-8b__fully_connected__hintssplit__decoysFalse__use_notesTrue",
+      "runs": [
+        {
+          "version": "base",
+          "dir": "seed0_rep79",
+          "config_sha256": "85b8aa17c87d65924c08da2b6a8877fb625ef41f070d350f56165e1d4d84a738",
           "same_as": null
         }
       ]
     }
   ],
-  "created_at": "2026-11-05T22:50:34",
+  "created_at": "2026-11-07T11:31:50",
   "environment": {
     "git": {
-      "commit": "d01c77ae76ae478f0cbbd14eff94e9d20f6c1faf",
+      "commit": "bd6079268d18228c67f48648236d1e1fffa664d9",
       "dirty": false
     },
     "python": "3.11.18",

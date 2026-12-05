@@ -1,0 +1,110 @@
+{
+  "ended_by": "all_solved",
+  "steps": 2,
+  "task": {
+    "initial": [
+      "bird",
+      "fish",
+      "human",
+      "land",
+      "mountain range",
+      "sea",
+      "sun",
+      "surfer",
+      "sword"
+    ],
+    "max_steps": 4,
+    "target": "current",
+    "intermediate": [
+      "cold"
+    ],
+    "distractors": [
+      "bird",
+      "fish",
+      "land",
+      "sun",
+      "surfer",
+      "sword"
+    ],
+    "path": [
+      [
+        "human",
+        "mountain range",
+        "cold"
+      ],
+      [
+        "cold",
+        "sea",
+        "current"
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": true,
+    "all_solved": true,
+    "union_new_items": 4,
+    "union_coverage": 0.0667
+  },
+  "agents": {
+    "agent_00": {
+      "role": "hub",
+      "solved": true,
+      "steps": 2,
+      "new_items": [
+        "arctic",
+        "cold",
+        "current",
+        "skier"
+      ],
+      "coverage": 0.0667,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_01": {
+      "role": "spoke",
+      "solved": true,
+      "steps": 2,
+      "new_items": [
+        "arctic",
+        "cold",
+        "current",
+        "skier"
+      ],
+      "coverage": 0.0667,
+      "invalid": 0,
+      "no_valid_answers": 0
+    },
+    "agent_02": {
+      "role": "spoke",
+      "solved": true,
+      "steps": 2,
+      "new_items": [
+        "arctic",
+        "cold",
+        "current",
+        "skier"
+      ],
+      "coverage": 0.0667,
+      "invalid": 0,
+      "no_valid_answers": 0
+    }
+  },
+  "usage": {
+    "total_tokens": 5672,
+    "completion_tokens": 728,
+    "calls": 9,
+    "wall_clock_s": 24.341,
+    "lines": {
+      "agents": {
+        "total_tokens": 5672,
+        "completion_tokens": 728,
+        "calls": 9
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}

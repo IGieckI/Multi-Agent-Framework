@@ -1,0 +1,24 @@
+node=slurmng-n3 job=77847 model=gemma3-12b args=/scratch.hpc/giacomo.antonelli4/Multi-Agent-Framework/runs/renamed /scratch.hpc/giacomo.antonelli4/Multi-Agent-Framework/runs/renamed_share --cells fully_connected__depth,hintssplit --batch 16
+name, memory.total [MiB]
+NVIDIA L40, 46068 MiB
+gemma3-12b: google/gemma-3-12b-it on cuda:0 in torch.bfloat16, layers [16, 24, 31] of 48
+attract: 10 runs, 195 s
+attract: 20 runs, 488 s
+attract: 30 runs, 635 s
+attract: 40 runs, 635 s
+attract: 50 runs, 1898 s
+attract: 60 runs, 3086 s
+attract: 70 runs, 4299 s
+attract: 80 runs, 5607 s
+gemma3-12b attract: 80 runs scored, 5608 s
+state: 10 runs, 5799 s
+state: 20 runs, 6048 s
+state: 30 runs, 6249 s
+state: 40 runs, 6464 s
+state: 50 runs, 6654 s
+state: 60 runs, 6911 s
+state: 70 runs, 7171 s
+state: 80 runs, 7449 s
+gemma3-12b state: 80 runs scored, 7449 s
+gemma3-12b repel: 0 runs scored, 7450 s
+gemma3-12b: cached vs full forward, largest |difference| 3.2155 nats over 116 runs

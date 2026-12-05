@@ -1,0 +1,198 @@
+{
+  "ended_by": "budget:steps",
+  "steps": 1,
+  "task": {
+    "people": [
+      "Bruno",
+      "Carla",
+      "Elsa",
+      "Ivo"
+    ],
+    "categories": [
+      [
+        "House",
+        [
+          "blue",
+          "green",
+          "red",
+          "white"
+        ]
+      ],
+      [
+        "Pet",
+        [
+          "dog",
+          "fish",
+          "parrot",
+          "rabbit"
+        ]
+      ],
+      [
+        "Drink",
+        [
+          "coffee",
+          "juice",
+          "milk",
+          "tea"
+        ]
+      ]
+    ],
+    "solution": [
+      [
+        "Bruno",
+        [
+          "green",
+          "fish",
+          "tea"
+        ]
+      ],
+      [
+        "Carla",
+        [
+          "blue",
+          "parrot",
+          "coffee"
+        ]
+      ],
+      [
+        "Elsa",
+        [
+          "white",
+          "rabbit",
+          "milk"
+        ]
+      ],
+      [
+        "Ivo",
+        [
+          "red",
+          "dog",
+          "juice"
+        ]
+      ]
+    ],
+    "solution_text": "Bruno: green, fish, tea; Carla: blue, parrot, coffee; Elsa: white, rabbit, milk; Ivo: red, dog, juice",
+    "clues": [
+      "The person in the red house drinks juice.",
+      "Carla drinks coffee.",
+      "Bruno lives in the green house.",
+      "Carla owns the parrot.",
+      "Elsa lives in the white house.",
+      "The fish owner drinks tea.",
+      "Elsa owns the rabbit."
+    ],
+    "clue_data": [
+      [
+        "same",
+        0,
+        2,
+        2,
+        1
+      ],
+      [
+        "is",
+        1,
+        2,
+        0
+      ],
+      [
+        "is",
+        0,
+        0,
+        1
+      ],
+      [
+        "is",
+        1,
+        1,
+        2
+      ],
+      [
+        "is",
+        2,
+        0,
+        3
+      ],
+      [
+        "same",
+        1,
+        1,
+        2,
+        3
+      ],
+      [
+        "is",
+        2,
+        1,
+        3
+      ]
+    ]
+  },
+  "team": {
+    "any_solved": false,
+    "all_solved": false,
+    "vote_solved": 0.0
+  },
+  "agents": {
+    "agent_00": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 1,
+      "cells_correct": 0.0,
+      "no_valid_answers": 1
+    },
+    "agent_01": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 1,
+      "cells_correct": 0.0,
+      "no_valid_answers": 1
+    },
+    "agent_02": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 1,
+      "cells_correct": 0.4166666666666667,
+      "no_valid_answers": 0
+    },
+    "agent_03": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 1,
+      "cells_correct": 0.0,
+      "no_valid_answers": 1
+    },
+    "agent_04": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 1,
+      "cells_correct": 0.0,
+      "no_valid_answers": 1
+    },
+    "agent_05": {
+      "role": "explorer",
+      "solved": false,
+      "steps": 1,
+      "cells_correct": 0.0,
+      "no_valid_answers": 1
+    }
+  },
+  "usage": {
+    "total_tokens": 15281,
+    "completion_tokens": 7765,
+    "calls": 16,
+    "wall_clock_s": 394.405,
+    "lines": {
+      "agents": {
+        "total_tokens": 15281,
+        "completion_tokens": 7765,
+        "calls": 16
+      },
+      "channels": {
+        "total_tokens": 0,
+        "completion_tokens": 0,
+        "calls": 0
+      }
+    }
+  }
+}
