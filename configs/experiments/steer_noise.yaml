@@ -2,20 +2,21 @@
 # and talking) with a fixed random steering direction per agent instead of temperature, shuffle or personas. Pairs by
 # target with diversity's plain, shuffle and personas cells (F68, F69). Questions: H1 (does the silenced team gain as
 # F55 predicts) and H2 (does talk pull the steered agents back together).
-# SET alpha from steer_noise_screen (the strongest alpha that keeps parse failures near t1.0's) BEFORE SUBMITTING.
-# SWEEP_SHARDS=3 gives one model per block: 0-1 (qwen3-4b, llama3.2-3b) on rtx2080, 2 (gemma3-4b) on L40
+# alpha 0.8 at mid depth from steer_noise_screen (F75: Qwen3-4B modal share -23, right -9 n.s., answered 0.99; Llama
+# modal -11, answered 0.99). Gemma is left out until its own screen (steer_noise_screen_gemma) sets its alpha.
+# SWEEP_SHARDS=2 gives one model per block, both on rtx2080: 0 qwen3-4b, 1 llama3.2-3b (40 units each)
 name: steer_noise
 replicates: 20
 seed: 0
 versions: [base, all_independent]
-models: [qwen3-4b, llama3.2-3b, gemma3-4b]
+models: [qwen3-4b, llama3.2-3b]
 protocols:
   - {name: fully_connected, file: configs/protocols/fully_connected.yaml}
 task:
   - {depth: 1, distractors: 3}
   - {depth: 2, distractors: 0}
 variants:
-  - {name: noise, steering: {source: noise, layer: 0.5, alpha: 0.4}}
+  - {name: noise0.8, steering: {source: noise, layer: 0.5, alpha: 0.8}}
 base:
   task: {name: wordcraft, type: targeted, max_steps: 4, repeat_consumes_step: true, prompts: v2}
   engine: {max_concurrency: 1}

@@ -1,0 +1,28 @@
+# steer_noise_screen for Gemma3-4B with small alphas (F75): Gemma's residual at the prompt's last token is a
+# massive-activation sink (norm 19k-67k), so steer_noise_screen's alphas 0.1-0.8 broke its output. Same design (first
+# round, 12 silenced agents, main's 40 targets, a fixed random direction per agent at mid depth); pairs by target with
+# diversity_screen's gemma3-4b cells and steer_noise_screen's runs of the other models. Analysis: k19.py.
+# One block (L40, --exclude=slurmng-n1.cs.unibo.it): 200 units
+name: steer_noise_screen_gemma
+replicates: 20
+seed: 0
+versions: [all_independent]
+models: [gemma3-4b]
+protocols:
+  - {name: fully_connected12, file: configs/protocols/fully_connected12.yaml}
+task:
+  - {depth: 1, distractors: 3}
+  - {depth: 2, distractors: 0}
+variants:
+  - {name: noise0.002, steering: {source: noise, layer: 0.5, alpha: 0.002}}
+  - {name: noise0.004, steering: {source: noise, layer: 0.5, alpha: 0.004}}
+  - {name: noise0.008, steering: {source: noise, layer: 0.5, alpha: 0.008}}
+  - {name: noise0.016, steering: {source: noise, layer: 0.5, alpha: 0.016}}
+  - {name: noise0.032, steering: {source: noise, layer: 0.5, alpha: 0.032}}
+base:
+  task: {name: wordcraft, type: targeted, max_steps: 4, repeat_consumes_step: true, prompts: v2}
+  engine: {max_concurrency: 1}
+  sampling: {temperature: 1.0}   # max_tokens, reasoning, top_p and top_k come from configs/models/models.yaml
+  context: {max_prompt_tokens: 6000, truncation: oldest_first}
+  retries: {max_parse_attempts: 3, max_attempts: 3}
+  budget: {steps: 1, wall_clock_s: 3600}
