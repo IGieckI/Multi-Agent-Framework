@@ -10,12 +10,17 @@
 # The strength (layer, alpha) is chosen per model and experiment on even replicates (dev) and reported on odd ones
 # (test): the largest content effect against its control whose P of "Combination: '" stays >= 90% of the unsteered
 # one. P in points (both orders and line endings summed), mean over turns, 95% bootstrap by run.
+# Gemma (2026-12-05, F75): its last prompt token is a massive-activation sink (norm 19k-67k), so alphas 0.125-1 break
+# its output and the random control: its contrasts here are invalid. The rescore with alphas 0.002-0.032 is read with
+# `python docs/analysis/k18.py docs/analysis run_steer_gemma` (second argument: the folder of scores).
 import sys, json, glob, math
 from collections import defaultdict
 sys.path.insert(0, sys.argv[1] if len(sys.argv) > 1 else 'docs/analysis')
 from lib import boot
 
-ROOT = 'run_steer'
+ROOT = sys.argv[2] if len(sys.argv) > 2 else 'run_steer'
+# the grids of the first scoring (2026-12-04); run_steer_gemma also scored renamed_made(_share), read by k20.py
+GRIDS = {'main', 'renamed', 'renamed_share'}
 FORMAT_KEEP = 0.9
 
 
@@ -28,6 +33,8 @@ def load(exp):
     out = defaultdict(list)
     for f in sorted(glob.glob(f'{ROOT}/{exp}/*/*/*/seed0_rep*.jsonl')):
         grid, cell = f.split('/')[2:4]
+        if grid not in GRIDS:
+            continue
         rep = int(f.rsplit('rep', 1)[1][:-6])
         for l in open(f):
             out[cell.split('__')[0]].append((grid, rep, json.loads(l)))

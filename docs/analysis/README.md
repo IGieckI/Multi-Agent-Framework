@@ -25,6 +25,8 @@ Run from the repo root with the system python (needs numpy; no networkx, no venv
 | `k16.py` | diversity_screen, diversity: first-round agreement and accuracy per variant, silenced gain vs F55, talk − silenced, replay check | F68, F69 |
 | `k17.py` | renamed_made_shuffle against renamed_made(_share): success, remakes, the single agents' play | F70 |
 | `k18.py` | steering scores (`run_steer/`, scripts/steer_score.py): a told pair's vector vs its controls and the text, a teammate's state added or replacing, repel / attract / random on teammates' pairs; strength chosen on even replicates, reported on odd | S0-S3 (docs/STEERING_2026-12-04.md) |
+| `k19.py` | steer_noise_screen vs diversity_screen: first-round right, modal share, answering, predicted gain per noise strength; noise - t1.0 by target | S5 (docs/STEERING_2026-12-04.md) |
+| `k20.py` | text against vector on the path's recipes: why the one-step case is out of the vector's reach (log P by subset and starting depth, `run_steer/attract`); the `plan` scores (recipe_text, plan_text, told / path / random vectors) once downloaded | F76 |
 | `pagedata.py` | chart data for the results page (writes `pagedata.json`) | page |
 
 `short200.json` keys are `"depth,distractors,replicate"` → whether the target has a shortcut (F32); use it to report

@@ -1,8 +1,40 @@
-# Handoff: state of the project and plan (2026-12-01)
+# Handoff: state of the project and plan (2026-12-05)
 
-For a new Claude session picking up this work. Read this file, then `FINDINGS.md` (67 numbered findings with their
-evidence and status), then `docs/LITERATURE_2026-11-22.md` (the related work checked so far) and
-`docs/HYPOTHESES_2026-12-01.md` (what the next grids test).
+For a new Claude session picking up this work. Read this file, then `FINDINGS.md` (76 numbered findings with their
+evidence and status), then `docs/LITERATURE_2026-11-22.md` (the related work checked so far),
+`docs/HYPOTHESES_2026-12-01.md` (what the diversity and puzzle grids test) and `docs/STEERING_2026-12-04.md`
+(communication by activation steering: assessment, literature, experiments S0–S5).
+
+**State on 2026-12-05 (evening): second round prepared, not yet submitted.** The user wants steering tested as a
+main line, not a side one. Prepared (section 7, "Next (2026-12-05, second round)"): `steering.via: text` (the
+vector's text twin: the same pairs on the same turns as one prompt line); `mates_notes` skips notes whose result the
+agent holds; `steer_score.py --experiments plan` (a clean recipe message and the whole plan against the vectors);
+live grids with strengths from k18: `steer_repel` (qwen3-4b, qwen3-8b, L0.67 a0.5, + `repel_text`),
+`steer_repel_llama` (L0.5 a1: at L0.67 Llama's vector is not directional), `steer_attract`, `steer_notes` (+
+`notes_text`, no-decoy arms, silenced); puzzles: `puzzle_recal` (3×3, 4×3, 1536 tokens, Llama out, gemma3-12b in),
+`puzzle_pool` / `puzzle_pool_share` (4×2: clues all / split / split + share). New analysis: F76 (`k20.py`: a vector
+adds a near-constant +9 to +15 nats, text +18 to +25 only to the agent that can use the pair now, so the one-step
+case of F72 is out of the vector's reach), F70 and F65 logs. Corrected Llama / Qwen3-8B counterfactual scores copied
+into `run_counterfactual/` (old ones in `run_counterfactual_oldending/`). Report v3 (`docs/report/report_v3.typ`,
+23 pages: v2 + sections for F68–F76, `build.py --v3 --pdf`). Checked: every grid expands (old ones unchanged),
+via text by calling the engine's `steer_request` / `guarded_prompt` with a mock backend (no run), plan `--dry` on 640
+local runs. Not committed, not pushed (commit lines in section 7).
+
+**State on 2026-12-05.** All steering jobs of 2026-12-04 finished and were downloaded: the scores of logged turns to
+`run_steer/` (from MAF-tools' `runs_steer/`; attract / state / repel files per model as expected: 120 / 80 / 40 for
+qwen3-4b, gemma3-4b, qwen3-8b; 40 / 0 / 40 llama; 80 / 80 / 0 gemma3-12b) and `steer_noise_screen` to
+`run_steer_noise_screen/` (480 runs, 0 unfinished). Analysed with `k18.py` (scores) and `k19.py` (screen, new):
+**F72–F75**. In short: a pair's vector forces the agent toward that pair, any pair, decoys included (F72); a
+teammate's state carries nothing (F73, closed); repelling teammates' pairs works for Qwen and Llama, and a text
+"try something different" line does as much for Qwen and Gemma (F74); noise spreads Qwen's answers at some accuracy
+cost (F75). **Every Gemma steering number is invalid**: vectors were scaled by the residual's norm at the prompt's
+last token, a massive-activation token in Gemma (19k–67k vs 7–155 in Llama / Qwen), so even alpha 0.1 breaks it.
+Nothing runs on giano. **Next** (section 7): (a) rescore Gemma with alphas 0.002–0.032; (b) re-screen Gemma noise
+with the same small alphas; (c) `steer_noise` for qwen3-4b and llama at alpha 0.8; (d) a text "avoid" task option,
+then `steer_repel` with the two Qwens; (e) `steer_notes` (no-decoy arms) and `steer_attract`, Qwen only.
+Prepared later on 2026-12-05 (not yet submitted): (a)–(c), see section 7 "Next"; `steer_noise` now has alpha 0.8 and
+qwen3-4b, llama3.2-3b only; new grid `steer_noise_screen_gemma`; k18 takes the scores' folder as a second argument,
+k19 reads the Gemma screen too.
 
 **State on 2026-12-04.** Prepared (not run): communication by activation steering, `docs/STEERING_2026-12-04.md`.
 Scoring of logged turns with vectors (S0–S3: `scripts/steer_score.py`, output `runs_steer/` in MAF-tools, analysis
@@ -11,6 +43,12 @@ Scoring of logged turns with vectors (S0–S3: `scripts/steer_score.py`, output 
 `steer_attract`, `steer_notes` (S4: set layer and alpha from k18 first), `steer_noise` (set alpha from the screen).
 `scripts/counterfactual.py` now imports its log helpers from `scripts/turnlog.py` (dry output identical); `--cells`
 takes comma-separated alternatives. The puzzle_main decision (below) is still open.
+Submitted 2026-12-04 on `3b39d2b`: scoring gate 77834 (qwen3-4b, `--limit 1`, output `runs_steer_gate/`: passed,
+check 0.047 nats), full scoring 77835 (qwen3-4b) and 77836 (llama3.2-3b) on rtx2080; screen gate 77840 (passed) and
+blocks 77841_0-1 (rtx2080). The L40 jobs 77837-77839 and 77842 failed at model loading on **slurmng-n1: uncorrectable
+ECC error** (a GPU fault, not the code); resubmitted with `--exclude=slurmng-n1.cs.unibo.it` (Slurm needs the full
+name): 77845 gemma3-4b, 77846 qwen3-8b, 77847 gemma3-12b (scoring), 77848 (screen block 2). Exclude that node from
+L40 jobs until the admins fix it.
 
 **State on 2026-12-03.** The four grids of 2026-12-01 ran on `776e84b` (array jobs, gates first: puzzle_calibration
 77687, 77689, 77690; diversity_screen 77691–77693; diversity 77694–77696; renamed_made_shuffle 77697–77699), were
@@ -51,22 +89,24 @@ team's token budget). The research question: does communication between agents h
 |---|---|
 | `framework/engine/` | the run engine (`engine.py`), run config (`config.py`), budgets (`budget.py`), token usage |
 | `framework/comm/` | protocol compiler (roles, structures, sharing rules, channels), message bus, summaries |
-| `framework/agents/` | prompt segments, answer parsing, `backends/hf_local.py` (HF transformers, batch 1), `backends/mock.py` (random agents: grid models `mock`, with replacement, and `mock_norepeat`, which never repeats a tried pair nor one a teammate reported invalid), `backends/team.py` (mixed teams: one backend per agent, `engine.agent_models`) |
+| `framework/agents/` | prompt segments, answer parsing, `backends/hf_local.py` (HF transformers, batch 1; optional steering per call), `backends/steering.py` (steering hook, activation recording, cached chunk scoring), `backends/mock.py` (random agents: grid models `mock`, with replacement, and `mock_norepeat`, which never repeats a tried pair nor one a teammate reported invalid), `backends/team.py` (mixed teams: one backend per agent, `engine.agent_models`) |
 | `framework/tasks/wordcraft/` | the task: env, recipes, task generator (`tasks.py`, with `deal_notes` for private notes), prompt builder (`prompt.py`), metrics (incl. `own_note_use`, `others_note_use`) |
 | `framework/baselines.py` | the derived versions: all_independent, all_independent_temp_sweep, one_for_all, one_agent, one_agent_scaled_steps, one_vs_multi_token, one_vs_multi_completion_token |
 | `framework/experiment.py` | grids: expand into units (one replicate of one cell, all its versions), shard, run, evaluate; runs that are identical across units run once (`run_key`, `Unit.same_as`) |
 | `framework/evaluate.py`, `framework/metrics/` | per-run metrics (`metrics.json`) and tables |
 | `scripts/sweep.py` | CLI: `plan` / `run --shard i/n` / `evaluate` a grid |
+| `scripts/rescore.py`, `counterfactual.py`, `steer_score.py`, `turnlog.py` | logged turns scored again: token confidence (F56), edited prompts (F67), steering vectors in place of messages (F72–F74); `turnlog.py` holds the shared log helpers; each has a `scripts/slurm/*.sbatch` |
 | `scripts/download_models.py`, `scripts/fetch_data.py` | weights into the HF cache (pinned revisions), the recipe file into `data/` |
 | `scripts/slurm/` | `env.sh` (scratch paths), `setup_giano.sh` (one-time setup), `sweep.sbatch` (job array) |
 | `configs/models/models.yaml` | model registry: HF id, pinned revision, sampling policy; `teams:` mixed teams a grid can name as a model (`mix-qgl`: qwen3-4b, gemma3-4b, llama3.2-3b in turn) |
 | `configs/protocols/*.yaml` | protocols; used so far: isolated, fully_connected, fully_connected3, fully_connected_results, fully_connected_messages, fully_connected_failures, star2 (= "star", 3 agents), star6 |
-| `configs/experiments/*.yaml` | grids: pilot, prompt_v2_check, main, followup, random_baseline, hints, hints2, hints2_share, hints2_use, hints2_8b, hints2_8b_share (both extended to 80 replicates), hints2_12b, hints2_12b_share, hints2_made, mixed, mixed_hints, hints2_share_pub, hints2_channels, hints2_channels_share, hints2_ex2, renamed, renamed_share, chain, chain_hints, size12, confidence_check, smoke_mock, smoke_hf, smoke_models |
+| `configs/experiments/*.yaml` | grids: pilot, prompt_v2_check, main, followup, random_baseline, hints, hints2, hints2_share, hints2_use, hints2_8b, hints2_8b_share (both extended to 80 replicates), hints2_12b, hints2_12b_share, hints2_made, mixed, mixed_hints, hints2_share_pub, hints2_channels, hints2_channels_share, hints2_ex2, renamed, renamed_share, chain, chain_hints, size12, confidence_check, renamed_made, renamed_made_share, diversity_screen, diversity, renamed_made_shuffle, puzzle_calibration, puzzle_main (not run), steer_noise_screen, steer_noise_screen_gemma, steer_repel / steer_repel_llama / steer_attract / steer_notes / steer_noise, puzzle_recal, puzzle_pool, puzzle_pool_share (not run), smoke_mock, smoke_hf, smoke_models |
 | `prompts/v1`, `v2`, `v2r`, `v3` | templates; v2 differs from v1 only in the WordCraft rules (the example framed as another game); v2r: made-up example, no "real-world intuition" (for `task.rename`); v3: v2 plus the example one round later (F60); select with `task.prompts` |
-| `FINDINGS.md` | every finding from results, F1–F63 |
+| `FINDINGS.md` | every finding from results, F1–F76 |
 | `docs/results.html` | the results web page (git-ignored, see section 6) |
-| `docs/analysis/` | the analysis scripts behind F30–F63 and the page (`README.md` lists them) |
-| `docs/report/` | the Italian report for the supervisor: v1 `report.typ` (user-edited, through F45) and v2 `report_v2.typ` (through F64 and the experiments in progress); see section 6 |
+| `docs/analysis/` | the analysis scripts behind F30–F76 (k1–k20) and the page (`README.md` lists them) |
+| `docs/STEERING_2026-12-04.md` | the steering plan: assessment of the idea, literature on latent communication, S0–S5, what was implemented |
+| `docs/report/` | the Italian report for the supervisor: v1 `report.typ` (user-edited, through F45), v2 `report_v2.typ` (through F67, sent), v3 `report_v3.typ` (v2 + F68–F76, 2026-12-05); see section 6 |
 | `docs/REVIEW_2026-11-11.md` | critical review of F1–F49 and the experiments it proposed (C1–C10, D1–D3) |
 | `docs/Communication in LLM-Based Multi-Agent Systems_ ...md` | a deep-research review of the field written without knowledge of this project (metrics M1–M12, ideas A1–C6); its §9 updated with what was checked |
 | `docs/LITERATURE_2026-11-22.md`, `docs/downloaded_papers/` | notes on the 17 papers that review left unverified (PDFs alongside): what each says, what it changes here |
@@ -144,6 +184,14 @@ The user runs every command on the cluster and pastes the output or a screenshot
   output in the main checkout while a grid runs changes its runs' provenance (F41). The venv's editable install
   imports `framework` from the main checkout, so only `scripts/` comes from the clone; `counterfactual.py` writes to
   the clone's own `runs_counterfactual/`.
+- **slurmng-n1 (L40) has a faulty GPU** (2026-12-04: "uncorrectable ECC error" at model loading, every job there
+  fails in seconds; it worked on 2026-12-01). Until the admins fix it, add `--exclude=slurmng-n1.cs.unibo.it` to L40
+  jobs (Slurm wants the full node name, as `sinfo -p l40 -N` prints it). Check it with a 5-minute job:
+  `sbatch -p l40 -w slurmng-n1.cs.unibo.it --gres=gpu:1 --time=00:05:00 -o ecc_n1.out --wrap "nvidia-smi -q -d ECC,ROW_REMAPPER"`.
+- Job IDs 2026-12-01 → 12-05: puzzle_calibration 77687, 77689, 77690; diversity_screen 77691–77693; diversity
+  77694–77696; renamed_made_shuffle 77697–77699; counterfactual rescore 77684–77686; steering scores gate 77834, full
+  77835 (qwen3-4b), 77836 (llama), 77845 (gemma3-4b), 77846 (qwen3-8b), 77847 (gemma3-12b) (77837–77839 died on
+  slurmng-n1); steer_noise_screen gate 77840, blocks 77841_0–1, 77848 (77842 died on slurmng-n1).
 - `sweep.py` takes the grid's file, not its name: `python scripts/sweep.py evaluate configs/experiments/<grid>.yaml`.
   Run the download's rsync lines from the repo root (on 2026-11-06 they ran one folder up and had to be moved).
 
@@ -179,8 +227,41 @@ The user runs every command on the cluster and pastes the output or a screenshot
 | renamed_made | 11-22 → 11-23 | renamed + `mark_made` (+ `show_matched_budget`); 4 models; split, all; base, all_independent, one_agent, one_vs_multi_token; 1,280 runs (F65, F66) | `run_renamed_made/` |
 | renamed_made_share | 11-22 → 11-23 | its split teams + share instruction; base, one_vs_multi_token; 320 runs (F66) | `run_renamed_made_share/` |
 | counterfactual | 11-23 → 11-24 | `scripts/counterfactual.py` on main, renamed, renamed_share (fully connected, base), followup depth 1 (llama); jobs 76545–76551 (F67) | `run_counterfactual/` |
+| counterfactual rescore | 12-02 → 12-03 | llama3.2-3b and qwen3-8b with the corrected `answers()` (F67 closed) | `run_counterfactual_new/` |
+| diversity_screen, diversity | 12-01 → 12-03 | induced diversity (temperature, shuffle, personas), first round of 12 agents / 6 agents 4 rounds; 960 + 960 (F68, F69) | `run_diversity_screen/`, `run_diversity/` |
+| renamed_made_shuffle | 12-01 → 12-03 | renamed_made_share + inventory shuffled every round; 240 (F70) | `run_renamed_made_shuffle/` |
+| puzzle_calibration | 12-01 → 12-03 | logic puzzles, first round, 4 sizes, 4 models; 320 (F71) | `run_puzzle_calibration/` |
+| steering scores | 12-04 → 12-05 | `scripts/steer_score.py` (attract, state, repel) on main FC, renamed / renamed_share split; 5 models (F72–F74; Gemma invalid, F75) | `run_steer/` |
+| steer_noise_screen | 12-04 → 12-05 | a random steering direction per agent, alpha 0.1–0.8, first round of 12 agents; 480 (F75; Gemma invalid) | `run_steer_noise_screen/` |
 
 ## 5. What we know (details and numbers in FINDINGS.md)
+
+New on 2026-12-05, second analysis (F76, offline): a vector adds a near-constant +9 to +15 nats to its pair; text
+adds +1 to +7, except +18 to +25 to the agent that can play the told pair now. The one-step case F72 left open
+starts at −26 to −34 nats (it holds the made intermediate, which renamed Qwen does not recognise): out of the
+vector's reach. F70's qwen3-4b shuffled share-team loss: no step of the chain changes, most likely chance.
+
+New on 2026-12-05 (F72–F75, activation steering; Qwen and Llama only, Gemma's scale was wrong):
+- **A steering vector is a command, not a message** (F72): at about 2/3 of the depth and alpha 0.5 a pair's vector
+  raises Qwen's P of playing it from 8% to 36% (text 15%), and moves the agent that needs two steps (1–9% → 45–50%),
+  which text does not. But a random inventory pair's vector raises that pair as much in log-probability, and told
+  decoys rise like path recipes: injection bypasses the receiver's choice, the choice not to follow decoys included.
+- **A teammate's internal state carries nothing** (F73): added or in place of the last token, holder = non-holder =
+  another replicate's holder, every model. Agrees with the latent-communication audits. Closed.
+- **Repelling teammates' pairs** (F74): −24 to −33 points of mass on teammates' previous pairs beyond a random vector
+  (Qwen3-4B, Qwen3-8B, Llama), little cost on the path for Qwen; a text "try something different" line does as much
+  for Qwen and Gemma, nothing for Llama (F35's text blindness), which only the vector moves.
+- **Noise as diversity** (F75): Qwen3-4B's first-answer modal share −23 points at alpha 0.8, accuracy −9 (n.s.);
+  predicted 6-agent success between temperature and shuffle at depth 1, the best variant at depth 2.
+
+New on 2026-12-03 (F68–F71):
+- **Induced diversity pays as F55 predicts** (F68): shuffled inventories or per-agent personas make Qwen and Gemma
+  agents disagree and their silenced teams gain (shuffle +8.8, personas +11.2, both models pooled); temperature does
+  little and breaks Llama. **Talk still costs** (F69: −7.9, 14/52) and pulls the agents back together.
+- **The shuffled single agent** (F70): shuffling every round frees Qwen3-4B's token-matched agent from the loop (60 →
+  87.5%), so F66's Qwen3-4B gap was the loop; Qwen3-8B's pooling stands (+27.5 against the shuffled agent).
+- **Puzzle calibration** (F71): the 768-token cap cuts 3-category answers; Qwen at ceiling up to 4×2, Gemma and Llama
+  low everywhere; no single size fits. Re-measure 3×3 / 4×3 with more tokens before `puzzle_main`.
 
 New on 2026-11-26 (F65–F67):
 - **The made line recovers renamed Qwen** (F65): everyone holds both, qwen3-8b talk 15% → 90% (+75, 30/0), silenced
@@ -283,6 +364,28 @@ Earlier:
   files of hints2_8b (new `evaluated_at` only), `docs/downloaded_papers/` (third-party PDFs: keep out), the user's
   `framework/mail.txt` and `framework/stuff.md` (see below), and the git-ignored pages. Later edits to this file,
   FINDINGS.md and the report since the last push are also uncommitted.
+- 2026-12-05: `origin/main` = `3b39d2b` (pushed 2026-12-04: F68–F71 with k16 / k17; the steering code, scoring
+  script, grids, k18 and the plan); giano's main checkout and MAF-tools are at it. Not committed: this file, FINDINGS
+  F72–F75 (and cross-references in F35, F67, F68), `docs/analysis/k19.py` and its README line,
+  `docs/STEERING_2026-12-04.md`'s results section, and the downloaded `run_steer/`, `run_steer_noise_screen/` and other
+  `run_*/` folders (the user commits those).
+- **Steering** (2026-12-04): run config `steering` (`source`: mates_actions, mates_failed, told, mates_notes, noise;
+  `sign`, `layer` (index, or fraction of the depth below 1), `alpha`, `control: random`, `redraw`). The engine builds a
+  `SteerRequest` per turn (same for its retries) and logs `steering` in every `llm_call`; hf_local builds the vector
+  in the call's own prompt before seeding (`completion.meta.steering`: layer, scale); mock agents ignore it; the
+  silencing and single-agent baselines drop it unless the source is noise. **Scale**: alpha × the residual's norm at
+  the prompt's last token. Fine for Qwen and Llama; in Gemma that token is a massive-activation sink (F75), so Gemma
+  needs alphas ~50–100× smaller (or a median-token norm, which would change every alpha: rescore everything then).
+  Checked on tiny random models on CPU (chunked = full forward to 4e-6 nats, steered generation = a manual loop);
+  the first real tests were the gates 77834 and 77840.
+- **Steering via text** (2026-12-05): `steering.via: text` makes the engine write the request's pairs as one prompt
+  line (`View.steer_text`, rendered by WordCraft's `build_prompt` after the social blocks as an `observation` segment
+  with ref `steer_text`; wording in `WordCraftTask.steer_text`) and keeps the request from the backend; `llm_call`
+  logs `steering.text`. Not with noise or control random. `mates_notes` now skips notes whose result the agent holds.
+- **Report v3** (`docs/report/report_v3.typ` → `report_v3.pdf`, 23 pages, 2026-12-05): report_v2 + sections
+  `sec-div` (F68, F69), `sec-shuffle` (F70), `sec-puzzle` (F71 and the grids in progress), `sec-steer` (F72–F76),
+  the rescored Llama / Qwen3-8B in `sec-cf`, updated conclusions. Numbers typed in by hand (no new data keys or
+  figures). Build: `python docs/report/build.py --v3 --pdf` with a scratchpad venv (typst, matplotlib).
 - **Report v2** (`docs/report/report_v2.typ` → `report_v2.pdf`, 21 pages since 2026-11-26, Italian): v1's sections with forward
   pointers, then F46–F64 (sections 10–22: bigger models, the loop, mixed teams, the review, lost messages, channels,
   renamed items, confidence and size, sequential/chain, the adoption baseline (F64, `sec-baseline`), related work
@@ -490,7 +593,63 @@ Analysis to write when they finish: first-round modal share and accuracy per tar
 measures), team − mean agent and F55's prediction per variant, talk − silenced per variant; the puzzle metrics by
 size; renamed_made_shuffle against renamed_made / renamed_made_share (k14.py).
 
-### Next
+### Prepared 2026-12-04, run and analysed 2026-12-05: activation steering (F72–F75)
+
+Plan, literature and design in `docs/STEERING_2026-12-04.md`. Code in section 6. Scores of logged turns with
+`scripts/steer_score.py <model> <grid folders> --cells fully_connected__depth,hintssplit --batch 4|16` from MAF-tools
+(experiments attract / state / repel; layers 1/3, 1/2, 2/3 of the depth × alphas 0.125–1; output `runs_steer/`,
+download to `run_steer/`, analyse with `k18.py`, which picks the strength on even replicates and reports odd ones).
+`steer_noise_screen` analysed with `k19.py` against diversity_screen. k18's Gemma contrasts are invalid (F75). Grids
+prepared but not submitted: `steer_repel`, `steer_attract`, `steer_notes` (layer and alpha are placeholders: use layer
+0.67 and alpha 0.5 for Qwen, F72 / F74), `steer_noise` (alpha 0.8 for qwen3-4b and llama, F75).
+
+### Next (2026-12-05, second round): prepared, to submit (commands below)
+
+Steering is a main line (the user, 2026-12-05). Everything in this list is prepared and checked statically.
+
+| job | what | partition | gate |
+|---|---|---|---|
+| steer_score gemma3-4b, gemma3-12b | attract, state, repel, plan with alphas 0.002–0.032 on main, renamed(_share), renamed_made(_share) → `runs_steer_gemma` | L40 | none (k18 reads only main / renamed / renamed_share) |
+| steer_score plan qwen3-4b, qwen3-8b | plan at L0.67, alphas 0.25 and 0.5, the four split grids → `runs_steer_plan` | rtx2080, L40 | none |
+| steer_repel | qwen3-4b (block 0), qwen3-8b (block 1); 480 runs | rtx2080, L40 | units 0, 80 |
+| steer_repel_llama | llama3.2-3b; 240 runs | rtx2080 | units 0, 80 |
+| steer_attract | qwen3-4b, qwen3-8b; 160 runs | rtx2080, L40 | unit 0 |
+| steer_notes | qwen3-4b, qwen3-8b; 640 runs | rtx2080, L40 | units 0, 80 |
+| steer_noise | qwen3-4b, llama3.2-3b, alpha 0.8; 160 runs | rtx2080 | unit 0 |
+| steer_noise_screen_gemma | gemma3-4b, alphas 0.002–0.032; 200 runs | L40 | none |
+| puzzle_recal | 3×3, 4×3 at 1536 tokens; 4 models; 160 runs | 0 rtx2080, 1–3 L40 | none |
+| puzzle_pool | 4×2, clues all / split, 3 versions; 4 models; 960 runs | 0–1 rtx2080, 2–7 L40 | unit 40 |
+| puzzle_pool_share | 4×2 split + share_clues; 160 runs | 0 rtx2080, 1–3 L40 | unit 0 |
+
+Analysis when they come back: k18 on `run_steer_gemma` (Gemma's strengths, then Gemma's live grids), k19 on the
+Gemma screen, k20 part 2 on `run_steer_plan` and `run_steer_gemma`; new scripts for the live steering grids (repel −
+silenced, repel − repel_text, told − renamed_made_share, notes − notes_text, notes_nodecoys − silenced, the logs of
+what agents play) and for the puzzles (solved_any / solved_vote, talk − silenced, split vs one agent, share). Then
+`puzzle_main` (clues all; size and models from puzzle_recal) and Gemma's live steering grids.
+Still open, not prepared: graded asymmetry, a second 8B family, the pages (results.html), C5.
+
+### Next (2026-12-05, first version; a–c prepared, d–e done in the second round)
+
+1. **Steering, in order** (F72–F75; the user decides which):
+   a. Rescore gemma3-4b and gemma3-12b with `--alphas 0.002,0.004,0.008,0.016,0.032 --out runs_steer_gemma` (2 L40
+      jobs from MAF-tools, `--exclude=slurmng-n1.cs.unibo.it`, no gate: only the alphas changed since 77845 / 77847);
+      download to `run_steer_gemma/`, then `python docs/analysis/k18.py docs/analysis run_steer_gemma`.
+   b. `steer_noise_screen_gemma` (gemma3-4b, alphas 0.002–0.032, 200 units, one L40 block, no gate: steer_noise_screen
+      ran on gemma3-4b with 0 failures); download to `run_steer_noise_screen_gemma/`, analyse with k19. Then a small
+      Gemma `steer_noise` grid of its own at the alpha the screen picks (variants cross every model).
+   c. `steer_noise` for qwen3-4b and llama3.2-3b at alpha 0.8, layer 0.5 (80 units, 160 runs; SWEEP_SHARDS=2, both
+      rtx2080; gate on unit 0: the first live run of noise with talk). Pairs with `diversity` (H1, H2).
+   d. A text "avoid" task option (a line listing teammates' previous pairs and asking for another, the live twin of
+      steer_score's avoid_text), then `steer_repel` with qwen3-4b and qwen3-8b at layer 0.67, alpha 0.5, with a text
+      arm: without it a gain cannot be credited to the vector (F74).
+   e. `steer_notes` (no-decoy arms are the clean test) and `steer_attract`, Qwen only, layer 0.67, alpha 0.5: does
+      forced uptake make teams solve, and what do decoys cost (F72).
+2. **Puzzles**: re-measure 3×3 / 4×3 with `max_tokens` 1536, then choose `puzzle_main`'s sizes (F71).
+3. **Report**: sections for F68–F75.
+4. Copy the corrected Llama and Qwen3-8B counterfactual scores from `run_counterfactual_new/` into
+   `run_counterfactual/`.
+
+### Earlier "Next" (2026-12-01; item 1 done 2026-12-03)
 
 1. **Rescore llama3.2-3b and qwen3-8b** with the corrected `answers()` (qwen3-4b optional: its scores miss the
    "'\n" mass of 5–13% of its answers). On the local machine: commit and push `scripts/counterfactual.py`. On giano,
