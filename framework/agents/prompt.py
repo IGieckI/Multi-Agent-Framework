@@ -41,3 +41,5 @@ class View:
     message_slot: bool = False
     # (file, text) of the agent's role persona, if the run config gives one
     persona: tuple[str, str] | None = None
+    # the line written instead of a steering vector (steering via text), if any this turn
+    steer_text: str | None = None

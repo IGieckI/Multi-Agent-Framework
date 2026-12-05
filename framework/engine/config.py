@@ -173,8 +173,8 @@ class SteeringConfig(Strict):
     model in its own prompt: their answer lines' mean activation minus the mean over every action it can take now.
     A turn whose source gives no action is not steered. The silencing baselines drop it, except for noise"""
     # the pairs teammates played in the round before (mates_actions) or only those that failed (mates_failed), pairs
-    # named in the messages the agent just received (told), the recipes in teammates' notes it can play now
-    # (mates_notes), or a random direction (noise: diversity, not communication)
+    # named in the messages the agent just received (told), the recipes in teammates' notes it can play now and whose
+    # result it does not hold (mates_notes), or a random direction (noise: diversity, not communication)
     source: Literal["mates_actions", "mates_failed", "told", "mates_notes", "noise"]
     # toward the actions (1) or away from them (-1)
     sign: Literal[-1, 1] = 1
@@ -186,6 +186,15 @@ class SteeringConfig(Strict):
     control: Literal["none", "random"] = "none"
     # noise only: one direction per agent for the whole run (agent), or a new one every round (turn)
     redraw: Literal["agent", "turn"] = "agent"
+    # text: no vector; the same pairs on the same turns are written as one line of the prompt (the vector's text twin:
+    # sign -1 "Other players already tried ...", sign 1 "Try one of these combinations: ..."). layer and alpha unused
+    via: Literal["vector", "text"] = "vector"
+
+    @model_validator(mode="after")
+    def text_has_pairs(self) -> "SteeringConfig":
+        if self.via == "text" and (self.source == "noise" or self.control == "random"):
+            raise ValueError("steering via text needs pairs: not with source noise or control random")
+        return self
 
 
 class RunConfig(Strict):

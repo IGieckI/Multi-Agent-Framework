@@ -20,6 +20,11 @@ Experiments (each picks its own turns, t >= 1, first attempts):
            orig, no_inbox (messages and results removed), avoid_text (results removed, the messages replaced by one
            that lists those pairs and asks for another); steered on no_inbox: repel (minus their mean vector),
            attract (plus it), random. S3.
+  plan     attract's turns where the told pair is one of the path's two recipes (runs with a logged path): is text
+           that states the recipe cleanly, or the whole plan, what moves the agent that needs two steps (F67, F72)?
+           Prompts orig, no_msgs, recipe_text (the messages replaced by one from the same sender: "'a' and 'b' make
+           'X'."), plan_text (the same sender: "first make 'X' with 'a' and 'b', then combine 'X' and 'Y' to make
+           'T'."); steered on no_msgs: told, path (the mean of the path's playable recipes), random.
 Steered conditions are named <vector>@L<layer>a<alpha>, replacements <who>_replace@L<layer>. One file per run in
 --out/<experiment>/<grid>/<cell>/<version>/, one line per turn; a run already scored is skipped. The first scored turn
 of each run checks the cached chunks against a full forward, without and with steering (`check`).
@@ -41,7 +46,7 @@ from turnlog import PAIR, edit, grid_runs, inventory, kind_of, load_run, pair, p
 parser = argparse.ArgumentParser()
 parser.add_argument("model", help="a model of configs/models/models.yaml")
 parser.add_argument("grids", nargs="+", type=Path, help="grid folders, e.g. runs/renamed_share")
-parser.add_argument("--experiments", default="attract,state,repel")
+parser.add_argument("--experiments", default="attract,state,repel", help="any of attract, state, repel, plan")
 parser.add_argument("--versions", default="base", help="comma-separated versions to score (default: base)")
 parser.add_argument("--cells", help="score only cells whose name contains this text (comma-separated: any of them)")
 parser.add_argument("--limit", type=int, help="stop after this many runs per experiment (a quick test)")
@@ -287,6 +292,39 @@ def turn(exp: str, run: dict, agent: str, t: int, swap_from: list[dict]) -> dict
                    "random": random_vectors(meta["run_id"], agent, t)}
         extra = {"content": list(content), "swap": list(swap)}
 
+    elif exp == "plan":
+        path = [tuple(r) for r in meta["task"].get("path") or []]
+        told = [p for p in cands if "told" in cands[p] and cands[p] & {"path_target", "path_inter"}]
+        if len(path) != 2 or not told:
+            return None
+        content = min(told, key=lambda p: ("path_target" not in cands[p], p))
+        (a, b, inter), (c, e, target) = path
+        if inter not in (c, e):
+            return None
+        other = e if c == inter else c
+        recipe = next(r for r in path if pair(r[0], r[1]) == content)
+        # the sender of the first message that names the told pair speaks the new text
+        ref = next(s["ref"] for s in segs if s["source"] == "message" and kinds[s["ref"]] == "message"
+                   and content in {pair(*m) for m in PAIR.findall(s["text"])})
+        sender = run["msgs"][ref]["sender"]
+        said = {"recipe_text": f"'{recipe[0]}' and '{recipe[1]}' make '{recipe[2]}'.",
+                "plan_text": f"first make '{inter}' with '{a}' and '{b}', then combine '{inter}' and '{other}' to "
+                             f"make '{target}'."}
+        pairs = sorted(cands)
+        logp["orig"], fmt["orig"] = scored(Prefix(d["prompt"], reasoning), pairs)
+        base = Prefix(edit(segs, kinds, drop_kind="message"), reasoning)
+        logp["no_msgs"], fmt["no_msgs"] = scored(base, pairs)
+        for name, text in said.items():
+            logp[name], fmt[name] = scored(Prefix(edit(segs, kinds, replace_msgs=[f"\n- {sender}: {text}"]),
+                                                  reasoning), pairs)
+        acts, norms = base.activations(space)
+        playable = [p for p in (pair(a, b), pair(c, e)) if p in space]
+        groups = {"told": [content]}
+        if len(playable) > 1:
+            groups["path"] = playable
+        vectors = {**pair_vectors(acts, space, groups), "random": random_vectors(meta["run_id"], agent, t)}
+        extra = {"content": list(content), "said": said, "sender": sender}
+
     elif exp == "state":
         holder, on_path = path_holders(meta)
         inter = (meta["task"].get("intermediate") or [None])[0]
@@ -367,7 +405,7 @@ for exp in experiments:
                 if meta["engine"].get("model_id") != entry.model or not (run / "summary.json").exists():
                     continue
                 notes = any((meta.get("notes") or {}).values())
-                if (exp == "repel" and notes) or (exp == "state" and not notes):
+                if (exp == "repel" and notes) or (exp in ("state", "plan") and not notes):
                     continue
                 out = args.out / exp / grid.name / cell / version / f"{run.name}.jsonl"
                 if out.exists():

@@ -36,6 +36,9 @@ class SteerRequest:
     sign: int = 1
     random: bool = False
     seed: int = 0
+    # steering via text: the prompt line written instead of the vector (the engine keeps such a request from the
+    # backend)
+    text: str | None = None
 
 
 @dataclass

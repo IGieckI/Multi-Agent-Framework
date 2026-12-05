@@ -123,6 +123,9 @@ def build_prompt(view: View, targeted: bool, error: str | None = None, version: 
             segments += social_segments(label, view.social[block], as_list=block in ("messages", "reasoning"))
             if use_notes and block == "messages":
                 segments.append(Segment(USE_NOTES, "template"))
+    if view.steer_text:
+        # steering via text: the pairs a vector would carry, written as a line
+        segments.append(Segment(view.steer_text, "observation", "steer_text"))
     if error:
         segments.append(Segment(f"\n{error}\n", "own_output", "retry_error"))
     return tuple(segments)

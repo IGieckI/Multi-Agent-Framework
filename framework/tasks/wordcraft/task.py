@@ -200,14 +200,26 @@ class WordCraftTask:
     def action_line(action: Combo) -> str:
         return f"Combination: '{action[0]}' and '{action[1]}'"
 
+    @staticmethod
+    def steer_text(actions: list[Combo], sign: int) -> str:
+        """The line written instead of a steering vector (steering via text): away from the pairs (-1, the live twin
+        of scripts/steer_score.py's avoid_text) or toward them (1)"""
+        pairs = "; ".join(f"'{a}' and '{b}'" for a, b in actions)
+        if sign < 0:
+            return f"Other players already tried {pairs}. Try a different combination.\n"
+        return f"Try one of these combinations: {pairs}.\n"
+
     def named_actions(self, agent: AgentId, text: str) -> list[Combo]:
         """pairs a text names ('a' and 'b') that the agent can play"""
         items = set(self.envs[agent].inventory)
         return [self.canonical(p) for p in NAMED_PAIR.findall(text) if p[0] in items and p[1] in items]
 
     def mate_note_actions(self, agent: AgentId) -> list[Combo]:
-        """the recipes in teammates' notes (the agent's playable ones are kept by the caller)"""
-        return [self.canonical((a, b)) for other, env in self.envs.items() if other != agent for a, b, _ in env.notes]
+        """the recipes in teammates' notes whose result the agent does not hold yet (the playable ones are kept by
+        the caller): a note it has already used would only push it to remake the item (F44)"""
+        held = set(self.envs[agent].inventory)
+        return [self.canonical((a, b)) for other, env in self.envs.items() if other != agent
+                for a, b, r in env.notes if r not in held]
 
     @staticmethod
     def failed(result: StepResult) -> bool:

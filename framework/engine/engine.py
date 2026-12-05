@@ -188,6 +188,8 @@ class Engine:
                                                               for i, a in enumerate(self.agents)}
         if cfg.steering is not None and cfg.steering.source != "noise" and not hasattr(task, "actions"):
             raise ValueError(f"steering source {cfg.steering.source!r} needs a task that lists its actions")
+        if cfg.steering is not None and cfg.steering.via == "text" and not hasattr(task, "steer_text"):
+            raise ValueError("steering via text needs a task that writes the line (steer_text)")
         self.usage = Usage()
         caps, budget_info = resolve_budget(cfg)
         self.budget = BudgetEnforcer(caps, self.usage, cfg.budget.step_reserve)
@@ -314,9 +316,11 @@ class Engine:
                            limit=self.host.limit, shared_context=True)
         return prompt, tokens, removed
 
-    def guarded_prompt(self, agent: AgentId, error: str | None, t: int, tick: int) -> tuple[Prompt, int, list[str]]:
+    def guarded_prompt(self, agent: AgentId, error: str | None, t: int, tick: int,
+                       steer_text: str | None = None) -> tuple[Prompt, int, list[str]]:
         """Build the prompt, count the tokens, and if it's over max_prompt_tokens, call drop_oldest(view) and rebuild"""
         view = self.view(agent)
+        view.steer_text = steer_text
         removed: list[str] = []
         limit = self.cfg.context.max_prompt_tokens
         while True:
@@ -342,12 +346,14 @@ class Engine:
 
         # the same steering for every attempt of the turn
         steer = self.steer_request(agent, t, turn.inbox)
-        steer_kw = {"steer": steer} if steer is not None else {}
+        # via text the request is a line of the prompt, not a vector
+        steer_text = steer.text if steer is not None else None
+        steer_kw = {"steer": steer} if steer is not None and steer_text is None else {}
         error = None
         parse_failures = 0
         for attempt in range(self.cfg.retries.max_attempts):
             # Build the guarded prompt
-            prompt, tokens, removed = self.guarded_prompt(agent, error, t, tick)
+            prompt, tokens, removed = self.guarded_prompt(agent, error, t, tick, steer_text)
             if self.host is not None:
                 prompt, tokens, dropped = self.hosted_prompt(agent, prompt, t, tick)
                 removed = removed + dropped
@@ -442,6 +448,9 @@ class Engine:
         if not toward:
             return None
         line = self.task.action_line
+        if s.via == "text":
+            return SteerRequest(s.layer, s.alpha, [line(a) for a in toward], [], s.sign, seed=seed,
+                                text=self.task.steer_text(toward, s.sign))
         return SteerRequest(s.layer, s.alpha, [line(a) for a in toward], [line(a) for a in space], s.sign,
                             random=s.control == "random", seed=seed)
 
@@ -633,7 +642,8 @@ def steer_record(steer: SteerRequest | None) -> dict | None:
     if steer is None:
         return None
     return {"layer": steer.layer, "alpha": steer.alpha, "sign": steer.sign, "random": steer.random,
-            "toward": steer.toward, "reference": len(steer.reference), "seed": steer.seed}
+            "toward": steer.toward, "reference": len(steer.reference), "seed": steer.seed,
+            **({"text": steer.text} if steer.text is not None else {})}
 
 
 def drop_oldest(view: View, task: Task) -> str | None:
