@@ -1,0 +1,31 @@
+# The second task's pooling question (H3, H4 of docs/HYPOTHESES_2026-12-01.md): do WordCraft's split-notes results
+# hold on logic puzzles? 4 people x 2 categories (house colour, pet): 5-7 clues, so split deals about one clue to each
+# of the 6 agents and no agent can solve alone; with every clue an agent is right 95% (qwen3-4b) / 82% (qwen3-8b) of
+# the time in the calibration (F71), so the team that holds everything is near the ceiling and pooling is the
+# bottleneck, as WordCraft's everyone-holds-both (87.5-100%, F65). Gemma3-4B was right 20% (24% of its answers) at
+# this size; gemma3-12b was not calibrated (puzzle_recal measures it at 3 categories).
+# clues all: talk vs silenced when everyone knows everything (H2 at the ceiling); clues split: talk vs silenced vs one
+# agent holding every clue (H3); silenced split teams should stay near chance, 1 in 576 (H4: nothing to recall). The
+# share instruction is puzzle_pool_share.yaml (same puzzles and deals). Answers are scored by any agent (oracle) and by
+# the team's vote. max_tokens 1536 (at 768, 8-25% of 4x2 answers were cut, F71).
+# Units: model -> clues (all, split) -> 40 replicates: 80 per model. SWEEP_SHARDS=8, two blocks per model (one per
+# clues setting): 0-1 qwen3-4b (rtx2080; ~30 min a unit), 2-3 qwen3-8b, 4-5 gemma3-4b, 6-7 gemma3-12b (L40). Gate: unit
+# 40 (qwen3-4b, split, replicate 0: the first live run of split clues, messages and several rounds).
+name: puzzle_pool
+replicates: 40
+seed: 0
+versions: [base, all_independent, one_agent]
+models: [qwen3-4b, qwen3-8b, gemma3-4b, gemma3-12b]
+protocols:
+  - {name: fully_connected, file: configs/protocols/fully_connected.yaml}
+task:
+  clues: [all, split]
+variants:
+  - {name: tok1536, sampling: {max_tokens: 1536}}
+base:
+  task: {name: puzzle, people: 4, categories: 2, max_steps: 3, direct: true, prompts: p1}
+  engine: {max_concurrency: 1, publish_on_no_op: true}
+  sampling: {temperature: 1.0}
+  context: {max_prompt_tokens: 6000, truncation: oldest_first}
+  retries: {max_parse_attempts: 3, max_attempts: 3}
+  budget: {wall_clock_s: 7200}

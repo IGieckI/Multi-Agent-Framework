@@ -2,28 +2,35 @@
 # the made line; same targets, notes and names) with no text channel (isolated), each agent steered toward the
 # recipes in its teammates' notes that it can play now, decoys included (notes), or by a random direction of the
 # same norm on the same turns (notes_random). Nobody chooses to tell: this bypasses the telling side (F46, F61:
-# Gemma's holders do not tell). Pairs by target with renamed_made (silenced = all_independent, talk = base) and
-# renamed_made_share (share instruction). Question: is pooling by vector above silenced (0-2.5%) and near text?
+# Gemma's holders do not tell). notes_text is the vector's text twin: the same pairs on the same turns written as one
+# line ("Try one of these combinations: ...", steering via text), also told by nobody: vector - text is injection
+# against reading with the content fixed. Pairs by target with renamed_made (silenced = all_independent, talk = base)
+# and renamed_made_share (share instruction). Questions: is pooling by vector above silenced (0-2.5%) and near text?
 # With decoys an agent is pushed toward about ten recipes at once, one of them on the path (the vector is their
-# mean), so the *_nodecoys variants deal only the two path recipes: the clean test of the channel. They have no
-# text or silenced twin (renamed grids always had decoys); silenced split teams with made-up names solve 0-2.5% (F61).
-# SET layer AND alpha from k18.py (attract, dev replicates) BEFORE SUBMITTING: the values below are placeholders.
-# SWEEP_SHARDS=4 gives one model per block: 0 (qwen3-4b) on rtx2080, 1-3 (gemma3-4b, qwen3-8b, gemma3-12b) on L40
+# mean), so the *_nodecoys variants deal only the two path recipes: the clean test of the channel. Their silenced
+# twin is this grid's all_independent (renamed grids always had decoys).
+# Strength from k18.py (attract, F72): layer 0.67 (L23 of 36), alpha 0.5 for both Qwens. Gemma waits for its rescore.
+# Units: model -> variant (notes, notes_random, notes_text, notes_nodecoys, notes_nodecoys_random,
+# notes_nodecoys_text) -> 40 replicates: 240 per model (all_independent runs once per replicate with and once without
+# decoys). SWEEP_SHARDS=2: block 0 qwen3-4b (rtx2080), block 1 qwen3-8b (L40). Gate: units 0 and 80 (qwen3-4b notes
+# and notes_text, replicate 0).
 name: steer_notes
 replicates: 40
 seed: 0
-versions: [base]
-models: [qwen3-4b, gemma3-4b, qwen3-8b, gemma3-12b]
+versions: [base, all_independent]
+models: [qwen3-4b, qwen3-8b]
 protocols:
   - {name: isolated, file: configs/protocols/isolated.yaml}
 task:
   - {hints: split, decoys: true}
 variants:
-  - {name: notes, steering: {source: mates_notes, sign: 1, layer: &layer 0.5, alpha: &alpha 0.25}}
+  - {name: notes, steering: {source: mates_notes, sign: 1, layer: &layer 0.67, alpha: &alpha 0.5}}
   - {name: notes_random, steering: {source: mates_notes, control: random, layer: *layer, alpha: *alpha}}
+  - {name: notes_text, steering: {source: mates_notes, sign: 1, via: text}}
   - {name: notes_nodecoys, task: {decoys: false}, steering: {source: mates_notes, sign: 1, layer: *layer, alpha: *alpha}}
   - {name: notes_nodecoys_random, task: {decoys: false},
      steering: {source: mates_notes, control: random, layer: *layer, alpha: *alpha}}
+  - {name: notes_nodecoys_text, task: {decoys: false}, steering: {source: mates_notes, sign: 1, via: text}}
 base:
   task: {name: wordcraft, type: targeted, max_steps: 4, repeat_consumes_step: true, prompts: v2r,
          depth: 2, distractors: 6, notes: 2, allow_shortcuts: false, rename: true, mark_made: true}

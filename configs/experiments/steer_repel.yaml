@@ -1,27 +1,36 @@
 # S4a of docs/STEERING_2026-12-04.md: communication by activation vector only. Main's 40 targets, six agents with no
 # text channel (isolated), each steered every round with the pairs its teammates played in the round before: away
 # from them (repel; repel_failed: only those that failed), toward them (attract), or a random direction of the same
-# norm on the same turns (random). all_independent drops the steering: the silenced team, which should replay
-# followup's / main's silenced runs (F3, F23). The text arms are followup's fully_connected and
-# fully_connected_results on the same targets. Question: does a repelling channel beat the silenced team (F16, F69:
-# text talk converges and loses), and does it use teammates' failures (F35)?
-# SET layer AND alpha from k18.py (repel, dev replicates) BEFORE SUBMITTING: the values below are placeholders.
-# SWEEP_SHARDS=3 gives one model per block: 0-1 (qwen3-4b, llama3.2-3b) on rtx2080, 2 (gemma3-4b) on L40
+# norm on the same turns (random). repel_text is the vector's text twin: the same pairs on the same turns written as
+# one line ("Other players already tried 'a' and 'b'; ... Try a different combination.", steering via text), so a
+# gain can be credited to the vector only where it beats that line (F74: offline the line does as much for Qwen).
+# all_independent drops the steering: the silenced team, which should replay followup's / main's silenced runs (F3,
+# F23). The talking arms are followup's / main's fully_connected on the same targets. Questions: does a repelling
+# channel beat the silenced team (F16, F69: text talk converges and loses), does it use teammates' failures (F35),
+# and does the vector do more than the text line?
+# Strength from k18.py's repel scores (F74, test replicates): layer 0.67 (L23 of 36), alpha 0.5 for both Qwens:
+# repel lowers the P mass on teammates' pairs by 31 (qwen3-4b) / 45 (qwen3-8b) points, attract by 4 / 16, random by
+# 5 / 5 (all turns, run_steer), the format holds. Llama needs another strength (steer_repel_llama.yaml); Gemma waits
+# for its rescore (F75).
+# Units: model -> setting (depth 1, depth 2) -> variant (repel, repel_failed, attract, random, repel_text) -> 20
+# replicates: 200 per model. SWEEP_SHARDS=2: block 0 qwen3-4b (rtx2080), block 1 qwen3-8b (L40). Gate: units 0 and 80
+# (qwen3-4b depth 1, repel and repel_text, replicate 0).
 name: steer_repel
 replicates: 20
 seed: 0
 versions: [base, all_independent]
-models: [qwen3-4b, llama3.2-3b, gemma3-4b]
+models: [qwen3-4b, qwen3-8b]
 protocols:
   - {name: isolated, file: configs/protocols/isolated.yaml}
 task:
   - {depth: 1, distractors: 3}
   - {depth: 2, distractors: 0}
 variants:
-  - {name: repel, steering: {source: mates_actions, sign: -1, layer: &layer 0.5, alpha: &alpha 0.25}}
+  - {name: repel, steering: {source: mates_actions, sign: -1, layer: &layer 0.67, alpha: &alpha 0.5}}
   - {name: repel_failed, steering: {source: mates_failed, sign: -1, layer: *layer, alpha: *alpha}}
   - {name: attract, steering: {source: mates_actions, sign: 1, layer: *layer, alpha: *alpha}}
   - {name: random, steering: {source: mates_actions, control: random, layer: *layer, alpha: *alpha}}
+  - {name: repel_text, steering: {source: mates_actions, sign: -1, via: text}}
 base:
   task: {name: wordcraft, type: targeted, max_steps: 4, repeat_consumes_step: true, prompts: v2}
   engine: {max_concurrency: 1}

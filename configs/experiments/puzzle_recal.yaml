@@ -1,0 +1,27 @@
+# The 3-category puzzle sizes measured again with room to answer (F71: at max_tokens 768 the first answers were cut
+# before "Answer:" in 17-30% of 3x3 turns and 34-85% of 4x3 turns, both Qwens 83-85%). Same design as
+# puzzle_calibration (first round of 6 silenced agents holding every clue, 20 puzzles per size; the same puzzles, the
+# task seed comes from seed and replicate), max_tokens 1536. Llama is dropped (F71: 0-18% right, often no "Answer:"
+# line); gemma3-12b is added (the other model that uses what it is told, F46, F66). Picks puzzle_main's size for the
+# diversity and herding questions (H1, H2): one agent right about 30-60%.
+# Units: model -> size (3x3, 4x3) -> 20 replicates: 40 per model. SWEEP_SHARDS=4: block 0 qwen3-4b (rtx2080), blocks 1-3
+# (qwen3-8b, gemma3-4b, gemma3-12b) on L40. No gate: puzzle_calibration ran this design with 0 failures.
+name: puzzle_recal
+replicates: 20
+seed: 0
+versions: [all_independent]
+models: [qwen3-4b, qwen3-8b, gemma3-4b, gemma3-12b]
+protocols:
+  - {name: fully_connected, file: configs/protocols/fully_connected.yaml}
+task:
+  - {people: 3, categories: 3}
+  - {people: 4, categories: 3}
+variants:
+  - {name: tok1536, sampling: {max_tokens: 1536}}
+base:
+  task: {name: puzzle, max_steps: 3, clues: all, direct: true, prompts: p1}
+  engine: {max_concurrency: 1}
+  sampling: {temperature: 1.0}
+  context: {max_prompt_tokens: 6000, truncation: oldest_first}
+  retries: {max_parse_attempts: 3, max_attempts: 3}
+  budget: {steps: 1, wall_clock_s: 3600}

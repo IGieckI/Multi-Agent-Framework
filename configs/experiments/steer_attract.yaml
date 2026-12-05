@@ -1,21 +1,26 @@
 # S4b of docs/STEERING_2026-12-04.md: text plus vector. renamed_made_share's split teams (made-up names, the made
 # line, the share instruction; same targets, notes and names), each agent also steered toward the pairs named in the
 # messages it just received (told), or by a random direction of the same norm on the same turns (told_random).
-# Pairs by target with renamed_made_share (text only). Question: does injecting what was told move the receivers
-# that text leaves unmoved (F67: the agent that needs two steps; Gemma3-4B's receivers), and at what cost in decoys?
-# SET layer AND alpha from k18.py (attract, dev replicates) BEFORE SUBMITTING: the values below are placeholders.
-# SWEEP_SHARDS=4 gives one model per block: 0 (qwen3-4b) on rtx2080, 1-3 (gemma3-4b, qwen3-8b, gemma3-12b) on L40
+# The text arm is renamed_made_share itself (the same teams without vectors), paired by target. Questions: does
+# injecting what was told move the receivers that text leaves unmoved (F67, F72: the agent that needs two steps, the
+# vector moves it offline 1.4% -> 45%), and at what cost in decoys (F72: told decoys rise like path recipes)? F76: a
+# vector adds about a fixed number of nats, so a told pair the agent finds unthinkable stays unlikely; the made line
+# here should make the target recipe thinkable for the agent that holds the intermediate.
+# Strength from k18.py (attract, F72): layer 0.67 (L23 of 36), alpha 0.5 for both Qwens (told - text +20.6 / +10.2
+# points, format >= 99%). Gemma waits for its rescore with small alphas (F75); Llama is not in renamed_made_share.
+# Units: model -> variant (told, told_random) -> 40 replicates: 80 per model. SWEEP_SHARDS=2: block 0 qwen3-4b
+# (rtx2080), block 1 qwen3-8b (L40). Gate: unit 0 (qwen3-4b, told, replicate 0).
 name: steer_attract
 replicates: 40
 seed: 0
 versions: [base]
-models: [qwen3-4b, gemma3-4b, qwen3-8b, gemma3-12b]
+models: [qwen3-4b, qwen3-8b]
 protocols:
   - {name: fully_connected, file: configs/protocols/fully_connected.yaml}
 task:
   - {hints: split, decoys: true}
 variants:
-  - {name: told, steering: {source: told, sign: 1, layer: &layer 0.5, alpha: &alpha 0.25}}
+  - {name: told, steering: {source: told, sign: 1, layer: &layer 0.67, alpha: &alpha 0.5}}
   - {name: told_random, steering: {source: told, control: random, layer: *layer, alpha: *alpha}}
 base:
   task: {name: wordcraft, type: targeted, max_steps: 4, repeat_consumes_step: true, prompts: v2r,

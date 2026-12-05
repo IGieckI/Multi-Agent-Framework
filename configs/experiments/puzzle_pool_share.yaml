@@ -1,0 +1,25 @@
+# puzzle_pool's split teams with the instruction to tell their clues (share_clues: "The other players do not know your
+# clues: use your message to tell them what your clues say."), as hints2_share / renamed_share did for WordCraft
+# notes (F38, F61: told to share, Qwen3-8B's and Gemma3-12B's teams pooled 87.5-97.5%). Same puzzles and deals as
+# puzzle_pool (task seed from seed and replicate; the deal comes after the puzzle). Pairs by puzzle with
+# puzzle_pool's split talk team, its silenced team and its one agent holding every clue.
+# Units: model -> 40 replicates. SWEEP_SHARDS=4, one block per model: 0 qwen3-4b (rtx2080), 1-3 (qwen3-8b, gemma3-4b,
+# gemma3-12b) on L40. Gate: unit 0 (the share line is the only new piece).
+name: puzzle_pool_share
+replicates: 40
+seed: 0
+versions: [base]
+models: [qwen3-4b, qwen3-8b, gemma3-4b, gemma3-12b]
+protocols:
+  - {name: fully_connected, file: configs/protocols/fully_connected.yaml}
+task:
+  - {clues: split, share_clues: true}
+variants:
+  - {name: tok1536, sampling: {max_tokens: 1536}}
+base:
+  task: {name: puzzle, people: 4, categories: 2, max_steps: 3, direct: true, prompts: p1}
+  engine: {max_concurrency: 1, publish_on_no_op: true}
+  sampling: {temperature: 1.0}
+  context: {max_prompt_tokens: 6000, truncation: oldest_first}
+  retries: {max_parse_attempts: 3, max_attempts: 3}
+  budget: {wall_clock_s: 7200}

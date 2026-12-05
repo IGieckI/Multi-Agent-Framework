@@ -1,5 +1,7 @@
-# The second task's main grid: do WordCraft's conclusions hold on logic puzzles? LAUNCH AFTER puzzle_calibration:
-# set people / categories to the size where one agent solves about 30-60%.
+# The second task's main grid: do WordCraft's conclusions hold on logic puzzles? LAUNCH AFTER puzzle_recal: set
+# people / categories (and the models) to the size where one agent solves about 30-60%, and max_tokens to what the
+# recal shows is enough. Since 2026-12-05 the pooling half (clues split, share) runs at 4x2 in puzzle_pool(_share):
+# this grid can keep only clues all (H1, H2).
 # clues all (everyone holds every clue): the diversity and herding questions (H1, H2): silenced vs talking teams,
 # success by any agent (an oracle picks the right answer) and by the team's vote (no oracle).
 # clues split (dealt among the 6 agents, no agent can solve alone): the pooling question (H3), against one agent

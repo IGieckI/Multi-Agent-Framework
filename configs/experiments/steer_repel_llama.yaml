@@ -1,0 +1,31 @@
+# steer_repel.yaml for Llama3.2-3B, at its own strength: the one model whose teammates' pairs only the vector moves
+# (F74: the text "try something different" line leaves it at +0.4 points, F35's text blindness), so the one place a
+# vector channel can do what text cannot. Same targets, design and variants as steer_repel.yaml.
+# Strength (k18.py's repel scores, 2026-12-05): at layer 0.67 (L18) Llama's vector is not directional (attract
+# lowers teammates' pairs as much as repel: 34.7 vs 55.1 at alpha 0.5, 16.1 vs 21.4 at 1); at layer 0.5 (L14) it is
+# partly: alpha 1 repel 21.5, attract 37.1, random 57.6, no inbox 64.3 (P mass on teammates' pairs; format 88% of
+# the unsteered P, and the noise screen kept Llama answering 99% at alpha 0.8). So layer 0.5, alpha 1.
+# Units: setting (depth 1, depth 2) -> variant -> 20 replicates: 200. One block (rtx2080). Gate: units 0 and 80.
+name: steer_repel_llama
+replicates: 20
+seed: 0
+versions: [base, all_independent]
+models: [llama3.2-3b]
+protocols:
+  - {name: isolated, file: configs/protocols/isolated.yaml}
+task:
+  - {depth: 1, distractors: 3}
+  - {depth: 2, distractors: 0}
+variants:
+  - {name: repel, steering: {source: mates_actions, sign: -1, layer: &layer 0.5, alpha: &alpha 1.0}}
+  - {name: repel_failed, steering: {source: mates_failed, sign: -1, layer: *layer, alpha: *alpha}}
+  - {name: attract, steering: {source: mates_actions, sign: 1, layer: *layer, alpha: *alpha}}
+  - {name: random, steering: {source: mates_actions, control: random, layer: *layer, alpha: *alpha}}
+  - {name: repel_text, steering: {source: mates_actions, sign: -1, via: text}}
+base:
+  task: {name: wordcraft, type: targeted, max_steps: 4, repeat_consumes_step: true, prompts: v2}
+  engine: {max_concurrency: 1}
+  sampling: {temperature: 1.0}   # max_tokens, reasoning, top_p and top_k come from configs/models/models.yaml
+  context: {max_prompt_tokens: 6000, truncation: oldest_first}
+  retries: {max_parse_attempts: 3, max_attempts: 3}
+  budget: {wall_clock_s: 3600}
