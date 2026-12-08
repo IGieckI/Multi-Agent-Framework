@@ -16,6 +16,9 @@ import gc
 import hashlib
 import itertools
 import json
+import os
+import socket
+import subprocess
 import sys
 import time
 import traceback
@@ -309,6 +312,40 @@ def engine_key(cfg: RunConfig) -> tuple:
             e.log_confidence)
 
 
+CLAIM = ".claim"
+LIVE = {"PENDING", "CONFIGURING", "RUNNING", "COMPLETING", "SUSPENDED", "REQUEUED", "RESIZING"}
+
+
+def job_alive(job: str) -> bool:
+    """Whether a Slurm job is still queued or running (False when squeue cannot tell)"""
+    try:
+        out = subprocess.run(["squeue", "-h", "-j", job, "-o", "%T"], capture_output=True, text=True, timeout=60)
+    except (OSError, subprocess.SubprocessError):
+        return False
+    return out.returncode == 0 and out.stdout.strip() in LIVE
+
+
+def claim(out: Path) -> str | None:
+    """Marks the run in `out` as this job's (out/.claim: Slurm job id, host, pid). Returns the holder's line when
+    another job that is still alive holds it (two submissions of the same shard, 2026-12-07), else None. A claim left
+    by a job that is gone (killed, crashed) is taken over"""
+    out.mkdir(parents=True, exist_ok=True)
+    mark, job = out / CLAIM, os.environ.get("SLURM_JOB_ID", "")
+    me = f"{job} {socket.gethostname()} {os.getpid()}"
+    try:
+        fd = os.open(mark, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+    except FileExistsError:
+        holder = mark.read_text(encoding="utf-8").strip()
+        other = holder.split()[0] if holder else ""
+        if other and other != job and job_alive(other):
+            return holder
+        mark.write_text(me, encoding="utf-8")
+        return None
+    with os.fdopen(fd, "w", encoding="utf-8") as file:
+        file.write(me)
+    return None
+
+
 def run_units(units: list[Unit], log: EventLog) -> int:
     """Runs the units in order, reusing the loaded model while it stays the same, and returns how many runs failed.
     Every skip and failure is an event of 'log' (the runs have their own logs); a failure never stops the sweep. A
@@ -327,40 +364,49 @@ def run_units(units: list[Unit], log: EventLog) -> int:
             if finished(out):
                 log.write("sweep", "run_skipped", unit=unit.id, version=version, out=str(out), reason="finished")
                 continue
-            if engine_key(cfg) in broken:
-                failures += 1
-                log.write("sweep", "run_skipped", unit=unit.id, version=version, out=str(out),
-                          reason="model_failed_to_load", error=broken[engine_key(cfg)])
+            if (holder := claim(out)) is not None:
+                # another live job is running it: leave it to that job (evaluate reports it if that job fails)
+                log.write("sweep", "run_skipped", unit=unit.id, version=version, out=str(out), reason="claimed",
+                          holder=holder)
                 continue
-            if engine_key(cfg) != key:
-                backend = summarizer = None
-                free_gpu()
-            if (out / "summary.json").exists():
-                (out / "summary.json").unlink()  # interrupted before: run it again
-            started = time.time()
             try:
-                engine = create_engine(cfg, out, backend=backend, summarizer=summarizer)
-            except Exception as e:
-                broken[engine_key(cfg)] = repr(e)
-                failures += 1
-                backend = summarizer = key = None
-                log.write("sweep", "run_failed", unit=unit.id, version=version, out=str(out), stage="load_model",
-                          error=repr(e), traceback=traceback.format_exc())
-                continue
-            backend, summarizer, key = engine.backend, engine.summarizer, engine_key(cfg)
-            log.write("sweep", "run_started", unit=unit.id, version=version, out=str(out), engine=engine.meta["engine"])
-            try:
-                summary = asyncio.run(engine.run())
-            except Exception as e:
-                failures += 1
-                log.write("sweep", "run_failed", unit=unit.id, version=version, out=str(out), stage="run",
-                          error=repr(e), traceback=traceback.format_exc())
-                continue
-            interrupted = summary["ended_by"] in INTERRUPTED
-            failures += interrupted
-            log.write("sweep", "run_failed" if interrupted else "run_finished", unit=unit.id, version=version,
-                      out=str(out), stage="run", ended_by=summary["ended_by"], steps=summary["steps"],
-                      usage=summary["usage"], wall_s=round(time.time() - started, 3))
+                if engine_key(cfg) in broken:
+                    failures += 1
+                    log.write("sweep", "run_skipped", unit=unit.id, version=version, out=str(out),
+                              reason="model_failed_to_load", error=broken[engine_key(cfg)])
+                    continue
+                if engine_key(cfg) != key:
+                    backend = summarizer = None
+                    free_gpu()
+                if (out / "summary.json").exists():
+                    (out / "summary.json").unlink()  # interrupted before: run it again
+                started = time.time()
+                try:
+                    engine = create_engine(cfg, out, backend=backend, summarizer=summarizer)
+                except Exception as e:
+                    broken[engine_key(cfg)] = repr(e)
+                    failures += 1
+                    backend = summarizer = key = None
+                    log.write("sweep", "run_failed", unit=unit.id, version=version, out=str(out),
+                              stage="load_model", error=repr(e), traceback=traceback.format_exc())
+                    continue
+                backend, summarizer, key = engine.backend, engine.summarizer, engine_key(cfg)
+                log.write("sweep", "run_started", unit=unit.id, version=version, out=str(out),
+                          engine=engine.meta["engine"])
+                try:
+                    summary = asyncio.run(engine.run())
+                except Exception as e:
+                    failures += 1
+                    log.write("sweep", "run_failed", unit=unit.id, version=version, out=str(out), stage="run",
+                              error=repr(e), traceback=traceback.format_exc())
+                    continue
+                interrupted = summary["ended_by"] in INTERRUPTED
+                failures += interrupted
+                log.write("sweep", "run_failed" if interrupted else "run_finished", unit=unit.id, version=version,
+                          out=str(out), stage="run", ended_by=summary["ended_by"], steps=summary["steps"],
+                          usage=summary["usage"], wall_s=round(time.time() - started, 3))
+            finally:
+                (out / CLAIM).unlink(missing_ok=True)
     return failures
 
 

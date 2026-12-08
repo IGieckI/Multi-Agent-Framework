@@ -192,6 +192,15 @@ The user runs every command on the cluster and pastes the output or a screenshot
   77694–77696; renamed_made_shuffle 77697–77699; counterfactual rescore 77684–77686; steering scores gate 77834, full
   77835 (qwen3-4b), 77836 (llama), 77845 (gemma3-4b), 77846 (qwen3-8b), 77847 (gemma3-12b) (77837–77839 died on
   slurmng-n1); steer_noise_screen gate 77840, blocks 77841_0–1, 77848 (77842 died on slurmng-n1).
+- 2026-12-07: every L40 puzzle block running on slurmng-n3 died with "No space left on device", twice: 14:09-14:11
+  (`puzzle_pool` 2-7, job 77979; `puzzle_pool_share` 1-3, 77982) and 23:10 (the share's resubmission 78136). No
+  quota applies to /scratch.hpc (only to web-data and phd_student), inodes 60%, space 61% → 75% in a day: most likely
+  the shared scratch filled up for minutes (others' jobs). Since then `EventLog` waits for space (retry every 60 s,
+  up to 3 h, a line on stderr) instead of killing the block. The resubmission was also sent twice after an ssh drop
+  (78135 / 78141, 78136 / 78142; the second pair cancelled). Since then `run_units` claims each run (`<run>/.claim`: Slurm job, host, pid) and
+  skips a run a live job holds (`run_skipped`, reason `claimed`; a claim of a dead job is taken over), and
+  `scripts/check_runs.py <grid> [--apply]` finds runs whose files disagree (two writers, a cut file) and removes their
+  summary.json so they run again. Before resubmitting, always `squeue -u $USER`.
 - `sweep.py` takes the grid's file, not its name: `python scripts/sweep.py evaluate configs/experiments/<grid>.yaml`.
   Run the download's rsync lines from the repo root (on 2026-11-06 they ran one folder up and had to be moved).
 
