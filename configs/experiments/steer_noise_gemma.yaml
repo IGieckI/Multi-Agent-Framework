@@ -1,0 +1,25 @@
+# steer_noise for Gemma3-4B at its own alpha (F79): steer_noise_screen_gemma found alpha 0.032 at mid depth spreads
+# Gemma's first answers as much as shuffling (modal share -19.5 / -17.5 points against t1.0) and keeps them (answered
+# 0.98-1.00, right +3.8 / +1.3). Same design as steer_noise.yaml (6 agents, 4 rounds, main's 40 targets, silenced and
+# talking); pairs by target with diversity's gemma3-4b cells (plain, t1.5, shuffle, personas). Questions: H1 (does the
+# silenced team gain as F55 predicts, F68: gemma3-4b shuffle +20 at depth 1) and H2 (does talk pull the agents back).
+# Analysis: k25.py. One block, L40 (--exclude=slurmng-n1.cs.unibo.it,slurmng-n3.cs.unibo.it): 40 units, 80 runs.
+name: steer_noise_gemma
+replicates: 20
+seed: 0
+versions: [base, all_independent]
+models: [gemma3-4b]
+protocols:
+  - {name: fully_connected, file: configs/protocols/fully_connected.yaml}
+task:
+  - {depth: 1, distractors: 3}
+  - {depth: 2, distractors: 0}
+variants:
+  - {name: noise0.032, steering: {source: noise, layer: 0.5, alpha: 0.032}}
+base:
+  task: {name: wordcraft, type: targeted, max_steps: 4, repeat_consumes_step: true, prompts: v2}
+  engine: {max_concurrency: 1}
+  sampling: {temperature: 1.0}   # max_tokens, reasoning, top_p and top_k come from configs/models/models.yaml
+  context: {max_prompt_tokens: 6000, truncation: oldest_first}
+  retries: {max_parse_attempts: 3, max_attempts: 3}
+  budget: {wall_clock_s: 3600}

@@ -1,0 +1,32 @@
+# steer_repel.yaml for Gemma (F77, F81): six isolated agents on main's 40 targets, from round 1 told (as a text line)
+# or steered (as a vector) away from the pairs their teammates played the round before. F81: for Qwen the text line
+# ("Other players already tried 'a' and 'b'. Try a different combination.") beats the silenced team by +17.5 / +25.0
+# (17/0); offline it moves Gemma3-4B as much as Qwen (F74: -38 points on teammates' pairs). Gemma's vector is weak at
+# its safe alpha (F77: 0.032, +1.4 to +2.9 nats; at layer 0.5 repel 42.1 vs random 51.1 on all turns, gemma3-4b), so
+# the vector arms are exploratory; gemma3-12b's repel strength was never scored (not in main): same layer and alpha.
+# all_independent = the silenced team (shared by the variants); talk = main's fully_connected (gemma3-4b only).
+# Units: model -> setting (depth 1, depth 2) -> variant (repel, random, repel_text) -> 20 replicates: 120 per model,
+# 160 runs a model with the silenced. SWEEP_SHARDS=2: block 0 gemma3-4b, block 1 gemma3-12b, both L40
+# (--exclude=slurmng-n1.cs.unibo.it,slurmng-n3.cs.unibo.it). Gate: units 0 and 40 (gemma3-4b depth 1, repel and
+# repel_text, replicate 0). Analysis: k23.py.
+name: steer_repel_gemma
+replicates: 20
+seed: 0
+versions: [base, all_independent]
+models: [gemma3-4b, gemma3-12b]
+protocols:
+  - {name: isolated, file: configs/protocols/isolated.yaml}
+task:
+  - {depth: 1, distractors: 3}
+  - {depth: 2, distractors: 0}
+variants:
+  - {name: repel, steering: {source: mates_actions, sign: -1, layer: &layer 0.5, alpha: &alpha 0.032}}
+  - {name: random, steering: {source: mates_actions, control: random, layer: *layer, alpha: *alpha}}
+  - {name: repel_text, steering: {source: mates_actions, sign: -1, via: text}}
+base:
+  task: {name: wordcraft, type: targeted, max_steps: 4, repeat_consumes_step: true, prompts: v2}
+  engine: {max_concurrency: 1}
+  sampling: {temperature: 1.0}   # max_tokens, reasoning, top_p and top_k come from configs/models/models.yaml
+  context: {max_prompt_tokens: 6000, truncation: oldest_first}
+  retries: {max_parse_attempts: 3, max_attempts: 3}
+  budget: {wall_clock_s: 3600}

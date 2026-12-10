@@ -1,0 +1,28 @@
+# The "avoid" text line inside a talking team (F81): main's fully connected teams (messages and results shared), each
+# agent also given, from round 1, the line "Other players already tried 'a' and 'b'; ... Try a different
+# combination." with the pairs its teammates played the round before (steering via text: no vector). F81: in isolated
+# teams the line beats the silenced team (Qwen +17.5 / +25.0) where talk loses (-7.5 / -12.5, F16) by herding (93-97%
+# of actions on teammates' pairs). Question: does the line undo talk's herding, or does talk pull the agents back
+# (F69, F84)? Pairs by target with main's fully_connected base (talk alone) and all_independent (silenced), and with
+# steer_repel's repel_text (the line alone).
+# Units: model -> setting (depth 1, depth 2) -> 20 replicates: 40 per model, 80 runs. SWEEP_SHARDS=2: block 0
+# qwen3-4b (rtx2080), block 1 qwen3-8b (L40). Gate: unit 0 (qwen3-4b depth 1, replicate 0).
+name: steer_avoid_talk
+replicates: 20
+seed: 0
+versions: [base]
+models: [qwen3-4b, qwen3-8b]
+protocols:
+  - {name: fully_connected, file: configs/protocols/fully_connected.yaml}
+task:
+  - {depth: 1, distractors: 3}
+  - {depth: 2, distractors: 0}
+variants:
+  - {name: avoid_text, steering: {source: mates_actions, sign: -1, via: text}}
+base:
+  task: {name: wordcraft, type: targeted, max_steps: 4, repeat_consumes_step: true, prompts: v2}
+  engine: {max_concurrency: 1}
+  sampling: {temperature: 1.0}   # max_tokens, reasoning, top_p and top_k come from configs/models/models.yaml
+  context: {max_prompt_tokens: 6000, truncation: oldest_first}
+  retries: {max_parse_attempts: 3, max_attempts: 3}
+  budget: {wall_clock_s: 3600}
