@@ -184,8 +184,10 @@ class SteeringConfig(Strict):
     alpha: float = Field(default=0.25, gt=0)
     # random: a random direction instead, on the same turns and with the same norm (the control)
     control: Literal["none", "random"] = "none"
-    # noise only: one direction per agent for the whole run (agent), or a new one every round (turn)
-    redraw: Literal["agent", "turn"] = "agent"
+    # noise only: one direction per agent for the whole run (agent), a new one every round (turn), or one for every
+    # agent of the run (team): direction number `direction`, the same for every replicate (a fixed perturbed model)
+    redraw: Literal["agent", "turn", "team"] = "agent"
+    direction: int = Field(default=0, ge=0)
     # text: no vector; the same pairs on the same turns are written as one line of the prompt (the vector's text twin:
     # sign -1 "Other players already tried ...", sign 1 "Try one of these combinations: ..."). layer and alpha unused
     via: Literal["vector", "text"] = "vector"
@@ -194,6 +196,8 @@ class SteeringConfig(Strict):
     def text_has_pairs(self) -> "SteeringConfig":
         if self.via == "text" and (self.source == "noise" or self.control == "random"):
             raise ValueError("steering via text needs pairs: not with source noise or control random")
+        if (self.redraw == "team" or self.direction) and (self.source != "noise" or self.redraw != "team"):
+            raise ValueError("direction and redraw team go together, with source noise")
         return self
 
 

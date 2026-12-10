@@ -1,0 +1,49 @@
+# Answer stability under random steering as an uncertainty signal (HANDOFF section 7, "Proposed 2026-12-10"; k26.py).
+# First round only, 12 silenced agents, as diversity_screen / steer_noise_screen, with token confidence logged. In a
+# steered run every agent gets the same random direction (redraw: team), fixed across replicates: direction d is one
+# perturbed model, and its 12 agents are 12 samples of it. Per target, 8 directions x 12 samples separate the spread
+# that sampling gives (within a direction: aleatoric) from the spread the perturbation adds (between directions:
+# epistemic), against plain (no vector, 12 samples). Question: is the unsteered modal pair right less often where it
+# moves between directions, also among targets where nearly all unsteered agents agree?
+# Targets: replicates 0-19 are main's 40 (plain replays diversity_screen's t1.0 agents: same seeds, F56), 20-59 are
+# random_baseline's next 80 (shortcuts listed in docs/analysis/short200.json). Each agent's sampling seed is the same
+# in every variant, so agent k steered and unsteered is a paired draw.
+# Alphas from F75 (0.4 moves Qwen a little, 0.8 a lot at some accuracy cost; Llama moves only at 0.8); qwen3-8b was
+# never screened (same alphas as qwen3-4b). Gemma needs alphas ~25x smaller: steer_uncertainty_gemma.
+# 2,040 units per model (2 settings x 17 variants x 60 replicates). SWEEP_SHARDS=6 gives two blocks per model:
+# 0-1 qwen3-4b, 2-3 llama3.2-3b (rtx2080, ~15-18 h each), 4-5 qwen3-8b (L40). Gate: units 0 (plain) and 60 (a0.4_d0)
+name: steer_uncertainty
+replicates: 60
+seed: 0
+versions: [all_independent]
+models: [qwen3-4b, llama3.2-3b, qwen3-8b]
+protocols:
+  - {name: fully_connected12, file: configs/protocols/fully_connected12.yaml}
+task:
+  - {depth: 1, distractors: 3}
+  - {depth: 2, distractors: 0}
+variants:
+  - {name: plain}
+  - {name: a0.4_d0, steering: {source: noise, redraw: team, direction: 0, layer: 0.5, alpha: 0.4}}
+  - {name: a0.4_d1, steering: {source: noise, redraw: team, direction: 1, layer: 0.5, alpha: 0.4}}
+  - {name: a0.4_d2, steering: {source: noise, redraw: team, direction: 2, layer: 0.5, alpha: 0.4}}
+  - {name: a0.4_d3, steering: {source: noise, redraw: team, direction: 3, layer: 0.5, alpha: 0.4}}
+  - {name: a0.4_d4, steering: {source: noise, redraw: team, direction: 4, layer: 0.5, alpha: 0.4}}
+  - {name: a0.4_d5, steering: {source: noise, redraw: team, direction: 5, layer: 0.5, alpha: 0.4}}
+  - {name: a0.4_d6, steering: {source: noise, redraw: team, direction: 6, layer: 0.5, alpha: 0.4}}
+  - {name: a0.4_d7, steering: {source: noise, redraw: team, direction: 7, layer: 0.5, alpha: 0.4}}
+  - {name: a0.8_d0, steering: {source: noise, redraw: team, direction: 0, layer: 0.5, alpha: 0.8}}
+  - {name: a0.8_d1, steering: {source: noise, redraw: team, direction: 1, layer: 0.5, alpha: 0.8}}
+  - {name: a0.8_d2, steering: {source: noise, redraw: team, direction: 2, layer: 0.5, alpha: 0.8}}
+  - {name: a0.8_d3, steering: {source: noise, redraw: team, direction: 3, layer: 0.5, alpha: 0.8}}
+  - {name: a0.8_d4, steering: {source: noise, redraw: team, direction: 4, layer: 0.5, alpha: 0.8}}
+  - {name: a0.8_d5, steering: {source: noise, redraw: team, direction: 5, layer: 0.5, alpha: 0.8}}
+  - {name: a0.8_d6, steering: {source: noise, redraw: team, direction: 6, layer: 0.5, alpha: 0.8}}
+  - {name: a0.8_d7, steering: {source: noise, redraw: team, direction: 7, layer: 0.5, alpha: 0.8}}
+base:
+  task: {name: wordcraft, type: targeted, max_steps: 4, repeat_consumes_step: true, prompts: v2}
+  engine: {max_concurrency: 1, log_confidence: true}
+  sampling: {temperature: 1.0}   # max_tokens, reasoning, top_p and top_k come from configs/models/models.yaml
+  context: {max_prompt_tokens: 6000, truncation: oldest_first}
+  retries: {max_parse_attempts: 3, max_attempts: 3}
+  budget: {steps: 1, wall_clock_s: 3600}

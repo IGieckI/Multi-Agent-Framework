@@ -431,8 +431,12 @@ class Engine:
         s = self.cfg.steering
         if s is None:
             return None
-        seed = call_seed(self.cfg.run.seed, self.cfg.run.replicate, f"steer:{agent}",
-                         0 if s.source == "noise" and s.redraw == "agent" else t, 0)
+        if s.redraw == "team":
+            # one direction for the team and every replicate: the agents sample one perturbed model
+            seed = call_seed(self.cfg.run.seed, 0, f"steer:team{s.direction}", 0, 0)
+        else:
+            seed = call_seed(self.cfg.run.seed, self.cfg.run.replicate, f"steer:{agent}",
+                             0 if s.source == "noise" and s.redraw == "agent" else t, 0)
         if s.source == "noise":
             return SteerRequest(s.layer, s.alpha, random=True, seed=seed)
         if s.source in ("mates_actions", "mates_failed"):
