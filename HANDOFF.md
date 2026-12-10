@@ -1,9 +1,54 @@
-# Handoff: state of the project and plan (2026-12-05)
+# Handoff: state of the project and plan (2026-12-09)
 
-For a new Claude session picking up this work. Read this file, then `FINDINGS.md` (76 numbered findings with their
+For a new Claude session picking up this work. Read this file, then `FINDINGS.md` (84 numbered findings with their
 evidence and status), then `docs/LITERATURE_2026-11-22.md` (the related work checked so far),
 `docs/HYPOTHESES_2026-12-01.md` (what the diversity and puzzle grids test) and `docs/STEERING_2026-12-04.md`
 (communication by activation steering: assessment, literature, experiments S0–S5).
+
+**State on 2026-12-10 (later): the stability idea is implemented and its grids prepared (F85).** `k26.py` part 1 on
+the existing screens: stability under random steering does not predict whether the agents' modal pair is right (AUROC
+0.42–0.56, as agreement and confidence; F85). The clean test (8 fixed team-wide directions × 12 samples, 120 targets,
+confidence logged; new run config option `steering.redraw: team` + `direction`) is `steer_uncertainty` and
+`steer_uncertainty_gemma`, ~95 GPU-hours, commands in section 7 ("Prepared 2026-12-10"). Checked statically: every
+old grid expands as at HEAD, the direction seed is one per index across agents, rounds, replicates and models; k26
+part 2 tested on relabelled screen runs. Not committed, not run.
+
+**State on 2026-12-10: giano's Python environment was purged and rebuilt.** The 40-day scratch purge deleted the
+`.py` sources of the uv Python (`$MAS_SCRATCH/python`), most of the venv and 8 empty `framework/**/__init__.py` of the
+main checkout (section 3, "Scratch purge"). The puzzle_pool / puzzle_pool_share resubmission of 2026-12-09 (arrays
+78257 = puzzle_pool blocks 3–7, 78259 = puzzle_pool_share blocks 1–3) lost the last four blocks to start: puzzle_pool
+block 7 and puzzle_pool_share blocks 1–3 died at Python startup (`No module named 'encodings'`, all on slurmng-n2);
+puzzle_pool blocks 3–6 finished with 0 failed runs (78258 n4, 78286 n2, 78287 n4, 78296 n3), with a dirty checkout
+recorded in their `meta.json` (the 8 missing `__init__.py`; same code otherwise). Rebuilt the same day with the
+recorded versions (Python 3.11.18, torch 2.11.0+cu128, transformers 5.22.0, accelerate 1.15.0, sentence-transformers
+6.2.0, numpy 2.4.6, pydantic 2.14.2), `git restore framework/`, `download_models.py` for the five models (small files
+and the encoder re-fetched). Next on giano: resubmit puzzle_pool block 7 and puzzle_pool_share blocks 1–3 (commands
+in section 3), then delete `$MAS_SCRATCH/{python,venvs/mas,venvs/uv}.purged`. Still not committed or pushed: the three
+grids of 2026-12-09 (`steer_avoid_talk`, `steer_repel_gemma`, `steer_noise_gemma`), so giano cannot run them yet.
+
+**Tutor exchange, 2026-12-10.** The user reported the steering results (F81–F84) to the tutor, who linked random
+steering to papers that use it to separate epistemic from aleatoric uncertainty, and noted that decoding-time
+methods (temperature) sample the same distribution while prompts and steering change it. The user's reply proposes a
+new offline test, answer stability under random steering as an uncertainty signal (section 7, "Prepared
+2026-12-10", F85), and asks the tutor for the papers' references (pending). Earlier in the same thread (2026-12-09/10)
+the tutor asked to prefer a smaller task on which many conditions can be mapped over a slower, more
+interesting one, and the user answered that the **2-category puzzle** will be the main puzzle task (a 3-category run
+of Qwen3-4B takes 30–45 min); this replaces the 4×3 `puzzle_main` proposed below (section 7, Next 2026-12-09, item 1).
+The tutor sees steering as a "Pandora's box" (any subset of layers) worth keeping as a window on future work.
+
+**State on 2026-12-09: the second steering round and puzzle_recal analysed (F77–F84).** All downloads checked (section
+3). In short: Gemma's vectors are valid at alpha 0.032 but weak, +1.4 to +2.9 nats, with a cliff before 0.125 (F77);
+offline, the whole plan written as a message moves the agent that needs two steps more than the vector (Qwen +51 / +60
+points), the recipe stated as a fact does not (F78); Gemma noise at 0.032 spreads answers like shuffling (F79);
+puzzles at 1536 tokens are no longer cut, 4×3 fits qwen3-4b, qwen3-8b, gemma3-12b, and the two-category answer
+format now loses 20–27% of Qwen's turns (F80). Live steering: **the text twin of the repel vector ("others already
+tried 'a' and 'b'. Try a different combination.") beats the silenced team, Qwen +17.5 / +25.0 (17/0)**, the vector
+does less, Llama's play moves only under the vector without gaining (F81); steering receivers toward what they were
+told costs −17.5 / −22.5 (it pushes decoys, F82); notes as vectors carry nothing: the vector moves single items, not
+pairs, while the same pairs as a one-line instruction solve 100% without decoys (F83); noise per agent: H1 and H2
+again (F84). New scripts k22–k25, k20 part 3. Prepared (not submitted, section 7 "Next (2026-12-09)"):
+`steer_avoid_talk`, `steer_repel_gemma`, `steer_noise_gemma`. puzzle_pool blocks 3–7 and puzzle_pool_share 1–3 still
+run on giano (k21 waits for them). Not committed.
 
 **State on 2026-12-05 (evening): second round prepared, not yet submitted.** The user wants steering tested as a
 main line, not a side one. Prepared (section 7, "Next (2026-12-05, second round)"): `steering.via: text` (the
@@ -100,9 +145,9 @@ team's token budget). The research question: does communication between agents h
 | `scripts/slurm/` | `env.sh` (scratch paths), `setup_giano.sh` (one-time setup), `sweep.sbatch` (job array) |
 | `configs/models/models.yaml` | model registry: HF id, pinned revision, sampling policy; `teams:` mixed teams a grid can name as a model (`mix-qgl`: qwen3-4b, gemma3-4b, llama3.2-3b in turn) |
 | `configs/protocols/*.yaml` | protocols; used so far: isolated, fully_connected, fully_connected3, fully_connected_results, fully_connected_messages, fully_connected_failures, star2 (= "star", 3 agents), star6 |
-| `configs/experiments/*.yaml` | grids: pilot, prompt_v2_check, main, followup, random_baseline, hints, hints2, hints2_share, hints2_use, hints2_8b, hints2_8b_share (both extended to 80 replicates), hints2_12b, hints2_12b_share, hints2_made, mixed, mixed_hints, hints2_share_pub, hints2_channels, hints2_channels_share, hints2_ex2, renamed, renamed_share, chain, chain_hints, size12, confidence_check, renamed_made, renamed_made_share, diversity_screen, diversity, renamed_made_shuffle, puzzle_calibration, puzzle_main (not run), steer_noise_screen, steer_noise_screen_gemma, steer_repel / steer_repel_llama / steer_attract / steer_notes / steer_noise, puzzle_recal, puzzle_pool, puzzle_pool_share (not run), smoke_mock, smoke_hf, smoke_models |
+| `configs/experiments/*.yaml` | grids: pilot, prompt_v2_check, main, followup, random_baseline, hints, hints2, hints2_share, hints2_use, hints2_8b, hints2_8b_share (both extended to 80 replicates), hints2_12b, hints2_12b_share, hints2_made, mixed, mixed_hints, hints2_share_pub, hints2_channels, hints2_channels_share, hints2_ex2, renamed, renamed_share, chain, chain_hints, size12, confidence_check, renamed_made, renamed_made_share, diversity_screen, diversity, renamed_made_shuffle, puzzle_calibration, puzzle_main (not run), steer_noise_screen, steer_noise_screen_gemma, steer_repel / steer_repel_llama / steer_attract / steer_notes / steer_noise, puzzle_recal, puzzle_pool, puzzle_pool_share, steer_avoid_talk / steer_repel_gemma / steer_noise_gemma (not run), steer_uncertainty / steer_uncertainty_gemma (not run), smoke_mock, smoke_hf, smoke_models |
 | `prompts/v1`, `v2`, `v2r`, `v3` | templates; v2 differs from v1 only in the WordCraft rules (the example framed as another game); v2r: made-up example, no "real-world intuition" (for `task.rename`); v3: v2 plus the example one round later (F60); select with `task.prompts` |
-| `FINDINGS.md` | every finding from results, F1–F76 |
+| `FINDINGS.md` | every finding from results, F1–F85 |
 | `docs/results.html` | the results web page (git-ignored, see section 6) |
 | `docs/analysis/` | the analysis scripts behind F30–F76 (k1–k20) and the page (`README.md` lists them) |
 | `docs/STEERING_2026-12-04.md` | the steering plan: assessment of the idea, literature on latent communication, S0–S5, what was implemented |
@@ -201,6 +246,86 @@ The user runs every command on the cluster and pastes the output or a screenshot
   skips a run a live job holds (`run_skipped`, reason `claimed`; a claim of a dead job is taken over), and
   `scripts/check_runs.py <grid> [--apply]` finds runs whose files disagree (two writers, a cut file) and removes their
   summary.json so they run again. Before resubmitting, always `squeue -u $USER`.
+- **2026-12-08: slurmng-n3 is the cause, not the shared scratch.** 78135 (puzzle_pool 2-7, old code): block 2 ran on
+  slurmng-n4 and finished (0 failed); blocks 3-7 all landed on slurmng-n3 one after another and each died with
+  `OSError: [Errno 28] No space left on device` right after writing `shard_started`, before any unit (exit 1; 0 runs):
+  the traceback is the `flush()` of that first line of `runs/<grid>/sweep/shard*.jsonl` (sweep.py:53), yet Slurm's own
+  .out/.err written from n3 arrived. Test job 78160 (2026-12-09, after another user's 16 h job there) found n3
+  healthy: /scratch.hpc is the same giara export (74%, inodes 60%), / 74%, /tmp 1%, writes to scratch and /tmp work.
+  So the fault is intermittent, tied to n3 but not visible at rest. With the space wait in `EventLog` (new code), a
+  passing fault costs a pause and a stderr line (`... No space left on device, retrying in 60 s`), so n3 can be
+  used again; those lines tell when it happens. Keep n1 excluded until its own check passes.
+  /scratch.hpc had 1.3 TB free (75%). Every ENOSPC so far (77979, 77982, 78136) happened on n3 and never on another
+  node, so n3 is a "black hole" like n1: a full local disk or a broken NFS mount there, which makes a job fail in
+  seconds while Slurm keeps sending the next one to the free node. puzzle_pool now has 360 runs (blocks 0-2), 0 broken,
+  600 unfinished (blocks 3-7). Exclude both nodes on L40: `--exclude=slurmng-n1.cs.unibo.it,slurmng-n3.cs.unibo.it`.
+  The space wait in `EventLog` does not help on a broken node: a block would hold the GPU for up to 3 h per write.
+- 2026-12-09 check (squeue empty): finished with 0 unfinished, 0 broken, 0 failed runs: puzzle_recal (160 runs),
+  steer_attract (160), steer_noise (160), steer_noise_screen_gemma (200), steer_notes (640 distinct), steer_repel
+  (480), steer_repel_llama (240); steering scores 77925/77926, 77955/77956 (gemma3-4b, gemma3-12b), 77957/77958
+  (qwen3-4b, qwen3-8b) ended with their cache check (max 0.75-3.0 nats, the bf16 range of F67/F75). Not done:
+  puzzle_pool blocks 3-7 (600 runs) and puzzle_pool_share 1-3 (120): after 78135/78136 died on n3 they were never
+  resubmitted; the n1 check (ecc_n1.out) was never submitted either. (Later that day they were resubmitted as 78257
+  and 78259; see "Scratch purge" below.)
+- **Scratch purge (2026-12-10).** /scratch.hpc deletes files not *accessed* for 40 days. Python imports the `.pyc`
+  in `__pycache__` and only stats the `.py`, so sources that never change look unused and get deleted: the uv
+  Python's stdlib (10 `.py` of hundreds left), most of the venv's `site-packages`, the main checkout's empty
+  `__init__.py` files (`git status` showed ` D framework/**/__init__.py`), small files of the HF cache (tokenizer and
+  config files, the sentence encoder). Symptom: a job dies in seconds with `Fatal Python error: init_fs_encoding ...
+  ModuleNotFoundError: No module named 'encodings'` and `sys.path = ['/install/lib/python311.zip', ...]` (Python
+  cannot find `lib/python3.11/os.py` and falls back to its build prefix); the free node then takes every next job (a
+  black hole, here slurmng-n2). Jobs already running are unaffected (their modules are loaded). Checks:
+  ```bash
+  P=$MAS_SCRATCH/python/cpython-3.11-linux-x86_64-gnu; ls $P/lib/python3.11/os.py
+  find $P/lib/python3.11 -name '*.py' | wc -l; git status --short | grep -v '^??'
+  ```
+  Rebuild (2026-12-10; run on the login node; `nohup` because ssh drops killed a foreground pip twice, and TMPDIR on
+  scratch because the login node's /tmp is a 7.9 GB RAM disk shared with others):
+  ```bash
+  cd /scratch.hpc/giacomo.antonelli4/Multi-Agent-Framework; source scripts/slurm/env.sh
+  git restore framework/
+  mv $MAS_SCRATCH/python $MAS_SCRATCH/python.purged; mv $MAS_VENV $MAS_VENV.purged
+  mv $MAS_SCRATCH/venvs/uv $MAS_SCRATCH/venvs/uv.purged
+  ls $MAS_VENV.purged/lib/python3.11/site-packages | sed -n 's/\.dist-info$//p' | grep -vi '^multi_agent' \
+    | sed 's/^\(.*\)-\([^-]*\)$/\1==\2/' > $MAS_SCRATCH/old_versions.txt     # the versions the runs used
+  python3 -m venv $MAS_SCRATCH/venvs/uv && $MAS_SCRATCH/venvs/uv/bin/pip install uv
+  $MAS_SCRATCH/venvs/uv/bin/uv venv --seed --python 3.11.18 $MAS_VENV
+  mkdir -p $MAS_SCRATCH/tmp
+  nohup bash -c 'set -e; export TMPDIR=$MAS_SCRATCH/tmp; P=$MAS_VENV/bin/python; C=$MAS_SCRATCH/old_versions.txt
+  $P -m pip install --timeout 30 --retries 10 -c $C torch --index-url https://download.pytorch.org/whl/cu128 --extra-index-url https://pypi.org/simple
+  $P -m pip install --timeout 30 --retries 10 -c $C -e ".[text]"
+  rm -rf $MAS_SCRATCH/tmp; echo INSTALL_DONE' > $MAS_SCRATCH/install.log 2>&1 &
+  # when install.log ends with INSTALL_DONE:
+  source $MAS_VENV/bin/activate; python -m pip check
+  CUDA_VISIBLE_DEVICES="" python -c "import torch, transformers, framework.engine.engine; print(torch.__version__, transformers.__version__)"
+  python scripts/download_models.py <grid>      # re-fetches purged cache files at the pinned revisions
+  ```
+  `old_versions.txt` (68 pins) stays in `$MAS_SCRATCH` for the next rebuild; the runs' `meta.json`
+  (`environment.libraries`) also records the main versions. Expect the purge again about 40 days after a rebuild
+  (around 2027-01-19): check before submitting after any long pause. Proposed, not done: an interpreter check at the
+  top of `sweep.sbatch` (`python -c "import encodings, torch, framework.engine.engine"`) so a broken environment exits
+  with a clear message; ask the admins whether venvs on scratch are meant to be purged.
+- Resubmission after the rebuild (2026-12-10, giano, main checkout, `squeue` empty):
+  ```bash
+  X=--exclude=slurmng-n1.cs.unibo.it,slurmng-n3.cs.unibo.it
+  SWEEP_SHARDS=8 sbatch $X --array=7 scripts/slurm/sweep.sbatch configs/experiments/puzzle_pool.yaml
+  SWEEP_SHARDS=4 sbatch $X --array=1-3 scripts/slurm/sweep.sbatch configs/experiments/puzzle_pool_share.yaml
+  ```
+  Job IDs not yet recorded. When they end: `sweep.py evaluate` both grids (0 unfinished), download
+  `run_puzzle_pool/`, `run_puzzle_pool_share/`, analyse with k21. Blocks 3–6 of 78257 record a dirty checkout (the
+  purged `__init__.py`), not a code change.
+- Job IDs 2026-12-05 → 12-07 (second round, all analysed 2026-12-09): steer_noise_screen_gemma 77922 (resubmitted
+  77974: skipped all); steer_noise gate 77923, blocks 77924 (resubmitted 77972 / 77973: skipped all); steering scores
+  77925 / 77955 (gemma3-4b), 77926 / 77956 (gemma3-12b), 77957 (qwen3-4b plan), 77958 (qwen3-8b plan); steer_repel gate
+  77959, blocks 77961 / 77962; steer_repel_llama gate 77963, block 77964; steer_attract gate 77965, blocks 77966 /
+  77967; steer_notes gate 77968, blocks 77969 / 77970; puzzle_recal 77975, 77976. steer_noise(_screen_gemma) ran on
+  `51ebd72`, the rest on `c93ac75`, all clean.
+- HF cache (`/scratch.hpc/giacomo.antonelli4/hf`, the only model store: `/scratch.hpc/models` is another user's
+  empty folder, there is no shared cache): files are stored once in `hub/blobs/xx/<sha>` and the `models--*` folders
+  only link to them, so `rm -rf models--X` frees nothing. Use `scripts/clean_hf_cache.py` (report; `--drop <ids>
+  --delete`). 2026-12-08: the six pilot-only models were dropped (35.7 GB; SmolLM2-1.7B alone 21 GB); the cache holds
+  qwen3-4b, qwen3-8b, gemma3-4b, gemma3-12b, llama3.2-3b and the sentence encoder (64.8 GB). The pilot grids need
+  `download_models.py` again before they can run.
 - `sweep.py` takes the grid's file, not its name: `python scripts/sweep.py evaluate configs/experiments/<grid>.yaml`.
   Run the download's rsync lines from the repo root (on 2026-11-06 they ran one folder up and had to be moved).
 
@@ -244,6 +369,28 @@ The user runs every command on the cluster and pastes the output or a screenshot
 | steer_noise_screen | 12-04 → 12-05 | a random steering direction per agent, alpha 0.1–0.8, first round of 12 agents; 480 (F75; Gemma invalid) | `run_steer_noise_screen/` |
 
 ## 5. What we know (details and numbers in FINDINGS.md)
+
+New on 2026-12-09 (F77–F84; steering second round, puzzle recal):
+- **A text line saying what teammates already tried beats the silenced team** (F81): six isolated Qwen agents told
+  "Other players already tried 'a' and 'b'. Try a different combination." solve +25.0 (qwen3-4b, 10/0) and +17.5
+  (qwen3-8b, 7/0) over silenced, +37.5 / +25.0 over talk; the repel vector +12.5 / +10.0 (12/3 pooled), below the
+  line. Isolated Qwen agents replay their own failed pair (63–71% of actions); the line cuts that to 28–40% and
+  doubles new pairs. Llama ignores the line; the vector moves its play (−43 points on teammates' pairs) but not its
+  success (its agents already disagree).
+- **Live, a steering vector delivers items, not pairs** (F82, F83): toward told pairs it raises uptake of told decoys
+  (+15 to +16 points at round 1 with the same inbox) and costs −22.5 / −17.5 against the text team; toward teammates'
+  notes it solves 0–5% even without decoys, because it makes agents play one of the pair's items with another partner
+  (56% vs 30% random) and garble made-up names. The same notes as one instruction line ("Try one of these
+  combinations") solve 100% without decoys (40/0), 5–15% with them.
+- **The plan, not the recipe, moves the two-step agent** (F78, offline): a message "first make X with a and b, then
+  combine X and Y" +51 / +60 points (Qwen), +17 (Gemma3-12B), above the vector; "a and b make X" +2 / +11. It sends
+  the agent that already made X back to step one (remake push).
+- **Gemma** (F77, F79): vectors valid but weak at alpha ≤ 0.032 (linear, +3 nats; random breaks Gemma by 0.125);
+  noise at 0.032 spreads its first answers like shuffling (modal −19.5 / −17.5) and keeps them.
+- **Noise as diversity** (F84): Qwen3-4B's silenced gap +22.1 as F55 predicts, agents −9.6, team +12.5 (6/1); talk
+  pulls the steered agents back together (−10).
+- **Puzzles** (F80): at 1536 tokens 4×3 puts qwen3-4b 57%, qwen3-8b 58%, gemma3-12b 28% of agents right (6 agents
+  65–95%); gemma3-4b 3%. A two-category format line loses 20–27% of Qwen's 4×3 answers.
 
 New on 2026-12-05, second analysis (F76, offline): a vector adds a near-constant +9 to +15 nats to its pair; text
 adds +1 to +7, except +18 to +25 to the agent that can play the told pair now. The one-step case F72 left open
@@ -378,8 +525,13 @@ Earlier:
   F72–F75 (and cross-references in F35, F67, F68), `docs/analysis/k19.py` and its README line,
   `docs/STEERING_2026-12-04.md`'s results section, and the downloaded `run_steer/`, `run_steer_noise_screen/` and other
   `run_*/` folders (the user commits those).
+- 2026-12-09: not committed: FINDINGS F77–F84 (and the status lines of F67–F76), this file, `docs/analysis/k20.py`
+  (part 3), `k22.py`–`k25.py`, the README table, `docs/STEERING_2026-12-04.md`'s second-round results, the grids
+  `steer_avoid_talk`, `steer_repel_gemma`, `steer_noise_gemma`, and the downloaded folders of the second round. No
+  framework code changed.
 - **Steering** (2026-12-04): run config `steering` (`source`: mates_actions, mates_failed, told, mates_notes, noise;
-  `sign`, `layer` (index, or fraction of the depth below 1), `alpha`, `control: random`, `redraw`). The engine builds a
+  `sign`, `layer` (index, or fraction of the depth below 1), `alpha`, `control: random`, `redraw`; since 2026-12-10
+  `redraw: team` with `direction: <n>` gives every agent of the run direction n, the same for every replicate). The engine builds a
   `SteerRequest` per turn (same for its retries) and logs `steering` in every `llm_call`; hf_local builds the vector
   in the call's own prompt before seeding (`completion.meta.steering`: layer, scale); mock agents ignore it; the
   silencing and single-agent baselines drop it unless the source is noise. **Scale**: alpha × the residual's norm at
@@ -612,7 +764,117 @@ download to `run_steer/`, analyse with `k18.py`, which picks the strength on eve
 prepared but not submitted: `steer_repel`, `steer_attract`, `steer_notes` (layer and alpha are placeholders: use layer
 0.67 and alpha 0.5 for Qwen, F72 / F74), `steer_noise` (alpha 0.8 for qwen3-4b and llama, F75).
 
-### Next (2026-12-05, second round): prepared, to submit (commands below)
+### Done 2026-12-09: the second round analysed (F77–F84)
+
+Downloads checked (section 3: events = distinct runs, `[]` unfinished, `0 failed runs`, clean `51ebd72` /
+`c93ac75`). k18 on `run_steer_gemma` (F77), k20 part 3 on `run_steer_plan` + `run_steer_gemma` (F78), k19 (F79), new
+k22 (puzzle_recal, F80), k23 (steer_repel(_llama), F81), k24 (steer_attract, steer_notes, F82, F83), k25 (steer_noise,
+F84). F71, F72, F75, F76 closed; F67, F68, F69, F73, F74 extended.
+
+### Prepared 2026-12-10: answer stability under random steering as an uncertainty signal (F85, `k26.py`, `steer_uncertainty`)
+
+Promised to the tutor (section top, "Tutor exchange").
+- **Why.** A silenced team gains only where its agents disagree (F55). Token probability tracks agreement, not
+  correctness (F57), so "all agree and right" and "all agree and wrong" look the same from outside. Sampling (12 draws
+  of one distribution) measures aleatoric spread; a random direction is a slightly different model. Hypothesis: an
+  answer the model really knows survives the perturbation, a confidently wrong one flips.
+- **Offline first (k26 part 1, F85): no.** On main's 40 targets (diversity_screen t1.0 reference, steer_noise_screen(_gemma),
+  size12 confidence) stability's AUROC for "modal pair right" is 0.42–0.56 at every alpha, as agreement and confidence;
+  Qwen3-4B's steered right answers move as much as wrong ones. Confidently wrong targets are common (qwen3-4b: 19 of
+  32 agreeing targets). Instability tracks the silenced team's gain only where disagreement already does (Llama,
+  Gemma, ρ ≈ +0.4). Limits: 40 targets, direction mixed with sampling (each agent its own direction and seed).
+- **The clean test, prepared (not run):** `steer_uncertainty` (qwen3-4b, llama3.2-3b, qwen3-8b; alphas 0.4, 0.8) and
+  `steer_uncertainty_gemma` (gemma3-4b; 0.016, 0.032). First round, 12 silenced agents, `log_confidence` on; per alpha
+  8 directions with `steering.redraw: team` (every agent of the run gets direction number `steering.direction`, the
+  same for every replicate: 8 fixed perturbed models), plus `plain` (no vector). 120 targets: replicates 0–19 =
+  main's 40 (plain replays diversity_screen's t1.0 agents, a reproducibility check), 20–59 = random_baseline's next 80
+  (shortcuts in `short200.json`). Every agent's sampling seed is the same in all variants (paired flips). k26 part 2:
+  pooled entropy = within-direction (aleatoric) + between-direction (epistemic, Miller-Madow corrected), stability,
+  direction flips, AUROCs on all / agreeing targets and by depth. Tested only on relabelled screen runs.
+- Units: 2,040 per model (2 settings × 17 variants × 60 replicates), 12 calls each. `steer_uncertainty` SWEEP_SHARDS=6:
+  blocks 0–1 qwen3-4b (rtx2080, ~15 h each from the screen's 54 s per run), 2–3 llama3.2-3b (rtx2080, ~18 h each),
+  4–5 qwen3-8b (L40, ~10 h each, estimated from main's 2.4 s per call); `steer_uncertainty_gemma` one L40 block (~9 h,
+  16 s per run in the Gemma screen). About 95 GPU-hours; gates on units 0 (plain) and 60 (first direction).
+- Commands (local machine first: commit and push; see the commit lines given 2026-12-10). On giano, main checkout,
+  **only once `squeue -u $USER` is empty** (the puzzle_pool / puzzle_pool_share resubmission first):
+  ```bash
+  cd /scratch.hpc/giacomo.antonelli4/Multi-Agent-Framework
+  source scripts/slurm/env.sh && source "$MAS_VENV/bin/activate"
+  squeue -u $USER; git status --short | grep -v '^??'     # both empty
+  git pull
+  for g in steer_uncertainty steer_uncertainty_gemma; do python scripts/sweep.py plan configs/experiments/$g.yaml; done
+  # expect 6120 and 2040 distinct runs
+  X=--exclude=slurmng-n1.cs.unibo.it,slurmng-n3.cs.unibo.it
+
+  G=configs/experiments/steer_uncertainty.yaml
+  GATE=$(SWEEP_SHARDS=6120 sbatch --parsable --partition=rtx2080 --array=0,60 --time=00:45:00 scripts/slurm/sweep.sbatch $G)
+  SWEEP_SHARDS=6 sbatch --dependency=afterok:$GATE --kill-on-invalid-dep=yes --partition=rtx2080 --array=0-3 scripts/slurm/sweep.sbatch $G
+  SWEEP_SHARDS=6 sbatch --dependency=afterok:$GATE --kill-on-invalid-dep=yes $X --array=4-5 scripts/slurm/sweep.sbatch $G
+
+  G=configs/experiments/steer_uncertainty_gemma.yaml
+  GATE=$(SWEEP_SHARDS=2040 sbatch --parsable $X --array=0,60 --time=00:45:00 scripts/slurm/sweep.sbatch $G)
+  SWEEP_SHARDS=1 sbatch --dependency=afterok:$GATE --kill-on-invalid-dep=yes $X --array=0 scripts/slurm/sweep.sbatch $G
+  ```
+  Gate check (login node, JSON only): in `runs/steer_uncertainty/*__a0.4_d0/all_independent/seed0_rep0/events.jsonl`
+  every `llm_call` has the same `steering.seed` and a `completion.meta.confidence`; the plain run has confidence and no
+  steering. Download to `run_steer_uncertainty/` and `run_steer_uncertainty_gemma/` (section 3), then
+  `python3 docs/analysis/k26.py docs/analysis`.
+
+### Next (2026-12-09): prepared (yaml only, expanded statically) and proposed
+
+Steering stays a main line. What the round says: injection is a forceful but unselective, item-level push (F82, F83);
+what worked is text that says *what was already done* (F81) or *what to do next* (F78, F83's instruction line). The
+prepared grids follow the one that beat the silenced team; the vector arms that remain are Gemma's only.
+
+| grid | what | runs | partition | gate |
+|---|---|---|---|---|
+| `steer_avoid_talk` | main's fully connected Qwen teams + the "already tried, try something different" line: does it undo talk's herding (F81, F16)? pairs with main base / all_independent and steer_repel's repel_text | 80 | block 0 rtx2080 (qwen3-4b), 1 L40 (qwen3-8b) | unit 0 |
+| `steer_repel_gemma` | steer_repel for gemma3-4b, gemma3-12b: repel and random vectors (L0.5, a0.032, exploratory, F77), repel_text (F74: offline the line works for Gemma) | 320 | L40, blocks 0–1 | units 0, 40 |
+| `steer_noise_gemma` | steer_noise for gemma3-4b at alpha 0.032 (F79): H1, H2 against diversity's gemma3-4b cells | 80 | L40, one block | unit 0 |
+
+Commands (giano, main checkout, **only once `squeue -u $USER` is empty**: puzzle_pool blocks 3–7 and puzzle_pool_share
+1–3 still run, and a pull while they run changes their provenance, F41). Models are in the cache. The local machine
+first commits and pushes the three yaml files.
+
+```bash
+cd /scratch.hpc/giacomo.antonelli4/Multi-Agent-Framework
+source scripts/slurm/env.sh && source "$MAS_VENV/bin/activate"
+git pull
+for g in steer_avoid_talk steer_repel_gemma steer_noise_gemma; do python scripts/sweep.py plan configs/experiments/$g.yaml; done
+# expect 80, 320, 80 distinct runs
+X=--exclude=slurmng-n1.cs.unibo.it,slurmng-n3.cs.unibo.it
+
+G=configs/experiments/steer_avoid_talk.yaml
+GATE=$(SWEEP_SHARDS=80 sbatch --parsable --partition=rtx2080 --array=0 --time=00:45:00 scripts/slurm/sweep.sbatch $G)
+SWEEP_SHARDS=2 sbatch --dependency=afterok:$GATE --kill-on-invalid-dep=yes --partition=rtx2080 --array=0 scripts/slurm/sweep.sbatch $G
+SWEEP_SHARDS=2 sbatch --dependency=afterok:$GATE --kill-on-invalid-dep=yes $X --array=1 scripts/slurm/sweep.sbatch $G
+
+G=configs/experiments/steer_repel_gemma.yaml
+GATE=$(SWEEP_SHARDS=240 sbatch --parsable $X --array=0,40 --time=00:45:00 scripts/slurm/sweep.sbatch $G)
+SWEEP_SHARDS=2 sbatch --dependency=afterok:$GATE --kill-on-invalid-dep=yes $X --array=0-1 scripts/slurm/sweep.sbatch $G
+
+G=configs/experiments/steer_noise_gemma.yaml
+GATE=$(SWEEP_SHARDS=40 sbatch --parsable $X --array=0 --time=00:45:00 scripts/slurm/sweep.sbatch $G)
+SWEEP_SHARDS=1 sbatch --dependency=afterok:$GATE --kill-on-invalid-dep=yes $X --array=0 scripts/slurm/sweep.sbatch $G
+```
+
+Download as in section 3 (`run_steer_avoid_talk/`, `run_steer_repel_gemma/`, `run_steer_noise_gemma/`); k23 and k25 read
+them once there. The n1 check (`ecc_n1.out`, section 3) is still to submit.
+
+Proposed, need code first (prepare on the user's OK):
+1. **Superseded 2026-12-10** (the user told the tutor the main puzzle task is the 2-category one; rethink around
+   puzzle_pool's 4×2 once k21 runs). **Puzzle prompt p2 + `puzzle_main`** (F80): a format line and example with three categories ("name: item, item,
+   item", one item per category in the listed order), checked on a 4×3 recal (qwen3-4b, qwen3-8b, gemma3-12b, 20
+   puzzles, 60 runs); then `puzzle_main` at 4×3, clues all, those three models, max_tokens 1536, versions base /
+   all_independent / one_agent, 40 puzzles (360 runs), qwen3-4b on L40 or `wall_clock_s` 7200 (88 s a call on rtx2080).
+2. **Holders tell a plan** (F78, live): a share-instruction variant asking holders to tell how their recipe leads to the
+   target ("make X with a and b, then X and Y make T" once both are known), on renamed_made_share's teams; the agent
+   holding the intermediate must not be sent back to step one (F78's remake push).
+3. The avoid line where talk hurts most next: 12 agents (size12), puzzles (answers already given instead of pairs
+   tried: diversity for any-of-6, against the vote).
+Still open, not prepared: graded asymmetry, a second 8B family, the pages (results.html), C5.
+
+### Next (2026-12-05, second round): done (submitted 2026-12-05, analysed 2026-12-09)
 
 Steering is a main line (the user, 2026-12-05). Everything in this list is prepared and checked statically.
 
@@ -629,6 +891,14 @@ Steering is a main line (the user, 2026-12-05). Everything in this list is prepa
 | puzzle_recal | 3×3, 4×3 at 1536 tokens; 4 models; 160 runs | 0 rtx2080, 1–3 L40 | none |
 | puzzle_pool | 4×2, clues all / split, 3 versions; 4 models; 960 runs | 0–1 rtx2080, 2–7 L40 | unit 40 |
 | puzzle_pool_share | 4×2 split + share_clues; 160 runs | 0 rtx2080, 1–3 L40 | unit 0 |
+
+**State 2026-12-09 (morning):** everything in the table finished and is downloaded (`run_puzzle_recal/`, `run_steer_attract/`,
+`run_steer_noise/`, `run_steer_noise_screen_gemma/`, `run_steer_notes/`, `run_steer_repel/`, `run_steer_repel_llama/`,
+scores in `run_steer_gemma/` (attract, state, repel, plan) and `run_steer_plan/` (plan), scoring logs in
+`run_steer_logs/`; events.jsonl counts = distinct runs), not yet analysed, except puzzle_pool blocks 3-7 and
+puzzle_pool_share 1-3, resubmitted 2026-12-09 (blocks 0-2 / 0 done, on giano). `docs/analysis/k21.py` (puzzle_pool
++ share) is written and tested on relabelled calibration runs only. Analysed the same day (F77–F84, above), except
+puzzle_pool(_share).
 
 Analysis when they come back: k18 on `run_steer_gemma` (Gemma's strengths, then Gemma's live grids), k19 on the
 Gemma screen, k20 part 2 on `run_steer_plan` and `run_steer_gemma`; new scripts for the live steering grids (repel −

@@ -8,6 +8,7 @@
 #   path = the mean of the path's playable recipes, random), per model, subset and strength.
 #   python docs/analysis/k20.py docs/analysis [attract folder] [plan folder ...]
 #   e.g. python docs/analysis/k20.py docs/analysis run_steer run_steer_plan run_steer_gemma
+# Part 3: paired contrasts (plan_text against no messages, the recipe alone, the logged text and the vector).
 import sys, json, glob, math, os, statistics as st
 from collections import defaultdict
 sys.path.insert(0, sys.argv[1] if len(sys.argv) > 1 else 'docs/analysis')
@@ -101,6 +102,41 @@ def part2(root):
             print(f'   {c:22s} {told:5.1f} [{st.mean(oth) if oth else float("nan"):5.1f}]  format {fmt:5.1f}')
 
 
+def part3(roots):
+    """paired contrasts of the plan scores, the four grids pooled, by subset; P points, 95% bootstrap by run"""
+    from lib import boot
+    best = {'qwen3-4b': 'L23a0.5', 'qwen3-8b': 'L23a0.5', 'gemma3-4b': 'L22a0.032', 'gemma3-12b': 'L24a0.032'}
+    rows = defaultdict(list)
+    for root in roots:
+        for model, grid, cell, version, run, x in lines(root, 'plan'):
+            i = x['pairs'].index(x['content'])
+            other = [j for j, t in enumerate(x['tags']) if j != i and t and {'path_target', 'path_inter'} & set(t)]
+            rows[(model, subset(x, i))].append(((grid, run), x, i, other[0] if other else None))
+    if not rows:
+        return
+    print('\n== Part 3: plan scores, the four renamed grids pooled: a - b in P points of the told recipe '
+          '[of the other path recipe], 95% bootstrap by run ==')
+    for (model, sub), xs in sorted(rows.items()):
+        if sub == 'not on the path' or model not in best:
+            continue
+        v = f"told@{best[model]}"
+        r = f"random@{best[model]}"
+        print(f'{model}, {sub}: {len(xs)} turns, {len({k for k, *_ in xs})} runs (vector {best[model]})')
+        for a, b in (('plan_text', 'no_msgs'), ('recipe_text', 'no_msgs'), ('plan_text', 'recipe_text'),
+                     ('plan_text', 'orig'), (v, r), ('plan_text', v)):
+            if a not in xs[0][1]['logp'] or b not in xs[0][1]['logp']:
+                continue
+            cl = [k for k, *_ in xs]
+            d = [100 * (math.exp(x['logp'][a][i]) - math.exp(x['logp'][b][i])) for _, x, i, _ in xs]
+            m, lo, hi = boot(d, cluster=cl, n=2000)
+            oth = [(k, 100 * (math.exp(x['logp'][a][j]) - math.exp(x['logp'][b][j]))) for k, x, _, j in xs if j is not None]
+            o = boot([d for _, d in oth], cluster=[k for k, _ in oth], n=2000) if oth else None
+            print(f"   {a.split('@')[0]:>11} - {b.split('@')[0]:<11} {m:+6.1f} [{lo:+.1f}, {hi:+.1f}]"
+                  + (f"   [other {o[0]:+6.1f} ({o[1]:+.1f}, {o[2]:+.1f})]" if o else ''))
+
+
 part1()
 for root in PLANS:
     part2(root)
+# Part 3 (2026-12-09): paired contrasts on every plan folder given (run_steer_plan: Qwen; run_steer_gemma: Gemma)
+part3(PLANS)

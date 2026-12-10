@@ -1178,6 +1178,9 @@ Scripts: `docs/analysis/k14.py` (the grids), `k15.py` (the scores).
   The rescored Llama and Qwen3-8B files were copied into `run_counterfactual/` on 2026-12-05 (the old ones kept in
   `run_counterfactual_oldending/`; the qwen3-4b files of `run_counterfactual_new/`, from the superseded 76907, were
   not copied): k15.py part 0 gives +0.19 (llama) and +0.20 (qwen3-8b), as above.
+- Extended (2026-12-09, F78, F83): the intermediate's recipe does move the target's holder when it comes as a plan or
+  an instruction (offline plan message +51 / +60 points for Qwen, live "Try one of these combinations" 80–95% of runs),
+  not when stated as a fact (+2 / +11). The one-way pooling is about phrasing.
 
 ## Induced diversity, a shuffled single agent, the puzzle calibration: `runs/diversity_screen`, `runs/diversity`, `runs/renamed_made_shuffle`, `runs/puzzle_calibration` (run 2026-12-01 → 12-03 on `776e84b`, analysed 2026-12-03)
 
@@ -1203,6 +1206,8 @@ All four grids: 960 + 960 + 240 + 320 runs, 0 unfinished, 0 failed, clean `776e8
 - So H1 holds on WordCraft: a silenced team's gain over one agent is disagreement times accuracy, and it can be put
   there on purpose for the models whose agents agree. Varying what each agent sees beats varying how it samples.
 - Status: **open**: the same test on puzzles (H1, `puzzle_main` clues all).
+- Extended (2026-12-09, F84): noise per agent at alpha 0.8 raises Qwen3-4B's silenced gap +22.1 as F55 predicts,
+  while its agents solve less (−9.6); Gemma's noise at alpha 0.032 spreads first answers like shuffling (F79).
 - Extended (2026-12-05, F75): a random steering direction per agent spreads Qwen3-4B's first answers (alpha 0.8:
   modal −23 points) but costs accuracy (−9); shuffling raises both. Gemma's noise cells are invalid (scale).
 
@@ -1222,6 +1227,8 @@ All four grids: 960 + 960 + 240 + 320 runs, 0 unfinished, 0 failed, clean `776e8
   (0/80 identical; first completions share a median 133 characters, then drift: float16, as in F23) but the
   outcomes agree: silenced −2.5 [−7.5, 0.0], talk +2.5 [−10.0, +15.0] points against followup.
 - Status: **open** (puzzles, H2).
+- Extended (2026-12-09): talk also pulls noise-steered agents back together (F84, talk − silenced −10.0); a text line
+  saying what teammates already tried, instead of talk, beats the silenced team (F81: Qwen +17.5 / +25.0).
 
 ### F70. Shuffling the inventory every round frees Qwen3-4B's token-matched single agent from the loop, not Qwen3-8B's; Qwen3-8B's pooling stands
 - `renamed_made_shuffle` against renamed_made / renamed_made_share (same targets, notes, made-up names), shuffled −
@@ -1256,7 +1263,8 @@ All four grids: 960 + 960 + 240 + 320 runs, 0 unfinished, 0 failed, clean `776e8
   before choosing (the answered accuracy is biased: the cut turns are probably the harder ones). A single call at
   4×3 takes 50–110 s on the rtx2080 for qwen3-4b, so `puzzle_main`'s `budget.wall_clock_s: 3600` would stop 3-round
   runs at 4×3 with longer answers.
-- Status: **open**: decide the size (and the models) for `puzzle_main`.
+- Status: **closed** (2026-12-09, F80): at 1536 tokens the cut is gone; `puzzle_main` at 4×3 with qwen3-4b,
+  qwen3-8b, gemma3-12b (one agent right 28–58%); the format line loses 20–27% of Qwen's 3-category answers.
 
 ## Activation steering instead of text: scores of logged turns (S0-S3) and the noise screen (S5) (run 2026-12-04 → 12-05 on `3b39d2b`, analysed 2026-12-05)
 
@@ -1280,8 +1288,10 @@ is alpha x the residual's norm at the prompt's last token; k18 picks (layer, alp
 - So a steering vector is a forceful "play X": it moves agents text does not move, toward any pair, decoys included.
   It bypasses the receiver's choice, and with it the choice not to follow decoys (F39). Llama (main only, 104 turns):
   no consistent push at any strength.
-- Status: **open**: live test with Qwen in `steer_attract` / `steer_notes` (the no-decoy arms are the clean test).
-  The one-step case is explained by F76 (the pair starts out of the vector's reach).
+- Status: **closed** (2026-12-09): live, the told vector costs success (F82: −17.5 / −22.5 against text, its extra
+  uptake goes to decoys) and notes by vector carry nothing (F83: the vector moves single items, not pairs; the offline
+  S2 gain does not carry to live play). The one-step case is explained by F76. Gemma3-12B shows the same pattern,
+  smaller (F77).
 
 ### F73. A teammate's internal state carries nothing the receiver uses (S1: null)
 - P of the target recipe for an agent holding the intermediate, with the holder's last-token state (round before,
@@ -1293,6 +1303,8 @@ is alpha x the residual's norm at the prompt's last token; k18 picks (layer, alp
   there, or not where a receiver reads it. Agrees with the latent-communication audits (2607.26773, 2608.04893,
   2612.03355): no content-specific effect.
 - Status: **closed** (negative). No live state-transfer arm.
+- Gemma re-scored with valid alphas (2026-12-09, F77): holder − mate 0.0 for gemma3-4b and gemma3-12b, added or
+  replaced.
 
 ### F74. Repelling teammates' pairs works for Qwen and Llama; a text "try something different" does as much for Qwen
 - main FC, P mass on the pairs teammates played in the round before (no inbox → repel vector), test turns:
@@ -1307,6 +1319,9 @@ is alpha x the residual's norm at the prompt's last token; k18 picks (layer, alp
   Since 2026-12-05 the text arm is `steering.via: text` (the same pairs on the same turns as one prompt line):
   `steer_repel` (Qwen, layer 0.67, alpha 0.5) and `steer_repel_llama` (layer 0.5, alpha 1: at layer 0.67 Llama's
   vector is not directional, attract lowers teammates' pairs as much as repel) both have a `repel_text` variant.
+- Live (2026-12-09, F81): the text line beats the silenced team (Qwen +17.5 / +25.0, 17/0) and the vector does part
+  of it (+10 / +12.5); Llama's play moves only under the vector (−43 points on teammates' pairs), its success does not.
+  Gemma's vector at its safe alpha barely repels (F77: −2.2 against random).
 
 ### F75. A random direction per agent spreads Qwen's first answers less well than shuffling; Gemma's vectors were scaled on an attention-sink token
 - `steer_noise_screen` (12 silenced agents, first round), depth 1, modal share / right, noise − t1.0 by target:
@@ -1321,7 +1336,8 @@ is alpha x the residual's norm at the prompt's last token; k18 picks (layer, alp
   k18's Gemma "told − random" contrasts are not valid. Gemma needs alphas ~50-100x smaller (or another reference norm).
 - Also: cached vs full forward, max |difference| 4.3 nats (gemma3-4b, steered, bf16); medians 0.02 (qwen3-4b) to 0.31
   (gemma3-4b): averages only, as F67.
-- Status: **open**: Gemma re-scored and re-screened with small alphas; `steer_noise` at 0.8 for Qwen3-4B / Llama.
+- Status: **closed** (2026-12-09): Gemma re-scored (F77: valid, weak, a cliff before 0.125) and re-screened (F79:
+  alpha 0.032 spreads answers like shuffling and keeps them); `steer_noise` at 0.8 (F84).
 
 ### F76. A vector adds a roughly fixed number of nats; text moves the agent that can use it by far more, so a pair the receiver finds unthinkable stays unlikely under a vector
 - Offline, on F72's scores (`run_steer/attract`, renamed / renamed_share split, layer 23, alpha 0.5; `k20.py` part 1).
@@ -1343,4 +1359,214 @@ is alpha x the residual's norm at the prompt's last token; k18 picks (layer, alp
 - Changes: the live `steer_attract` runs with the made line, which should put the target recipe within the vector's
   reach for the intermediate's holder; `steer_score.py`'s new `plan` experiment asks whether a cleaner message
   (the recipe alone, or the whole plan) moves the two-step agent as the vector does.
-- Status: **open** (live test: `steer_attract`; offline: `plan`).
+- Status: **closed** (2026-12-09): offline, the whole plan as a message moves the two-step agent more than the vector
+  (F78: +51 / +60 points for Qwen, the recipe stated as a fact +2 / +11); live, the made line did not help the told
+  vector (F82: told path uptake +0 to +7 points at round 1, success −17.5 / −22.5).
+
+## Steering, second round: Gemma's scores with small alphas, the plan message, the live steering grids, the puzzle recal: `run_steer_gemma`, `run_steer_plan`, `runs/steer_repel(_llama)`, `steer_attract`, `steer_notes`, `steer_noise`, `steer_noise_screen_gemma`, `puzzle_recal` (run 2026-12-05 → 12-07, analysed 2026-12-09)
+
+Checks (2026-12-09): every grid has events.jsonl = distinct runs = `run_dir`s in runs.csv (puzzle_recal 160,
+steer_attract 160, steer_notes 640, steer_repel 480, steer_repel_llama 240, steer_noise 160,
+steer_noise_screen_gemma 200), `unfinished.json` `[]`, every block's .out ends with `0 failed runs`. Commits: every
+run of steer_noise and steer_noise_screen_gemma on a clean `51ebd72` (jobs 77922–77924; their resubmissions 77972–77974
+skipped every run, all done), every other grid on a clean `c93ac75` (77959–77970, 77975, 77976). Steering scores:
+gemma3-4b 77925 (repel) + 77955 (attract, state, plan), gemma3-12b 77926 (state) + 77956 (attract, plan), qwen3-4b
+77957, qwen3-8b 77958 (plan); each ended with its cache check (largest |difference| 0.75–2.98 nats, the bf16 range of
+F67 / F75). Live checks (k23, k24): round 0 of every steered arm equals its silenced / text twin's round 0 run by run
+(the vector starts at round 1: 40/40, Llama 39–40/40, float16), the pairs the engine steered with equal the pairs
+rebuilt from the log (all 5,000+ turns), the silenced runs replay main's (qwen3-8b completions 40/40, qwen3-4b
+outcomes 40/40) and renamed_made's (round 0 40/40). Scripts: `k18.py` (Gemma scores), `k20.py` part 3 (plan, new),
+`k19.py` (Gemma screen), `k22.py` (puzzle_recal, new), `k23.py` (steer_repel, new), `k24.py` (steer_attract,
+steer_notes, new), `k25.py` (steer_noise, new).
+
+### F77. Gemma's vectors are valid at alphas 0.002–0.032, but weak: linear in alpha, +1.4 to +2.9 nats at 0.032, and a cliff before 0.125
+- `run_steer_gemma` (k18; strength chosen on even replicates, reported on odd): at every alpha 0.002–0.032 the format
+  P stays at 99.9–100% and the random vector stays on the baseline (median Δ log P of the told pair 0.00 to −0.17
+  nats), so told − random is valid this time. k18 chooses the largest alpha (0.032) everywhere: the grid stopped below
+  the useful range.
+- Dose (all turns, `run_steer_gemma/attract`): Δ log P of the told pair doubles with alpha (gemma3-4b L22: +0.22,
+  +0.37, +0.74, +1.41, +2.91 nats; gemma3-12b L24: +0.08 … +1.41), and the swap pair under its own vector rises as
+  much (+2.26 / +1.37): delivery, not selection, as F72. Qwen's vector adds +9 nats at alpha 0.5 (F76). At the first
+  layer (L11 / L16) the sign flips (told −0.5 to −0.6).
+- Test turns at the chosen strength (told / random / no messages / text): gemma3-12b all told pairs 9.3 / 4.7 / 4.7 /
+  13.0% (told − random +4.6 [+2.5, +6.9]); the two-step case (S2) **26.8 / 8.6 / 8.4 / 10.0%** (+18.2 [+4.5, +34.5]),
+  the one-step case 3.9 / 3.8 / 3.8 / **80.2%** (text only). gemma3-4b all pairs 6.2 / 3.0 / 3.0 / 2.8% (+3.2), S2
+  +5.2 [+0.0, +12.2]. So Gemma3-12B shows Qwen's pattern (a vector starts the two-step agent, text moves the one-step
+  one), smaller.
+- Repel (gemma3-4b, L22 a0.032): mass on teammates' pairs 49.5 vs random 51.7 (−2.2 [−7.9, +2.9]); the text "avoid"
+  line −38.1 [−58.8, −15.7] (F74). On all turns L16 a0.032 is directional (repel 42.1, attract 58.9, random 51.1, no
+  inbox 54.7). State (S1): 0.0 for both models (F73 holds for Gemma).
+- The window is narrow: the old scores (`run_steer`) at alpha 0.125 already collapse the random control (gemma3-4b L16
+  −37.9 nats, format 64.8%; gemma3-12b L24 −49.1, 53.3%) while told adds +3 to +4.7. A random direction breaks Gemma
+  at about 4× the norm at which a told one adds 3 nats.
+- Changes: Gemma's live steering is limited to what +3 nats can do; its live vector grids (attract, notes) are not
+  worth running (F82, F83 show they fail for Qwen at +9). Its noise (F79) and the text "avoid" line (F74) are.
+- Status: **closed** for the scores (an alpha grid 0.045–0.09 would only find the edge of the cliff).
+
+### F78. A message with the whole plan moves the agent that needs two steps more than the vector; the recipe stated as a fact does not
+- `run_steer_plan` (Qwen, L23, alphas 0.25 / 0.5) and `run_steer_gemma/plan`, on told path recipes of renamed,
+  renamed_share, renamed_made, renamed_made_share (split, all four pooled; k20 part 3, P points, 95% by run). The
+  intermediate's recipe for the target's holder (the two-step agent, F67), plan_text ("first make 'X' with 'a' and
+  'b', then combine 'X' and 'Y' to make 'T'.", from the same sender) − no messages: qwen3-4b **+51.4 [+44.5, +58.5]**
+  (306 turns), qwen3-8b **+59.8 [+52.9, +66.0]** (195), gemma3-12b +16.6 [+11.6, +22.5] (190), gemma3-4b −0.4.
+  recipe_text ("'a' and 'b' make 'X'.") − no messages: +1.9, +11.4, −4.8, −0.9. plan_text − the told vector (alpha 0.5
+  / 0.032): qwen3-4b **+13.5 [+5.3, +22.2]**, qwen3-8b **+24.9 [+16.3, +33.6]**, gemma3-12b +2.7 [−3.3, +9.1].
+  Means, e.g. qwen3-4b renamed: no messages 8.8%, recipe 11.3%, logged text 15.1%, vector 65.4%, plan **82.9%**.
+- The plan's cost is the agent that already made the intermediate (one-step case): the plan sends it back to the
+  first step. The other path recipe (the intermediate's) rises +12.7 [+5.1, +21.0] (qwen3-4b), +16.9 (qwen3-8b), +9.4
+  (gemma3-12b), and the target recipe rises less than with the recipe alone (plan − recipe −19.8 / −4.9 / −35.4):
+  a remake push (F44). Gemma3-4B, on 22 one-step turns, plays the target recipe after the plan (+85.5) and after
+  nothing else.
+- So the two-step agent is not stuck because it cannot read: a told recipe stated as a fact leaves it, a told plan
+  moves it 50–60 points (Qwen), more than injection does and through the receiver's own reading. F67's one-way pooling
+  is a property of how holders phrase what they tell. Live, a one-line instruction does the same (F83).
+- Changes: the receiver-side arm "tell the whole plan" (HANDOFF, earlier Next 2) is the most promising one; it must
+  be sent only to agents that lack the intermediate, or worded so that a holder of it skips step one.
+- Status: **open** (live test: a plan-sharing instruction for the holders; not implemented).
+
+### F79. Gemma's noise at alpha 0.032 spreads its first answers as much as shuffling, without breaking them
+- `steer_noise_screen_gemma` (gemma3-4b, 12 silenced agents, first round; k19), noise − t1.0 by target, depth 1 /
+  depth 2: modal share alpha 0.008 −3.7 / +0.4, 0.016 −9.6 / −9.2, **0.032 −19.5 [−25.6, −13.8] / −17.5 [−22.9,
+  −12.1]**; right +3.8 [−4.2, +11.7] / +1.3; answered 0.98 / 1.00 (alpha 0.1 in the first screen: 0.44 / 0.51).
+  Shuffle −25.0 / −10.8, personas −15.8 / −7.5. Predicted gain of 6 independent agents (F55): t1.0 +9.5 / +4.5,
+  noise 0.032 **+31.7 / +18.9**, shuffle +33.2 / +19.4. The logged scale is 877 (alpha 0.032 × the sink norm, F75).
+- So for Gemma3-4B noise at 0.032 is a diversity source as good as shuffling and better than personas or temperature,
+  where Qwen's noise costs accuracy (F75). Only alpha 0.032 was tried at the top; 0.064 may still answer.
+- Changes: a Gemma `steer_noise` grid at alpha 0.032 (pairs with diversity's gemma3-4b cells: H1, H2).
+- Status: **open** (live grid).
+
+### F80. With 1,536 tokens the 3-category puzzles are no longer cut; 4×3 puts Qwen and Gemma3-12B in range, and the answer format, not the cap, is now the loss
+- `puzzle_recal` against `puzzle_calibration` (k22; same 20 puzzles per size, 6 silenced agents, first round). First
+  answer cut by max_tokens (F71's measure), 768 → 1536: 3×3 qwen3-4b 21.7 → 1.7%, qwen3-8b 30.0 → 1.7%, gemma3-4b 16.7 →
+  0%; 4×3 qwen3-4b **85.0 → 11.7%**, qwen3-8b 83.3 → 5.8%, gemma3-4b 34.2 → 0.8%; gemma3-12b 0.8% / 1.7%.
+- Agents right (no answer = wrong) / right among answers / some agent of 6 right / vote, at 1536: 3×3 qwen3-4b 80.0 /
+  93.2 / 100 / 100, qwen3-8b 76.7 / 86.8 / 100 / 100, gemma3-12b 49.2 / 51.5 / 85 / 65.8, gemma3-4b 16.7 / 24.6 / 50 /
+  33.8; 4×3 qwen3-4b **56.7** / 78.8 / 90 / 87.5, qwen3-8b **58.3** / 76.8 / 95 / 88.8, gemma3-12b **27.5** / 30.2 /
+  65 / 44.7, gemma3-4b 3.3 / 5.6 / 10 / 10. 1536 − 768 paired by puzzle, agents right: 4×3 qwen3-4b +32.5 [+22.5,
+  +42.5], qwen3-8b +40.0 [+30.8, +49.2]; 3×3 qwen3-4b +10.8, qwen3-8b +4.2, gemma3-4b 0.
+- Most turns still without an answer are format failures, not cuts: after 3 tries the "Answer:" line gives two items
+  a person in a 3-category puzzle (4×3: qwen3-4b 26.7%, qwen3-8b 20.0%, gemma3-12b 8.3%, gemma3-4b **59.2%**; 3×3
+  12.5 / 11.7 / 4.2 / 48.3%). The prompt's format line ("name: item, item; ...") and its example both have two
+  categories: the example copying of F8 / F12.
+- Agreement (modal share) at 4×3: qwen3-4b 0.89, qwen3-8b 0.79, gemma3-12b 0.41, gemma3-4b 0.59. Cost: median s per
+  call at 4×3 qwen3-4b 88.5 (p90 150) on rtx2080, qwen3-8b 32.4, gemma3-12b 42.2 on L40; a 3-round run of 6 agents
+  makes 18+ calls in sequence: 27–45 min for qwen3-4b on rtx2080 before retries and longer talk prompts, against
+  `budget.wall_clock_s: 3600`.
+- So 4×3 is the size where one agent is right 28–58% (qwen3-4b, qwen3-8b, gemma3-12b) and 6 agents 65–95%: room for
+  H1 (silenced gain) and H2 (talk's cost). Gemma3-4B (3%) and Llama (F71: 0%) cannot be tested at 3 categories.
+- Changes: `puzzle_main` at 4×3, clues all, with qwen3-4b, qwen3-8b, gemma3-12b, max_tokens 1536, qwen3-4b on L40 or
+  a longer wall clock; before it, a three-category example and format line (a prompt version p2) to recover the 20–27%
+  of Qwen's turns lost to the format, checked on a small recal.
+- Status: **open** (puzzle_main to prepare; F71 **closed** by this).
+
+### F81. A text "others already tried these, try something different" line is the first message that beats the silenced team on shared information; the repel vector does part of it for Qwen, and changes Llama's play without adding success
+- `steer_repel`, `steer_repel_llama` (k23): six isolated agents on main's 40 targets, from round 1 steered away from
+  the pairs teammates played the round before; silenced = the grid's all_independent; talk = main's fully_connected.
+  solved_any, both depths (silenced / talk / repel / repel_failed / attract / random / repel_text): qwen3-4b 52.5 /
+  40.0 / 65.0 / 52.5 / 47.5 / 62.5 / **77.5**; qwen3-8b 52.5 / 45.0 / 62.5 / 55.0 / 47.5 / 50.0 / **70.0**;
+  llama3.2-3b 72.5 / 70.0 / 77.5 / 75.0 / 65.0 / 75.0 / 67.5.
+- Paired by target: repel_text − silenced qwen3-4b **+25.0 [+12.5, +37.5]** (10/0, p = 0.002), qwen3-8b **+17.5
+  [+7.5, +30.0]** (7/0, p = 0.016), both Qwens 17/0 (p = 1.5e-5); depth 2 +35.0 (7/0) and +25.0 (5/0). repel_text −
+  talk +37.5 (15/0) and +25.0 (10/0). The repel vector − silenced +12.5 [0.0, +27.5] (7/2) and +10.0 [0.0, +22.5]
+  (5/1), pooled 12/3 (p = 0.035); repel − random +2.5 (4/3) and +12.5 (5/0); repel − repel_text −12.5 (2/7), −7.5
+  (3/6). The random vector itself +10.0 (4/0) for qwen3-4b, −2.5 for qwen3-8b. attract − random −15.0 (0/6, p = 0.03)
+  for qwen3-4b. Llama: repel − silenced +5.0 (5/3), repel_text −5.0 (1/3), repel − repel_text +10.0 (5/1): n.s.
+- What agents play from round 1 (share of actions on a pair a teammate played the round before / repeats of the
+  agent's own earlier pair / pairs new to the team; silenced → arm): qwen3-4b silenced 76.7 / 63.0 / 17.6, repel 43.8
+  / 40.4 / 43.8, repel_text **20.5 / 28.1 / 56.0**, talk 93.7 / 75.5 / 6.1; qwen3-8b silenced 81.1 / 71.0 / 15.6,
+  repel 49.3 / 57.4 / 35.2, repel_text 39.2 / 39.6 / 46.2; llama silenced 70.4 / 55.5 / 18.7, repel **27.6** / 33.4 /
+  42.5, repel_text 71.8 / 53.3 / 17.6 (unchanged: F35's text blindness). repel − random on teammates' pairs −26.3,
+  −28.0, −36.2 points. So F74's offline −24 to −33 points hold live, and the text line moves Qwen more than the vector.
+- Qwen agents in isolation mostly replay their own failed pair (F44's loop without a made item: own repeats 63–71%
+  of actions); the line breaks that loop and the team explores (distinct pairs per run 1.8 → 3.2 / 2.6). Talk does the
+  opposite (93.7–96.9% on teammates' pairs, F16, F17).
+- So on shared information, a channel that only says what was already tried, and to do something else, turns talk's
+  −7.5 to −12.5 into +17.5 to +25 for Qwen. It is a text message: the vector adds nothing beyond it. For Llama only
+  the vector changes play, and its silenced agents already disagree (F55), so there is little to gain.
+- Changes: F74 holds live; the useful channel is the text line. Next: the same line inside a talking team (does it
+  undo the herding?), Gemma (offline its text line works, F74), puzzles.
+- Status: **open**.
+
+### F82. Steering receivers toward what they were told costs success: the vector raises uptake of told decoys, not of the path
+- `steer_attract` (k24): renamed_made_share's split teams (made-up names, made line, share instruction) with each
+  receiver steered toward the pairs named in the messages it just received (told), or a random direction (told_random);
+  text arm = renamed_made_share base. solved_any: qwen3-4b told 62.5, told_random 80.0, text 85.0; qwen3-8b 80.0 /
+  95.0 / 97.5. told − text **−22.5 [−37.5, −7.5]** (1/10, p = 0.012) and **−17.5 [−30.0, −7.5]** (0/7, p = 0.016);
+  told − told_random −17.5 (2/9) and −15.0 (0/6, p = 0.03); told_random − text −5.0, −2.5 (n.s.): the vector's
+  content costs, not the perturbation.
+- Round 1 (same inbox in both arms: round 0 is identical, 40/40 runs), share of receivers playing a told pair, told vs
+  text: qwen3-4b 66.4 vs 50.9% (+15.5 [+9.9, +21.3]), of which path recipes 7.7 vs 7.7% (+0.0), decoys 58.8 vs 43.8%
+  (+15.0); qwen3-8b 76.2 vs 53.3% (+22.9), path 33.5 vs 26.6% (+6.9 [−0.5, +14.4]), decoys 47.6 vs 31.3% (+16.3).
+  Over all rounds: told decoy uptake +16.1 / +13.2, told path uptake +2.5 / −3.5, the two-step agent plays the
+  intermediate's recipe in 30.0 vs 20.5% (qwen3-4b, +10.3 [−10.3, +30.8]) and 77.5 vs 80.0% of runs (qwen3-8b).
+- So F72's "delivery, not selection" holds live and has a price: holders name decoys as often as path recipes
+  (they tell their whole note), the vector pushes the receiver toward whatever was named, and the receiver's own
+  filtering (F39) is what text kept. The two-step case the vector moved offline (F72) barely moves live.
+- Status: **closed** (negative): no live attract vector on teams with decoys.
+
+### F83. Notes delivered as vectors carry nothing usable: the vector moves single items, not pairs; the same pairs as a one-line instruction solve every target
+- `steer_notes` (k24): renamed_made's split teams with no text channel, each agent steered toward its teammates'
+  notes it can play now; *_nodecoys deal only the two path notes. solved_any (silenced / notes / notes_random /
+  notes_text): with decoys qwen3-4b 0 / 0 / 0 / 5.0, qwen3-8b 0 / 0 / 2.5 / 15.0; without decoys qwen3-4b 0 / 5.0 /
+  0 / **100**, qwen3-8b 0 / 2.5 / 0 / **100**. notes_nodecoys_text − silenced +100 (40/0, both models), − notes_nodecoys
+  +95.0 / +97.5 (38/0, 39/0); against the share team (text from holders, decoys) +15.0 [+5.0, +27.5] (6/0, qwen3-4b)
+  and +2.5 (qwen3-8b). notes − silenced 0 (0/0); notes_text − silenced +5.0 / +15.0 (6/0, p = 0.03 for qwen3-8b).
+- Why the vector fails: of the turns steered toward the path recipe(s) (no decoys), the agent plays a steered pair in
+  3.2% (qwen3-4b) / 1.8% (qwen3-8b), and a pair holding exactly one of its items in **56.5% / 47.7%** (random vector
+  30.4 / 29.1%, text 0.7 / 1.3%): steered toward 'berok' + 'kunis' it plays 'berok' and 'berok', then 'fefudeb' and
+  'kunis'. It also garbles made-up names ('ferok', 'pufeg', 'vupok'): no-op turns 52 / 52 (random 12 / 16, text 0 /
+  7). The two-step agent plays the intermediate's recipe in 5.3 / 0% of runs (text 95.0 / 79.5%).
+- With decoys the text line lists ~6 pairs and agents play decoys (93.9 / 90.8% of all actions on decoy notes):
+  the instruction is as unselective as the vector, but it keeps the pair together.
+- F72's offline S2 result (the two-step agent's P of the told pair 1.4% → 45%) does not carry to live play: the
+  offline score counts only whole candidate lines, and live the vector's extra mass goes to pairs holding one steered
+  item. What a steering vector carries is items (concepts), not the binding of two of them, as the plan of 2026-12-04
+  feared ("vectors carry dispositions and concepts better than bound facts"). Text from nobody ("Try one of these
+  combinations") moves the two-step agent as the plan message does offline (F78): an instruction works, a fact does not.
+- Status: **closed** (negative for the vector channel); the instruction result feeds F78's live test.
+
+### F84. A random direction per agent: H1 holds again for Qwen (the gap rises as F55 predicts, agents get worse), and talk pulls the steered agents back together (H2)
+- `steer_noise` (k25; 6 agents, 4 rounds, main's 40 targets, layer 0.5 alpha 0.8) against diversity's cells,
+  silenced, both depths pooled, noise − plain: qwen3-4b team +12.5 [0.0, +25.0] (6/1), team − agent gap **+22.1
+  [+11.7, +32.9]**, agent solve rate −9.6 [−17.1, −2.5]; noise − shuffle team +10.0 (5/1), − personas −2.5 (1/2). Seen
+  gaps follow F55's prediction (depth 1 +35.8 seen / +30.6 predicted, depth 2 +20.0 / +14.8). llama3.2-3b +5.0 (4/2),
+  gap +7.9 n.s.: its agents already disagree.
+- Talk − silenced: qwen3-4b noise −10.0 [−22.5, 0.0] (1/5) as plain −10.0, llama −12.5 (1/6). The talk team's modal
+  share by round rises from the steered first round (qwen3-4b depth 1: 0.65 → 0.86 / 0.83 / 0.89; silenced 0.70 →
+  0.56 / 0.66 / 0.68): talk erases a vector's diversity as it erased the prompt's (F69). Talk with noise − talk plain
+  +12.5 (6/1): the diversity of round 0 still helps the talking team once.
+- So noise is one more way to make Qwen agents disagree; it trades agent accuracy for disagreement and lands where
+  personas do, below shuffling at depth 1 in the screen (F75) but not here. No-op turns stay at 0.1–0.3 per run.
+- Status: **open** (Gemma at alpha 0.032, F79).
+
+## Answer stability under random steering as an uncertainty signal, offline (2026-12-10, no new runs)
+
+`docs/analysis/k26.py` part 1 on main's 40 targets: diversity_screen t1.0 (reference: the modal first pair of 12
+unsteered agents), steer_noise_screen(_gemma) (each agent its own direction: direction and sampling mixed), size12
+(token confidence; its first answers equal diversity_screen's t1.0 agents, same seeds: 480/480 qwen3-4b and
+gemma3-4b, 428/480 llama), diversity plain (silenced 6-agent teams). AUROC for "reference pair right" [95% by
+target]; stability = share of steered agents on the reference pair. The tutor's question (2026-12-10): does random
+steering separate epistemic from aleatoric uncertainty, as papers using it claim?
+
+### F85. On the existing screens, an answer that survives random steering is no more often right: stability separates nothing that agreement or confidence do not
+- Confidently wrong targets are common, not rare: qwen3-4b agrees (>= 11 of 12 agents on one pair) on 32 of 40
+  targets, and the agreed pair is wrong on 19 of them; gemma3-4b 26 agreeing, 19 wrong; llama only 7 agreeing.
+- qwen3-4b, AUROC all targets / agreeing targets: confidence 0.43 / 0.45, agreement 0.48 / 0.51, stability alpha
+  0.1 0.46 / 0.49, 0.2 0.45 / 0.48, 0.4 0.44 [0.26, 0.62] / 0.48, 0.8 0.42 [0.23, 0.62] / 0.47. Mean stability of right
+  / wrong references at 0.8: 0.66 / 0.72: the vector moves right answers at least as much as wrong ones.
+  gemma3-4b (alphas 0.002–0.032): stability 0.48–0.56 / 0.47–0.61; confidence 0.51 / 0.55. llama3.2-3b: 0.48–0.55
+  (agreeing: 7 targets). Every interval holds 0.5. Paired flips (an agent's steered answer against its own
+  unsteered one, same sampling seed) give the same.
+- By depth (20 targets each, no intervals) the measures point in opposite directions: qwen3-4b agreement 0.66 at
+  depth 1, 0.31 at depth 2 (at depth 2 the pair all agents agree on is more often the wrong one); stability follows
+  agreement (0.58 / 0.32 at 0.4). Pooled AUROCs near 0.5 partly average the two.
+- Team gain (diversity plain, silenced team − mean agent, Spearman over 40 targets): instability tracks it where
+  disagreement does, and not more: llama disagreement +0.40, instability +0.31 to +0.45; gemma3-4b +0.37 vs +0.35 to
+  +0.49 (rising with alpha); qwen3-4b +0.06 vs −0.09 to +0.01.
+- Limits: 40 targets; one direction per agent, so stability mixes the vector with sampling at t1.0; confidence from
+  separate (same-seed) runs. So no decomposition yet, only the indication that perturbation stability is not a
+  correctness signal here: the vector is a diversity source (F79, F84), not a measure.
+- Changes: the clean test is `steer_uncertainty` / `steer_uncertainty_gemma` (prepared 2026-12-10, not run): 8 fixed
+  team-wide directions × 12 samples per alpha on 120 targets with confidence logged, so the pooled answers' entropy
+  splits into within-direction (sampling) and between-direction (perturbation) parts; k26 part 2 reads them.
+- Status: **open** (the grids).
