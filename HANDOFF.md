@@ -7,7 +7,14 @@ evidence and status), then `docs/LITERATURE_2026-11-22.md` (the related work che
 
 **State on 2026-12-13: puzzle_pool, puzzle_pool_share and steer_uncertainty finished; the purge struck again.**
 Evaluated on giano, 0 unfinished, 0 broken: puzzle_pool 960 (block 7 = 78326_7), puzzle_pool_share 160 (78327_1-3),
-steer_uncertainty 6120 (gate 78337 units 0/60, blocks 78338_0-3 rtx2080, 78339_4-5 L40). steer_uncertainty_gemma: gate
+steer_uncertainty 6120 (gate 78337 units 0/60, blocks 78338_0-3 rtx2080, 78339_4-5 L40). Downloaded to
+`run_puzzle_pool/`, `run_puzzle_pool_share/`, `run_steer_uncertainty/` and checked: events = summaries = distinct
+run_dir (960, 160, 6120), unfinished 0, every downloaded .out ends with "0 failed runs". Commits: puzzle_pool c93ac75
+clean 271 / dirty 89 (from 2026-12-07), c28ae98 dirty 480, df8d567 dirty 120; share c93ac75 clean 40, df8d567 dirty
+120; steer_uncertainty df8d567 dirty 6120. "Dirty" is `git status --porcelain` non-empty: untracked one-off outputs in
+the repo root since 2026-12-07 (n3_disk.out, ecc_n1.out: the local `.gitignore` now ignores `/*.out`, not yet pushed)
+and files deleted by the purge that these runs do not use (a missing file they used would have crashed them). Same
+code; the outputs stand. steer_uncertainty_gemma: gate
 78340 passed (2 runs), the full block 78341_0 died at Python import on slurmng-n2 (2026-12-13 02:49). Not submitted:
 steer_avoid_talk, steer_repel_gemma, steer_noise_gemma. Cause: the 40-day purge deleted 36 tracked files of the main
 checkout (`framework/provenance.py`, `framework/comm/*.py`, configs, prompts v1, ...; imported every run, so only
