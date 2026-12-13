@@ -33,6 +33,7 @@ Run from the repo root with the system python (needs numpy; no networkx, no venv
 | `k24.py` | steer_attract, steer_notes vs renamed_made(_share): told / notes uptake rebuilt from the logs (path recipes vs decoys), the two-step agent, round 1 with the same inbox (told vs text), success contrasts | F82, F83 |
 | `k25.py` | steer_noise (later steer_noise_gemma) vs diversity: silenced team, agent rate, gap vs F55's prediction (H1), talk − silenced and modal share by round (H2) | F84 |
 | `k26.py` | answer stability under random steering as an uncertainty signal: AUROC of confidence, agreement, stability, flips for "modal pair right"; part 1 the existing screens, part 2 steer_uncertainty(_gemma) (within / between-direction entropy) | F85 |
+| `k27.py` | steer_repel: how often the steering line lists only pairs the agent itself already played, and own replays after own-only vs new-pair lines | F86 |
 | `pagedata.py` | chart data for the results page (writes `pagedata.json`) | page |
 
 `short200.json` keys are `"depth,distractors,replicate"` → whether the target has a shortcut (F32); use it to report

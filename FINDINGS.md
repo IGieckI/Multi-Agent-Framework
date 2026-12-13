@@ -1485,7 +1485,8 @@ steer_notes, new), `k25.py` (steer_noise, new).
   the vector changes play, and its silenced agents already disagree (F55), so there is little to gain.
 - Changes: F74 holds live; the useful channel is the text line. Next: the same line inside a talking team (does it
   undo the herding?), Gemma (offline its text line works, F74), puzzles.
-- Status: **open**.
+- Status: **open**. 2026-12-11: the "shared information" reading is not supported (F86): in 65% of the line's turns it
+  lists only pairs the agent itself already played, and it cuts own replays as much with new pairs as without.
 
 ### F82. Steering receivers toward what they were told costs success: the vector raises uptake of told decoys, not of the path
 - `steer_attract` (k24): renamed_made_share's split teams (made-up names, made line, share instruction) with each
@@ -1570,3 +1571,19 @@ steering separate epistemic from aleatoric uncertainty, as papers using it claim
   team-wide directions × 12 samples per alpha on 120 targets with confidence logged, so the pooled answers' entropy
   splits into within-direction (sampling) and between-direction (perturbation) parts; k26 part 2 reads them.
 - Status: **open** (the grids).
+
+## Critical review of the steering line (2026-12-11, no new runs)
+
+### F86. The repel text line mostly repeats the agent's own tried pairs: F81's gain is a reminder, not shared information
+- `steer_repel` (k27.py), turns from round 1 with a steering line: the line lists only pairs the agent itself already
+  played in **65%** of repel_text turns (qwen3-4b 409 turns, qwen3-8b 390); for the vector arm 74% / 59%. Silenced Qwen
+  agents agree (F55), so "what teammates tried" is mostly "what you tried", which the prompt already lists under
+  "Task invalid combinations".
+- Own replays after the line: qwen3-4b 33% when the line has only own pairs, 31% when it names new ones (silenced
+  74%); qwen3-8b 44% / 51% (silenced 80%). The drop does not depend on new content.
+- So F81's +17.5 / +25 is what a salient "do not repeat, try something else" does to Qwen's own-failure loop (F44,
+  F81's 63–71% own repeats); it is not evidence of communication. Missing arm: the same line built from the agent's
+  own previous pairs ("You already tried 'a' and 'b'. Try a different combination."), and a content-free one ("Try a
+  combination you have not tried yet."). Only repel_text − own-line > 0 would credit teammates' information. The same
+  control is needed before reading `steer_avoid_talk`.
+- Status: **open** (the control arms are not implemented).
