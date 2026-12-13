@@ -12,11 +12,18 @@
 # then does instability predict the silenced team's gain over its mean agent (diversity plain, 6 agents, 4 rounds)?
 # Part 2, steer_uncertainty(_gemma) once downloaded: 8 team-wide directions x 12 samples per alpha, 120 targets.
 # Entropy of the pooled answers = mean entropy within a direction (sampling: aleatoric) + the rest (between
-# directions: epistemic, a mutual information); Miller-Madow corrected, so small negatives are noise.
+# directions: epistemic, a mutual information). Plug-in entropies (2026-12-13): every agent has the same sampling
+# seed under all 8 directions, so a vector that changes nothing gives 8 copies of the same 12 answers and the plug-in
+# between part is exactly 0 (and never negative). The first version corrected pooled (n = 96) and within (n = 12)
+# entropies by Miller-Madow, which with shared seeds subtracts about (K-1)/24 for K distinct answers: "epistemic"
+# then partly re-measured disagreement (review 2026-12-11, section 3); it is still printed, with that bias. Also:
+# AUROC differences against agreement (paired bootstrap by target), the effect of each direction (dose), and checks
+# (plain replays diversity_screen t1.0, one steering seed per direction index across alphas and models, every
+# agent's sampling seed the same in every variant).
 import sys, os, glob, json, math, re
 from collections import Counter, defaultdict
 sys.path.insert(0, sys.argv[1] if len(sys.argv) > 1 else 'docs/analysis')
-from lib import mean
+from lib import mean, boot, sign_test
 import random
 
 SCR, SIZE12, DIV = 'run_diversity_screen/diversity_screen', 'run_size12/size12', 'run_diversity/diversity'
@@ -121,7 +128,8 @@ def reference(runs):
         ref[k] = {'ans': {a: x[0] for a, x in ans.items()}, 'pair': top,
                   'right': any(r for p, r, _ in ans.values() if p == top),
                   'agree': played[top] / len(ans), 'H': entropy(pairs),
-                  'conf': mean([x[2] for x in ans.values()]), 'ok': sum(x[1] for x in ans.values()) / len(ans)}
+                  'conf': mean([x[2] for x in ans.values()]), 'ok': sum(x[1] for x in ans.values()) / len(ans),
+                  'right_pairs': {p for p, r, _ in ans.values() if r}}
     return ref
 
 
@@ -205,6 +213,41 @@ def team_gain(m, ref, stab):
     print(line)
 
 
+DIR_SEEDS = defaultdict(set)
+
+
+def plugin(counts):
+    """plug-in entropy (nats) of a Counter"""
+    n = sum(counts.values())
+    return -sum(k / n * math.log(k / n) for k in counts.values() if k)
+
+
+def sampling_seeds(run):
+    """agent -> sampling seed of its first-round call"""
+    out = {}
+    for line in open(run + '/events.jsonl'):
+        e = json.loads(line)
+        if e['kind'] == 'llm_call' and e['t'] == 0 and e['data']['agent'] not in out:
+            out[e['data']['agent']] = e['data']['sampling']['seed']
+    return out
+
+
+def auroc_diff(a, b, label, n=1000):
+    """AUROC(a) - AUROC(b) for the same targets [95% paired bootstrap by target]"""
+    x, y = auroc(a, label), auroc(b, label)
+    if x is None or y is None:
+        return '   n/a              '
+    rng, idx, outs = random.Random(0), range(len(a)), []
+    for _ in range(n):
+        k = rng.choices(idx, k=len(a))
+        lab = [label[i] for i in k]
+        u, v = auroc([a[i] for i in k], lab), auroc([b[i] for i in k], lab)
+        if u is not None and v is not None:
+            outs.append(u - v)
+    outs.sort()
+    return f'{x - y:+.2f} [{outs[int(.025 * len(outs))]:+.2f}, {outs[int(.975 * len(outs)) - 1]:+.2f}]'
+
+
 def part2():
     print('\n# Part 2: steer_uncertainty(_gemma): 8 team-wide directions x 12 samples per alpha')
     for m, root in UNC.items():
@@ -220,7 +263,8 @@ def part2():
             runs.update(cell(root, m, s, 'plain'))
         ref = reference(runs)
         ks = sorted(ref)
-        # checks: plain replays diversity_screen's t1.0 agents on main's targets; one seed per direction
+        # checks: plain replays diversity_screen's t1.0 agents on main's targets; one steering seed per direction
+        # index, the same at both alphas and in every model; each agent's sampling seed the same in every variant
         same = tot = 0
         for s in SETTINGS:
             for k, run in cell(SCR, m, s, 't1.0').items():
@@ -232,20 +276,28 @@ def part2():
         for v in variants:
             a, d = re.fullmatch(r'a([\d.]+)_d(\d+)', v).groups()
             by_alpha[a][int(d)] = v
+        plain_seeds = {k: sampling_seeds(run) for k, run in runs.items()}
         print(f'== {m}: {len(ks)} targets; plain = diversity_screen t1.0 on {same} / {tot} agents (main\'s targets)')
         rows = [('confidence', [ref[k]['conf'] for k in ks]), ('agreement', [ref[k]['agree'] for k in ks]),
                 ('-entropy unsteered', [-ref[k]['H'] for k in ks])]
+        diffs = []
         for a, dirs in sorted(by_alpha.items(), key=lambda x: float(x[0])):
             per = defaultdict(dict)   # target -> direction -> answers
-            right_of, seeds = {}, defaultdict(set)
+            seeds, seed_bad, seed_n = defaultdict(set), 0, 0
             for d, v in dirs.items():
                 for s in SETTINGS:
                     for k, run in cell(root, m, s, v).items():
                         ans, sd = first(run)
                         per[k][d] = ans
                         seeds[d] |= sd
+                        ss = sampling_seeds(run)
+                        seed_n += len(ss)
+                        seed_bad += sum(ss[ag] != plain_seeds.get(k, {}).get(ag) for ag in ss)
+            for d, x in seeds.items():
+                DIR_SEEDS[d] |= x
             bad = {d: len(x) for d, x in seeds.items() if len(x) != 1}
-            st, fl, dfl, al, ep, tot_h, ok = {}, {}, {}, {}, {}, {}, {}
+            st, fl, dfl, al, ep, tot_h, ok, mm, kd = {}, {}, {}, {}, {}, {}, {}, {}, {}
+            dose = defaultdict(list)   # direction -> paired flip rate per target
             for k in ks:
                 if len(per[k]) != len(dirs):
                     continue
@@ -253,21 +305,67 @@ def part2():
                 pooled = sum(cs.values(), Counter())
                 n = sum(pooled.values())
                 st[k] = pooled[ref[k]['pair']] / n
-                fl[k] = mean([sum(x[0] != ref[k]['ans'][ag] for ag, x in ans.items()) / len(ans) for ans in per[k].values()])
+                f_d = {d: sum(x[0] != ref[k]['ans'][ag] for ag, x in ans.items()) / len(ans) for d, ans in per[k].items()}
+                for d, x in f_d.items():
+                    dose[d].append(x)
+                fl[k] = mean(list(f_d.values()))
                 dfl[k] = mean([float(c[ref[k]['pair']] < max(c.values())) for c in cs.values()])
-                al[k] = mean([entropy(c) for c in cs.values()])
-                tot_h[k] = entropy(pooled)
+                al[k] = mean([plugin(c) for c in cs.values()])
+                tot_h[k] = plugin(pooled)
                 ep[k] = tot_h[k] - al[k]
+                mm[k] = entropy(pooled) - mean([entropy(c) for c in cs.values()])
+                kd[k] = len(pooled)
                 ok[k] = mean([sum(x[1] for x in ans.values()) / len(ans) for ans in per[k].values()])
-            print(f'  alpha {a}: unsteered right {mean([ref[k]["ok"] for k in ks]):.2f}; {len(dirs)} directions, {len(st)} targets complete; seeds per direction'
-                  f' {"one each" if not bad else bad}; steered agents right {mean(list(ok.values())):.2f};'
-                  f' entropy total {mean(list(tot_h.values())):.2f} = within {mean(list(al.values())):.2f}'
-                  f' + between {mean(list(ep.values())):.2f} nats')
+            ks_ = sorted(ep)
+            neg = sum(mm[k] < 0 for k in ks_)
+            zero = sum(ep[k] < 1e-12 for k in ks_)
+            doses = sorted((mean(x), d) for d, x in dose.items())
+            print(f'  alpha {a}: unsteered right {mean([ref[k]["ok"] for k in ks]):.2f}; {len(dirs)} directions, {len(st)} targets complete;'
+                  f' steering seeds per direction {"one each" if not bad else bad}; sampling seed differs from plain for'
+                  f' {seed_bad} / {seed_n} agents; steered agents right {mean(list(ok.values())):.2f}')
+            print(f'    plug-in entropy total {mean(list(tot_h.values())):.2f} = within {mean(list(al.values())):.2f}'
+                  f' + between {mean(list(ep.values())):.2f} nats (between exactly 0 on {zero} targets: all 8'
+                  f' directions gave the same answers); Miller-Madow between (first version) {mean(list(mm.values())):+.2f}, negative on {neg},'
+                  f' Spearman of its bias (MM - plug-in) with the distinct answers K {spearman([mm[k] - ep[k] for k in ks_], [kd[k] for k in ks_]):+.2f}')
+            print(f'    paired flips {mean(list(fl.values())):.2f}; per direction (dose) min {doses[0][0]:.2f} (d{doses[0][1]})'
+                  f' / max {doses[-1][0]:.2f} (d{doses[-1][1]}); direction flips {mean(list(dfl.values())):.2f}')
+            # paired: steered - plain agents right, by target; flips of agents whose plain answer is right vs wrong,
+            # on targets with both (an agent's steered answers under the 8 directions against its own plain one)
+            x, y = [ok[k] for k in ks_], [ref[k]['ok'] for k in ks_]
+            mm_, lo, hi = boot([u - v for u, v in zip(x, y)])
+            w, l, pv = sign_test(x, y)
+            fr, fw = [], []
+            for k in ks_:
+                plain_right = {ag for ag, p in ref[k]['ans'].items() if p is not None and p in ref[k]['right_pairs']}
+                if not plain_right or len(plain_right) == len(ref[k]['ans']):
+                    continue
+                per_ag = {ag: mean([float(ans[ag][0] != ref[k]['ans'][ag]) for ans in per[k].values()]) for ag in ref[k]['ans']}
+                fr.append(mean([per_ag[ag] for ag in plain_right]))
+                fw.append(mean([per_ag[ag] for ag in per_ag if ag not in plain_right]))
+            mf, lof, hif = boot([u - v for u, v in zip(fw, fr)])
+            wf, lf, pf = sign_test(fw, fr)
+            print(f'    steered - plain agents right {100 * mm_:+.1f} [{100 * lo:+.1f}, {100 * hi:+.1f}] points, targets {w}/{l} p={pv:.3g};'
+                  f' flips of plain-wrong - plain-right agents on {len(fr)} mixed targets {mf:+.2f} [{lof:+.2f}, {hif:+.2f}]'
+                  f' ({mean(fw):.2f} vs {mean(fr):.2f}), targets {wf}/{lf} p={pf:.3g}')
             rows += [(f'stability a{a}', [st.get(k) for k in ks]), (f'-flips a{a}', [-fl[k] if k in fl else None for k in ks]),
                      (f'-direction flips a{a}', [-dfl[k] if k in dfl else None for k in ks]),
                      (f'-within (aleatoric) a{a}', [-al[k] if k in al else None for k in ks]),
-                     (f'-between (epistemic) a{a}', [-ep[k] if k in ep else None for k in ks])]
+                     (f'-between (epistemic) a{a}', [-ep[k] if k in ep else None for k in ks]),
+                     (f'-between MM (biased) a{a}', [-mm[k] if k in mm else None for k in ks])]
+            diffs += [(f'stability a{a}', st), (f'-flips a{a}', {k: -x for k, x in fl.items()}),
+                      (f'-between (epistemic) a{a}', {k: -x for k, x in ep.items()})]
         show(rows, ks, ref, m)
+        # does the perturbation add anything to agreement? AUROC(measure) - AUROC(agreement), by target
+        agree = {k: ref[k]['agree'] for k in ks}
+        print('    AUROC minus agreement\'s [95% by target], all / agreeing targets:')
+        for name, vals in diffs:
+            out = []
+            for sub in (ks, [k for k in ks if ref[k]['agree'] >= AGREE]):
+                kk = [k for k in sub if k in vals]
+                out.append(auroc_diff([vals[k] for k in kk], [agree[k] for k in kk], [ref[k]['right'] for k in kk]))
+            print(f'      {name:26s} {out[0]}   {out[1]}')
+    print(f'  steering seeds by direction index over every alpha and model read: '
+          f'{"one each" if all(len(x) == 1 for x in DIR_SEEDS.values()) else dict(DIR_SEEDS)}')
 
 
 if __name__ == '__main__':
