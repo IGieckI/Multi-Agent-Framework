@@ -858,6 +858,8 @@ followup (qwen3-4b, gemma3-4b, llama3.2-3b) and main (qwen3-8b), 20 targets per 
   per-target rate comes from the same six agents, so the "predicted" column only restates the heterogeneity; the
   12-agent grid (`size12`) tests it out of sample.
 - Status: **closed** by F57: 6 → 12 adds 0 to +5 points; token probability tracks agreement, not correctness.
+- Extended (2026-12-13, F87): on logic puzzles too: Gemma's agents disagree there and its silenced team gains as the
+  per-puzzle rates predict (gap seen / predicted 41.7 / 35.3, 22.1 / 21.6); the agreeing Qwens gain 0–5 points.
 
 ---
 
@@ -900,6 +902,8 @@ exact sign test's discordant pairs (F54).
   its agents disagree, and the model's own token probability measures that disagreement (low P → varied samples →
   gain from more agents), not its accuracy. More agents cannot help a model that is confidently wrong. Closes F55.
 - Status: **closed**.
+- Extended (2026-12-13, F92): on 120 targets token confidence again separates nothing (AUROC 0.43 qwen3-4b, 0.55
+  llama, 0.51 qwen3-8b), and stability under random steering adds nothing to agreement.
 
 ### F58. Publishing the messages of refused turns lets the target's recipe reach everyone, but adds little success
 - `hints2_share_pub` (share instruction + `engine.publish_on_no_op`) − `hints2_share` / `hints2_8b_share` (targets
@@ -1126,6 +1130,9 @@ Scripts: `docs/analysis/k14.py` (the grids), `k15.py` (the scores).
   Gemma3-12B, whose single agent does not loop once told what it made, gains nothing from a team.
 - Status: **open**: gemma3-4b's failure to tell and to use (F67), and whether a single agent with a varied prompt
   (e.g. shuffled inventory) escapes the loop as a team does.
+- Extended (2026-12-13, F89, F90): Qwen3-8B's pooling does not carry to logic puzzles: with the share instruction
+  it solves 32.5% (Qwen3-4B 95%), keeps a told clue in 46% of its answers and calls its own clue "the only clue" in
+  56% of its later turns.
 
 ### F67. A told recipe moves the receiver that can use it, and messages pull through their content, not presence
 - Scores: log P of answering "Combination: 'a' and 'b'" (both orders) for candidate pairs, under the logged prompt
@@ -1206,6 +1213,9 @@ All four grids: 960 + 960 + 240 + 320 runs, 0 unfinished, 0 failed, clean `776e8
 - So H1 holds on WordCraft: a silenced team's gain over one agent is disagreement times accuracy, and it can be put
   there on purpose for the models whose agents agree. Varying what each agent sees beats varying how it samples.
 - Status: **open**: the same test on puzzles (H1, `puzzle_main` clues all).
+- Extended (2026-12-13, F87): on 4×2 puzzles with all clues H1 holds for Gemma, whose agents disagree there (modal
+  0.48 / 0.70): silenced team − one agent +40.0 (gemma3-4b) and +15.0 (gemma3-12b), gaps as F55 predicts; both Qwens
+  are at ceiling (95–100% alone). Open only for Qwen on puzzles (harder 2-category puzzles).
 - Extended (2026-12-09, F84): noise per agent at alpha 0.8 raises Qwen3-4B's silenced gap +22.1 as F55 predicts,
   while its agents solve less (−9.6); Gemma's noise at alpha 0.032 spreads first answers like shuffling (F79).
 - Extended (2026-12-05, F75): a random steering direction per agent spreads Qwen3-4B's first answers (alpha 0.8:
@@ -1227,6 +1237,9 @@ All four grids: 960 + 960 + 240 + 320 runs, 0 unfinished, 0 failed, clean `776e8
   (0/80 identical; first completions share a median 133 characters, then drift: float16, as in F23) but the
   outcomes agree: silenced −2.5 [−7.5, 0.0], talk +2.5 [−10.0, +15.0] points against followup.
 - Status: **open** (puzzles, H2).
+- Extended (2026-12-13, F88): on puzzles with all clues talk converges the agents (Gemma3-12B modal +13.3) but toward
+  the right answer (agents right +10.0) and costs nothing by any agent (−2.5 to +5.0): the cost part of H2 is
+  WordCraft's, the convergence part general. Qwen at ceiling, untested.
 - Extended (2026-12-09): talk also pulls noise-steered agents back together (F84, talk − silenced −10.0); a text line
   saying what teammates already tried, instead of talk, beats the silenced team (F81: Qwen +17.5 / +25.0).
 
@@ -1458,6 +1471,9 @@ steer_notes, new), `k25.py` (steer_noise, new).
   a longer wall clock; before it, a three-category example and format line (a prompt version p2) to recover the 20–27%
   of Qwen's turns lost to the format, checked on a small recal.
 - Status: **open** (puzzle_main to prepare; F71 **closed** by this).
+- Superseded in part (2026-12-10 / 12-13): the main puzzle task is 4×2 (the user's choice, HANDOFF "Tutor exchange");
+  there Qwen solves 95–100% alone with all clues (F87), so H1 / H2 are testable on Gemma only, and the split arms
+  carry the comparison (F89, F90). The 4×3 `puzzle_main` and p2 are not planned.
 
 ### F81. A text "others already tried these, try something different" line is the first message that beats the silenced team on shared information; the repel vector does part of it for Qwen, and changes Llama's play without adding success
 - `steer_repel`, `steer_repel_llama` (k23): six isolated agents on main's 40 targets, from round 1 steered away from
@@ -1570,7 +1586,9 @@ steering separate epistemic from aleatoric uncertainty, as papers using it claim
 - Changes: the clean test is `steer_uncertainty` / `steer_uncertainty_gemma` (prepared 2026-12-10, not run): 8 fixed
   team-wide directions × 12 samples per alpha on 120 targets with confidence logged, so the pooled answers' entropy
   splits into within-direction (sampling) and between-direction (perturbation) parts; k26 part 2 reads them.
-- Status: **open** (the grids).
+- Status: **closed** (2026-12-13, F92): on steer_uncertainty's 120 targets × 8 fixed directions, stability, paired
+  flips and the between-direction entropy add nothing to agreement (AUROC differences −0.05 to +0.06, no interval
+  excludes 0); the estimator was fixed first (F91).
 
 ## Critical review of the steering line (2026-12-11, no new runs)
 
@@ -1587,3 +1605,146 @@ steering separate epistemic from aleatoric uncertainty, as papers using it claim
   combination you have not tried yet."). Only repel_text − own-line > 0 would credit teammates' information. The same
   control is needed before reading `steer_avoid_talk`.
 - Status: **open** (the control arms are not implemented).
+
+---
+
+## Logic puzzles 4×2 (the main puzzle task) and the clean stability test: `runs/puzzle_pool`, `runs/puzzle_pool_share`, `runs/steer_uncertainty` (run 2026-12-07 → 12-13, analysed 2026-12-13)
+
+puzzle_pool 960 runs (qwen3-4b, qwen3-8b, gemma3-4b, gemma3-12b × clues all / split × base (talk), all_independent
+(silenced), one_agent × 40 puzzles; 6 agents fully connected, 3 rounds, max_tokens 1536), puzzle_pool_share 160 (split
+talk + `share_clues`), steer_uncertainty 6,120 (qwen3-4b, llama3.2-3b, qwen3-8b; 120 targets × plain + 8 team-wide
+directions × alphas 0.4 / 0.8; first round, 12 silenced agents). 0 unfinished, 0 failed; the "dirty" checkouts are
+untracked files and purged files the runs do not use (HANDOFF, state 2026-12-13). Not run: steer_uncertainty_gemma
+(only the gate's 2 runs), steer_avoid_talk, steer_repel_gemma, steer_noise_gemma. Scripts: `docs/analysis/k21.py`
+(rates and contrasts), new `k28.py` (checks against the logs, H1 with F55's prediction, H2 by round, clue uptake),
+`k26.py` part 2 (estimator fixed, see F91). Puzzles: 5–7 clues (5: 11, 6: 27, 7: 2), dealt one per agent in split
+(with 5 clues one agent holds none); chance 1/576.
+
+Checks (k28 part 0): solved_any and first_solved_mean recomputed from `env_step` answers against the solution agree
+with runs.csv in 1,120 / 1,120 runs; split talk, split silenced and share have the same puzzle and deal in 160 / 160
+replicates, split and all the same puzzle in 160 / 160; one_agent split and one_agent all are separate runs with the
+same seed (identical outcomes: the single agent holds every clue in both). k21's "clues stated" is a word test (every
+name and item of the clue in one message by its holder): it also counts answers written into messages (qwen3-4b
+split talk 54% by words, 33% quoted verbatim); k28 uses the verbatim reading.
+
+### F87. H1 holds on puzzles where agents disagree: Gemma's silenced team beats one agent by +15 to +40, as F55 predicts; Qwen is at ceiling at 4×2
+- Clues all, first round: share on the modal answer qwen3-4b 0.97, qwen3-8b 0.93, gemma3-12b 0.70, gemma3-4b **0.48**
+  (on WordCraft Gemma3-4B agreed at 0.90, F55: on puzzles it is the model whose agents disagree). Agents right 96.7 /
+  92.5 / 65.8 / 30.0%.
+- Silenced team (any agent right at the end) − one agent holding every clue, paired by puzzle: gemma3-4b 80.0 vs 40.0,
+  **+40.0 [+22.5, +57.5]** (18/2, p = 0.0004); gemma3-12b 100 vs 85.0, **+15.0 [+5.0, +27.5]** (6/0, p = 0.031);
+  qwen3-8b +5.0 (2/0); qwen3-4b 0 (both 100%). The one agent solves what a silenced agent does (40.0 vs 38.3, 85.0 vs
+  77.9, 95.0 vs 94.6): the gain is the number of tries, not a better agent.
+- F55's prediction 1 − (1 − p)^6 from the same agents' per-puzzle rate, gap team − mean agent at the end, seen /
+  predicted: gemma3-4b 41.7 / 35.3, gemma3-12b 22.1 / 21.6, qwen3-8b 5.4 / 5.3, qwen3-4b 2.1 / 2.1. Out of sample
+  (agents 0–2's first-round rate predicts whether any of agents 3–5 is right, and the reverse): gemma3-4b 55.0 seen /
+  46.4 predicted, gemma3-12b 93.8 / 85.9 (a 3-agent rate makes the prediction low by Jensen, so seen ≥ predicted is
+  expected; no sign of correlated errors beyond the per-puzzle rate).
+- By the team's vote the gain mostly goes: gemma3-4b vote − one agent +8.8 [−10.0, +26.2] (13/8), gemma3-12b +12.5
+  [+2.5, +23.8] (6/1, p = 0.125). As H1 said, disagreement pays with an oracle (any), not with a vote.
+- So H1 carries to a second task: the silenced gain is disagreement times accuracy. At 4×2 with all clues it can be
+  tested on Gemma only: both Qwens solve 95–100% alone.
+- Status: **open** (Qwen needs harder 2-category puzzles, e.g. `direct: false`, no "X lives in ..." clues; HANDOFF
+  section 7).
+
+### F88. H2 half holds on puzzles: talk pulls agents together, but toward the right answer, and costs nothing
+- Clues all, talk − silenced by puzzle, any agent at the end: gemma3-4b +5.0 [−7.5, +17.5] (5/3), gemma3-12b −2.5
+  (0/1), qwen3-8b 0, qwen3-4b 0 (ceiling). Vote +2.9 [−12.9, +19.6] / −2.5 [−11.2, +5.0].
+- Talk converges (modal share at the end, talk − silenced: gemma3-12b **+13.3 [+8.3, +18.3]**, 26/5; gemma3-4b +8.3
+  [0.0, +15.8], 24/11) and the agents end more often right: gemma3-12b **+10.0 [+2.5, +16.7]** (25/7), gemma3-4b +7.1
+  [−2.9, +17.1] (18/13). By round, agents right talk / silenced: gemma3-12b 65.0 / 82.1 / 87.9 vs 65.8 / 77.1 / 77.9;
+  gemma3-4b 31.2 / 40.4 / 45.4 vs 30.0 / 32.5 / 38.3. Changes per run wrong → right / right → wrong: gemma3-12b
+  1.50 / 0.17, gemma3-4b 1.82 / 1.10; 64–92% of changes copy a teammate's answer.
+- So the convergence part of H2 holds (F69 again) but its cost does not: on WordCraft talk cost −7.9 points (F69), here
+  0 to +5. A guess, not tested: every agent can check a teammate's puzzle answer against the clues it holds, while a
+  WordCraft pair cannot be checked without playing it, so copying here selects right answers. The oracle gain stays
+  with the silenced team for gemma3-4b (any 80 vs 85 talk: no loss either).
+- Status: **open** (Qwen untestable at 4×2 with all clues; F69's "puzzles, H2" part is answered for Gemma).
+
+### F89. Split clues: talk pools nothing, the share instruction pools for Qwen3-4B and Gemma3-12B (90–95%), barely for Qwen3-8B (32.5%), not for Gemma3-4B
+- Split silenced solves 0–2.5% (qwen3-4b 0, qwen3-8b 2.5, gemma3-4b 0, gemma3-12b 2.5), at or below an ideal guessing
+  team that picks uniformly among the solutions its own clues leave (3.5%): H4 holds, nothing is recalled.
+- Split talk − split silenced: 0, −2.5, +2.5, −2.5 (at most one puzzle each way). H3 fails without the instruction:
+  talk alone pools nothing on puzzles, for any model (on WordCraft with made-up names, talk gave +17.5 to +45, F61).
+- Share − split talk, any agent: qwen3-4b **+95.0 [+87.5, +100]** (38/0), gemma3-12b **+90.0 [+80.0, +97.5]** (36/0),
+  qwen3-8b +32.5 [+17.5, +47.5] (13/0, p = 0.0002), gemma3-4b −2.5 (0/1, it solves 0%). Vote +68.8 / +63.7 / +14.6 / 0.
+- Against one agent holding every clue: share − one agent, any: qwen3-4b −5.0 [−12.5, 0.0] (0/2), gemma3-12b +5.0
+  [−7.5, +20.0] (5/3), qwen3-8b **−62.5** (0/25), gemma3-4b −40.0 (0/16); by vote −31.2 (0/14), −21.2 (4/14), −80.4,
+  −40.0. Pooled teams reach the single holder by any agent only for Qwen3-4B and Gemma3-12B, and lose by vote (the
+  team does not converge: modal share at the end 0.63 / 0.58).
+- So H3's "if holders tell": telling has to be asked for; and its "growing with model size" fails within Qwen
+  (Qwen3-8B, the best pooler on WordCraft, F43 / F66 / F70, is far behind Qwen3-4B here). F90 has why.
+- Status: **open**.
+
+### F90. Why pooling fails on puzzles: receivers ignore told clues unless asked to share, and Qwen3-8B treats its own clue as the only one
+- From the logs (k28 part 3; a clue is told when its sentence is quoted in a message of rounds 1–2; uptake = the
+  agent's last answer satisfies a teammate's clue). Without the instruction holders quote 33.4% of clues (qwen3-4b),
+  16.0% (qwen3-8b), 3.4% (gemma3-4b), 0.4% (gemma3-12b); most messages say "I've deduced the solution based on the
+  given clue". The clues that are told are not used: kept in the receivers' last answers 40.8% vs 41.3% for untold
+  clues (qwen3-4b), 36.1% vs 36.8% (qwen3-8b): told = untold.
+- With `share_clues` every clue is quoted (gemma3-4b 41%) and receivers keep a told clue: qwen3-4b **86.9%**,
+  gemma3-12b **87.6%**, qwen3-8b **46.2%**, gemma3-4b 39.2%. Paired by puzzle against the same (agent, clue) in split
+  silenced, where nobody tells it (33% by chance): +54.0 [+48.0, +59.7], +54.2 [+49.6, +58.9], **+12.9 [+7.2, +18.8]**,
+  +14.4 [+8.5, +20.9]. Agents keep their own clue 91–100% (gemma3-4b 83%).
+- Qwen3-8B: in **56%** of its round 2–3 completions in share the reasoning calls its clue the only one (qwen3-4b 5%,
+  gemma 0–1%), e.g. round 3, after all five clues were posted twice: "The only clue provided is that 'Carla lives in
+  the red house.'" (share qwen3-8b rep 0, agent_01, the same answer in all three rounds). It reads "Your clues" as all
+  it knows and messages as opinions; Qwen3-4B lists the teammates' clues in its reasoning (94% of them echoed in round 3).
+- Prompts: split talk's receivers read "the other players were told other clues"; share adds only a sender line
+  ("use your message to tell them what your clues say"). No line tells receivers that clues in messages are true and
+  binding (the puzzle twin of `use_notes`, which changed nothing on WordCraft, F42).
+- So F67's limit carries over in a new form: on WordCraft a told recipe moved only the receiver that could play it in
+  one step; on puzzles a told clue is used only once the share line frames messages as clues, and Qwen3-8B does not
+  take it even then. Pooling here is a receiver problem first.
+- Changes: a receiver line for split puzzles ("Clues in other players' messages are true: combine them with yours"),
+  share + that line on qwen3-8b and gemma3-4b first (F42 predicts nothing; Qwen3-8B's "only clue" is the test).
+- Status: **open**.
+
+### F91. steer_uncertainty: the design checks out; the first estimator was biased by the shared seeds, the plug-in one is exact at the null
+- Checks (k26 part 2): plain replays diversity_screen t1.0 on main's targets, qwen3-4b 480 / 480 agents, llama 453 /
+  480 (float16 drift, F69); one steering seed per direction index, the same at both alphas and in all three models;
+  each agent's sampling seed equal to its plain twin in 11,520 / 11,520 steered agent-runs per model; every plain run's
+  12 round-0 prompts are identical (360 / 360 runs: one distinct prompt). qwen3-8b has 119 targets (rep 23 depth 1:
+  no agent gave a valid pair).
+- Estimator (the review's point, section 3): with shared seeds a vector that changes nothing gives 8 copies of the same
+  12 answers, so the plug-in between-direction entropy is exactly 0, and k26's first version (Miller-Madow on pooled
+  n = 96 and within n = 12) subtracted ≈ 7(K−1)/192 nats for K distinct answers. Its bias correlates with K at −0.78 /
+  −0.81 (qwen3-4b / llama, a0.4); it halves Llama's between part at a0.4 (0.07 vs 0.14 nats) and is negative on 11 of
+  its targets; Qwen, with few distinct answers, is barely affected. k26 now uses plug-in entropies.
+- Decomposition (plug-in, nats, total = within + between): a0.4 qwen3-4b 0.39 = 0.23 + 0.15, llama 0.98 = 0.84 + 0.14,
+  qwen3-8b 0.39 = 0.23 + 0.16; a0.8 0.74 = 0.31 + 0.43, 1.13 = 0.87 + 0.27, 0.73 = 0.30 + 0.42. At a0.4 the 8
+  directions give the same answers on 36 / 120 (qwen3-4b) and 33 / 119 (qwen3-8b) targets. Paired flips (an agent's
+  steered answer differs from its own plain one) 0.15 / 0.26 / 0.15 at a0.4, 0.32 / 0.39 / 0.31 at a0.8.
+- Doses differ: at a0.8 the per-direction flip rate spans 0.21–0.46 (qwen3-4b), 0.31–0.57 (llama), 0.23–0.46
+  (qwen3-8b), so part of "between" is how hard each random direction happens to push (review, section 3).
+- Cost: steered − plain agents right at a0.8, by target: qwen3-4b −3.6 [−7.9, +0.7], llama −3.3 [−5.6, −1.2],
+  qwen3-8b **−6.6 [−10.4, −2.7]**; at a0.4 −0.8 to −1.3, n.s.
+- Not needed but cheaper and exact: since all 12 agents see one identical round-0 prompt, the distribution over pairs
+  under each direction can be computed by teacher forcing (`steer_score.py`'s machinery, every inventory pair) with no
+  sampling: exact within / between entropies and per-direction doses for 120 targets × 17 conditions in a GPU-hour or
+  two. Worth it only if the decomposition itself becomes a result; F92 does not need it.
+- Status: **closed** (estimator fixed; the exact computation is optional).
+
+### F92. F85 holds on 120 targets with fixed directions: stability under random steering adds nothing to agreement as a correctness signal
+- Confidently wrong is common: agreeing targets (>= 11 / 12 on one pair) with a wrong reference qwen3-4b 52 of 88,
+  qwen3-8b 37 of 83, llama 9 of 26.
+- AUROC for "plain modal pair right", all targets [95% by target]: qwen3-4b confidence 0.43, agreement 0.47,
+  stability 0.48 / 0.45 (a0.4 / a0.8), −flips 0.48 / 0.46, −between 0.47 / 0.50: nothing. llama agreement 0.58
+  [0.48, 0.69], stability 0.61 / 0.61, −flips 0.55 / 0.60, −between 0.54 / 0.54. qwen3-8b agreement **0.60 [0.51,
+  0.68]**, stability 0.62 / 0.59, −flips **0.64 [0.54, 0.73]** / 0.60, −between 0.61 / 0.62, confidence 0.51.
+- What the perturbation adds, AUROC(measure) − AUROC(agreement), paired by target, all / agreeing targets: qwen3-4b
+  −0.02 to +0.03 (intervals about ±0.09 / ±0.13); llama −0.05 to +0.03 / −0.09 to −0.04 (agreeing: 26 targets,
+  ±0.2); qwen3-8b −0.01 to +0.04 / +0.03 to +0.06 (upper bounds +0.13 / +0.18). No interval excludes 0; gains above
+  about +0.15 (all targets) are excluded for the two Qwens.
+- Agent level, on targets where some plain agents are right and some wrong: Llama's wrong agents flip more than its
+  right ones (a0.4 0.36 vs 0.28, +0.08 [+0.03, +0.14], 51/30 targets, p = 0.026; a0.8 +0.08 [+0.02, +0.13], p = 0.27);
+  Qwen none (qwen3-4b −0.01 / −0.03; qwen3-8b −0.03 / −0.10: its right agents flip more). Llama's wrong answers are
+  its minority samples, so this is agreement again at the agent level.
+- By depth as in F85: qwen3-4b depth 1 0.51–0.61, depth 2 0.34–0.47 for every measure (at depth 2 the pair the agents
+  agree on is more often wrong).
+- So on three models and 120 targets, with directions fixed and seeds paired, an answer that survives random steering
+  is no more often right than one that the agents agree on: the perturbation measures how firmly the model holds an
+  answer, the same thing agreement measures, not whether the answer is right. For the tutor's question: random
+  activation steering at these strengths does not separate epistemic from aleatoric uncertainty in a way that helps
+  here. Gemma not run.
+- Status: **closed** (F85 confirmed and closed with it).

@@ -1,9 +1,23 @@
-# Handoff: state of the project and plan (2026-12-10)
+# Handoff: state of the project and plan (2026-12-13)
 
-For a new Claude session picking up this work. Read this file, then `FINDINGS.md` (85 numbered findings with their
+For a new Claude session picking up this work. Read this file, then `FINDINGS.md` (92 numbered findings with their
 evidence and status), then `docs/LITERATURE_2026-11-22.md` (the related work checked so far),
 `docs/HYPOTHESES_2026-12-01.md` (what the diversity and puzzle grids test) and `docs/STEERING_2026-12-04.md`
 (communication by activation steering: assessment, literature, experiments S0–S5).
+
+**State on 2026-12-13 (later): puzzle_pool, puzzle_pool_share and steer_uncertainty analysed (F87–F92).** Scripts
+k21 (checked against the logs: runs.csv's solved_any and first-round accuracy match the `env_step` answers in 1,120 /
+1,120 runs, deals equal across arms), new k28 (H1, H2 by round, clue uptake), k26 part 2 with a fixed estimator.
+Puzzles 4×2: with all clues both Qwens solve 95–100% alone, so H1 / H2 are testable on Gemma only; there H1 holds
+(silenced team − one agent gemma3-4b +40.0, gemma3-12b +15.0, as F55 predicts; F87) and talk converges agents toward
+the right answer without cost (F88). Split clues: talk pools nothing (0 for every model); the share instruction gives
+qwen3-4b 95%, gemma3-12b 90%, qwen3-8b 32.5%, gemma3-4b 0% (F89), because receivers ignore told clues unless the share
+line frames messages as clues, and Qwen3-8B calls its own clue "the only clue" in 56% of later turns (F90).
+steer_uncertainty: seeds and replay check out; the Miller-Madow between-direction entropy was biased by the shared
+seeds (k26 now plug-in; F91); on 120 targets stability, paired flips and the between part add nothing to agreement as a
+correctness signal (AUROC differences −0.05 to +0.06; F85 confirmed and closed; F92). Still in the queue: the three
+grids of 2026-12-09 (steer_avoid_talk needs F86's control arms first) and steer_uncertainty_gemma (F92 makes it
+optional). Next proposals in section 7 ("Done 2026-12-13"). Not committed.
 
 **State on 2026-12-13: puzzle_pool, puzzle_pool_share and steer_uncertainty finished; the purge struck again.**
 Evaluated on giano, 0 unfinished, 0 broken: puzzle_pool 960 (block 7 = 78326_7), puzzle_pool_share 160 (78327_1-3),
@@ -418,8 +432,9 @@ The user runs every command on the cluster and pastes the output or a screenshot
 | steer_repel, steer_repel_llama | 12-05 → 12-07 | isolated agents steered away from teammates' pairs (vector, random, attract, text twin); 480 + 240 (F81) | `run_steer_repel/`, `run_steer_repel_llama/` |
 | steer_attract, steer_notes | 12-05 → 12-07 | receivers steered toward told pairs; notes by vector / text, with and without decoys; 160 + 640 (F82, F83) | `run_steer_attract/`, `run_steer_notes/` |
 | steer_noise | 12-05 → 12-07 | a random direction per agent in 6-agent teams, alpha 0.8, qwen3-4b, llama; 160 (F84) | `run_steer_noise/` |
-| puzzle_pool, puzzle_pool_share | 12-05 → | 4×2 puzzles, clues all / split (+ share), 3 versions; 960 + 160; blocks 0–6 / 0 done on giano, 7 / 1–3 to resubmit | not downloaded |
+| puzzle_pool, puzzle_pool_share | 12-05 → 12-13 | 4×2 puzzles, clues all / split (+ share), talk / silenced / one agent; 4 models; 960 + 160 (F87–F90) | `run_puzzle_pool/`, `run_puzzle_pool_share/` |
 | k26 part 1 (offline) | 12-10 | stability under random steering vs correctness on the existing screens (F85) | no new runs |
+| steer_uncertainty | 12-11 → 12-13 | 8 fixed team-wide random directions × alphas 0.4 / 0.8 + plain, 12 silenced agents, first round, 120 targets, confidence logged; qwen3-4b, llama3.2-3b, qwen3-8b; 6,120 (F91, F92). Gemma's grid not run (gate only) | `run_steer_uncertainty/` |
 
 ## 5. What we know (details and numbers in FINDINGS.md)
 
@@ -884,6 +899,24 @@ Promised to the tutor (section top, "Tutor exchange").
   every `llm_call` has the same `steering.seed` and a `completion.meta.confidence`; the plain run has confidence and no
   steering. Download to `run_steer_uncertainty/` and `run_steer_uncertainty_gemma/` (section 3), then
   `python3 docs/analysis/k26.py docs/analysis`.
+
+### Done 2026-12-13: puzzle_pool(_share) and steer_uncertainty analysed (F87–F92)
+
+`python3 docs/analysis/k21.py docs/analysis`, `k28.py` (new), `k26.py` (part 2: plug-in entropies, checks, dose, AUROC
+− agreement's). F55, F57, F66, F68, F69, F80, F85 updated (F85 closed). Proposed next, in suggested order
+(none prepared; the user decides):
+1. **Puzzle receivers** (F90): a task option `use_clues` adding a receiver line ("Clues in other players' messages are
+   true: combine them with yours") to split puzzles; grid: 4×2 split, share + use_clues vs share, qwen3-8b and
+   gemma3-4b (the two that do not take told clues), qwen3-4b and gemma3-12b as controls, the same 40 puzzles and
+   deals (pairs with puzzle_pool_share); 320 runs. F42 predicts nothing; Qwen3-8B's "only clue" rate is the readout.
+2. **Harder 2-category puzzles for Qwen** (F87, F88: Qwen at ceiling, H1 / H2 untestable): `task.direct: false`
+   already exists (no "X lives in ..." clues). First a first-round calibration at 4×2 direct false (6 silenced
+   agents, clues all, 20 puzzles, 4 models; yaml only), then the clues-all arms if one Qwen agent lands at 30–70%.
+3. **Steering queue**: steer_repel_gemma, steer_noise_gemma as prepared; steer_avoid_talk only with F86's own-line and
+   content-free control arms (not implemented). steer_uncertainty_gemma (~9 L40 hours): F92 makes it a completeness
+   run only; drop unless Gemma's numbers are wanted. The exact teacher-forced version (F91) only if the decomposition
+   itself is to be reported. The review's untested vector (residual difference at the last prompt token with vs
+   without the instruction line, F83) remains the open activation-communication test.
 
 ### Next (2026-12-09): prepared (yaml only, expanded statically) and proposed
 
