@@ -12,6 +12,8 @@ __pycache__/
 /shard*.jsonl
 /slurm-*.out
 /slurm-*.err
+# one-off Slurm checks written in the repo root (n3_disk.out, ecc_n1.out): also untracked files, so also "dirty"
+/*.out
 # the lists of a grid's Slurm logs, written on giano for the download
 /slurm_*.txt
 # the cluster's documentation and a colleague's guide: not ours to publish
