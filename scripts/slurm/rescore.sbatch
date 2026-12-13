@@ -21,6 +21,7 @@ shift
 cd "${SLURM_SUBMIT_DIR}"
 source scripts/slurm/env.sh
 source "${MAS_VENV}/bin/activate"
+source scripts/slurm/keep_files.sh
 export HF_HUB_OFFLINE=1
 export TOKENIZERS_PARALLELISM=false
 
