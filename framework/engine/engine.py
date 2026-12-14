@@ -439,9 +439,16 @@ class Engine:
                              0 if s.source == "noise" and s.redraw == "agent" else t, 0)
         if s.source == "noise":
             return SteerRequest(s.layer, s.alpha, random=True, seed=seed)
+        if s.source == "reminder":
+            # the line without content, on the turns a teammates' line could be on (round 1 on)
+            return SteerRequest(s.layer, s.alpha, [], [], s.sign, seed=seed,
+                                text=self.task.steer_text([], s.sign, s.source)) if t > 0 else None
         if s.source in ("mates_actions", "mates_failed"):
             actions = [turn.action for turn in self.turns if turn.t == t - 1 and turn.agent != agent
                        and turn.action is not None and (s.source == "mates_actions" or self.task.failed(turn.result))]
+        elif s.source == "own_actions":
+            actions = [turn.action for turn in self.turns if turn.t < t and turn.agent == agent
+                       and turn.action is not None]
         elif s.source == "told":
             actions = [a for m in inbox if m.type == "message"
                        for a in self.task.named_actions(agent, m.payload.get("text", ""))]
@@ -454,7 +461,7 @@ class Engine:
         line = self.task.action_line
         if s.via == "text":
             return SteerRequest(s.layer, s.alpha, [line(a) for a in toward], [], s.sign, seed=seed,
-                                text=self.task.steer_text(toward, s.sign))
+                                text=self.task.steer_text(toward, s.sign, s.source))
         return SteerRequest(s.layer, s.alpha, [line(a) for a in toward], [line(a) for a in space], s.sign,
                             random=s.control == "random", seed=seed)
 

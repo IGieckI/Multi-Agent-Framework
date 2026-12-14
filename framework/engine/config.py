@@ -174,8 +174,10 @@ class SteeringConfig(Strict):
     A turn whose source gives no action is not steered. The silencing baselines drop it, except for noise"""
     # the pairs teammates played in the round before (mates_actions) or only those that failed (mates_failed), pairs
     # named in the messages the agent just received (told), the recipes in teammates' notes it can play now and whose
-    # result it does not hold (mates_notes), or a random direction (noise: diversity, not communication)
-    source: Literal["mates_actions", "mates_failed", "told", "mates_notes", "noise"]
+    # result it does not hold (mates_notes), or a random direction (noise: diversity, not communication). F86's
+    # controls for the text line: the pairs the agent itself played in earlier rounds (own_actions), or, via text
+    # only, a line naming no pair from round 1 on (reminder)
+    source: Literal["mates_actions", "mates_failed", "told", "mates_notes", "noise", "own_actions", "reminder"]
     # toward the actions (1) or away from them (-1)
     sign: Literal[-1, 1] = 1
     # the decoder layer: an index, or a fraction of the depth when below 1
@@ -196,6 +198,8 @@ class SteeringConfig(Strict):
     def text_has_pairs(self) -> "SteeringConfig":
         if self.via == "text" and (self.source == "noise" or self.control == "random"):
             raise ValueError("steering via text needs pairs: not with source noise or control random")
+        if self.source == "reminder" and self.via != "text":
+            raise ValueError("source reminder is a text line: set via text")
         if (self.redraw == "team" or self.direction) and (self.source != "noise" or self.redraw != "team"):
             raise ValueError("direction and redraw team go together, with source noise")
         return self

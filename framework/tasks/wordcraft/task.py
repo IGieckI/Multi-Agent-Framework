@@ -201,12 +201,16 @@ class WordCraftTask:
         return f"Combination: '{action[0]}' and '{action[1]}'"
 
     @staticmethod
-    def steer_text(actions: list[Combo], sign: int) -> str:
+    def steer_text(actions: list[Combo], sign: int, source: str = "mates_actions") -> str:
         """The line written instead of a steering vector (steering via text): away from the pairs (-1, the live twin
-        of scripts/steer_score.py's avoid_text) or toward them (1)"""
+        of scripts/steer_score.py's avoid_text) or toward them (1). F86's controls: the same line built from the
+        agent's own earlier pairs (own_actions), and one naming no pair (reminder)"""
+        if source == "reminder":
+            return "Try a combination you have not tried yet.\n"
         pairs = "; ".join(f"'{a}' and '{b}'" for a, b in actions)
         if sign < 0:
-            return f"Other players already tried {pairs}. Try a different combination.\n"
+            who = "You" if source == "own_actions" else "Other players"
+            return f"{who} already tried {pairs}. Try a different combination.\n"
         return f"Try one of these combinations: {pairs}.\n"
 
     def named_actions(self, agent: AgentId, text: str) -> list[Combo]:

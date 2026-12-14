@@ -76,7 +76,7 @@ class PuzzleTask:
                 "own_answers": [(t, solution_text(a)) for t, a in enumerate(player.answers) if a is not None]}
 
     def build_prompt(self, view: View, error: str | None) -> Prompt:
-        return build_prompt(view, self.mode, self.cfg.prompts, error, self.cfg.share_clues)
+        return build_prompt(view, self.mode, self.cfg.prompts, error, self.cfg.share_clues, self.cfg.use_clues)
 
     def truncate(self, observation: Observation) -> str | None:
         """The oldest of the agent's own previous answers"""

@@ -25,6 +25,10 @@ SOCIAL_BLOCKS = (
 # the labelled parts of an answer
 ANSWER_LABELS = ("reasoning", "answer", "message")
 
+# with task.use_clues, under the messages of an agent holding split clues (F90: told clues were kept no more often than
+# untold ones)
+USE_CLUES = ("Clues the other players tell you are true as well: your answer must satisfy their clues together with "
+             "yours.\n")
 SHARE_CLUES = "The other players do not know your clues: use your message to tell them what your clues say.\n"
 # how the clues are introduced: a single agent, every agent holding all, the clues dealt among the agents
 CLUES_HEADER = {
@@ -62,7 +66,8 @@ def social_entry(message: Message) -> str:
     return f"{sender}: {message.payload['text']}"
 
 
-def build_prompt(view: View, mode: str, version: str, error: str | None = None, share_clues: bool = False) -> Prompt:
+def build_prompt(view: View, mode: str, version: str, error: str | None = None, share_clues: bool = False,
+                 use_clues: bool = False) -> Prompt:
     """The rules, the persona if any, the message slot if any, the puzzle and the agent's clues, its previous
     answers, what it received, and on a retry the error found in its previous answer"""
     o = view.observation
@@ -107,6 +112,8 @@ def build_prompt(view: View, mode: str, version: str, error: str | None = None, 
             for m in shown:
                 segments.append(Segment("\n- " + social_entry(m), "message", m.id))
             segments.append(Segment("\n", "template"))
+            if use_clues and mode == "split" and block == "messages":
+                segments.append(Segment(USE_CLUES, "template"))
     if error:
         segments.append(Segment(f"\n{error}\n", "own_output", "retry_error"))
     return tuple(segments)

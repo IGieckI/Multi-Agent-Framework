@@ -23,6 +23,9 @@ class PuzzleConfig(TaskConfig):
     direct: bool = True
     # with a message slot, ask the agent to tell the others its clues
     share_clues: bool = False
+    # clues split, with messages from others: tell the agent that the clues they pass on are true and to combine them
+    # with its own (under the messages, so the first round's prompt is unchanged; WordCraft's use_notes)
+    use_clues: bool = False
     # prompt version: the templates in prompts/<version>/puzzle
     prompts: Literal["p1"] = "p1"
 
