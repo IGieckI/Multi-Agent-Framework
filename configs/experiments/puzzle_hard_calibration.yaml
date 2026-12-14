@@ -1,0 +1,27 @@
+# Harder 2-category puzzles for Qwen (F87, F88): at 4x2 with direct clues a Qwen agent holding every clue is right
+# 92-97% of the time, so H1 / H2 cannot be tested on Qwen. direct: false drops the "X lives in ..." clues: minimal
+# sets grow from 5-7 to 9-10 clues (negative and linking clues only), and split deals 1-2 clues to each of 6 agents.
+# First round only (budget.steps: 1) of 6 silenced agents holding every clue, 20 puzzles, as puzzle_calibration: an
+# agent's accuracy, agreement on the modal answer, parse failures. If a Qwen agent lands at 30-70%, run puzzle_pool's
+# arms at direct: false for it (and gemma3-12b if it lands there too). max_tokens 1536 as puzzle_pool (cut answers at
+# 768, F71). Chance 1/576.
+# Units: model -> 20 replicates. SWEEP_SHARDS=3: block 0 qwen3-4b (rtx2080, ~3 h), 1 qwen3-8b, 2 gemma3-12b (L40,
+# ~1-2 h each). No new code (direct: false is drawn by the generator used so far): no gate.
+name: puzzle_hard_calibration
+replicates: 20
+seed: 0
+versions: [all_independent]
+models: [qwen3-4b, qwen3-8b, gemma3-12b]
+protocols:
+  - {name: fully_connected, file: configs/protocols/fully_connected.yaml}
+task:
+  - {people: 4, categories: 2, direct: false}
+variants:
+  - {name: tok1536, sampling: {max_tokens: 1536}}
+base:
+  task: {name: puzzle, max_steps: 3, clues: all, prompts: p1}
+  engine: {max_concurrency: 1}
+  sampling: {temperature: 1.0}
+  context: {max_prompt_tokens: 6000, truncation: oldest_first}
+  retries: {max_parse_attempts: 3, max_attempts: 3}
+  budget: {steps: 1, wall_clock_s: 3600}

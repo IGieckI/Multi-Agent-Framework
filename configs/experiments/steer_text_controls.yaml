@@ -1,0 +1,35 @@
+# F86's controls for the "already tried" text line (F81), alone and inside talking teams (supersedes
+# steer_avoid_talk.yaml, which had no controls). Three lines, from round 1, on main's 40 targets:
+#   repel_text    "Other players already tried 'a' and 'b'; ... Try a different combination." (teammates' pairs of the
+#                 round before: steer_repel's repel_text, rerun here as the paired arm and a replay check)
+#   own_text      "You already tried 'a' and 'b'; ... Try a different combination." (the agent's own earlier pairs)
+#   reminder_text "Try a combination you have not tried yet." (no pair)
+# F86: 65% of repel_text turns named only the agent's own pairs, and own replays fell as much with new content as
+# without. Only repel_text - own_text > 0 credits teammates' information; own_text - reminder_text measures the pairs'
+# salience. In fully connected teams (results and messages shared): does any line undo talk's herding (F16, F81)?
+# Pairs by target with steer_repel (isolated; all_independent = the silenced team) and main's fully_connected base.
+# Units: model -> protocol (isolated, fully_connected) -> setting (depth 1, depth 2) -> variant -> 20 replicates: 240
+# per model. SWEEP_SHARDS=2: block 0 qwen3-4b (rtx2080, ~7 h), block 1 qwen3-8b (L40, ~4 h). Gate: units 20, 40
+# (qwen3-4b isolated depth 1, own_text and reminder_text, replicate 0: the new code) and 120 (talk with the line).
+name: steer_text_controls
+replicates: 20
+seed: 0
+versions: [base]
+models: [qwen3-4b, qwen3-8b]
+protocols:
+  - {name: isolated, file: configs/protocols/isolated.yaml}
+  - {name: fully_connected, file: configs/protocols/fully_connected.yaml}
+task:
+  - {depth: 1, distractors: 3}
+  - {depth: 2, distractors: 0}
+variants:
+  - {name: repel_text, steering: {source: mates_actions, sign: -1, via: text}}
+  - {name: own_text, steering: {source: own_actions, sign: -1, via: text}}
+  - {name: reminder_text, steering: {source: reminder, sign: -1, via: text}}
+base:
+  task: {name: wordcraft, type: targeted, max_steps: 4, repeat_consumes_step: true, prompts: v2}
+  engine: {max_concurrency: 1}
+  sampling: {temperature: 1.0}   # max_tokens, reasoning, top_p and top_k come from configs/models/models.yaml
+  context: {max_prompt_tokens: 6000, truncation: oldest_first}
+  retries: {max_parse_attempts: 3, max_attempts: 3}
+  budget: {wall_clock_s: 3600}

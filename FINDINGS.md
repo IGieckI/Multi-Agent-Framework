@@ -1604,7 +1604,9 @@ steering separate epistemic from aleatoric uncertainty, as papers using it claim
   own previous pairs ("You already tried 'a' and 'b'. Try a different combination."), and a content-free one ("Try a
   combination you have not tried yet."). Only repel_text − own-line > 0 would credit teammates' information. The same
   control is needed before reading `steer_avoid_talk`.
-- Status: **open** (the control arms are not implemented).
+- Status: **open** (the control arms are not implemented). Prepared 2026-12-14: steering sources `own_actions` ("You
+  already tried ...") and `reminder` ("Try a combination you have not tried yet."), in `steer_text_controls` (Qwen,
+  isolated and fully connected, with repel_text rerun as the paired arm) and `steer_repel_gemma` (HANDOFF section 7).
 
 ---
 
@@ -1645,7 +1647,7 @@ split talk 54% by words, 33% quoted verbatim); k28 uses the verbatim reading.
 - So H1 carries to a second task: the silenced gain is disagreement times accuracy. At 4×2 with all clues it can be
   tested on Gemma only: both Qwens solve 95–100% alone.
 - Status: **open** (Qwen needs harder 2-category puzzles, e.g. `direct: false`, no "X lives in ..." clues; HANDOFF
-  section 7).
+  section 7). Calibration prepared 2026-12-14 (`puzzle_hard_calibration`: minimal sets of 9–10 clues instead of 5–7).
 
 ### F88. H2 half holds on puzzles: talk pulls agents together, but toward the right answer, and costs nothing
 - Clues all, talk − silenced by puzzle, any agent at the end: gemma3-4b +5.0 [−7.5, +17.5] (5/3), gemma3-12b −2.5
@@ -1698,7 +1700,7 @@ split talk 54% by words, 33% quoted verbatim); k28 uses the verbatim reading.
   take it even then. Pooling here is a receiver problem first.
 - Changes: a receiver line for split puzzles ("Clues in other players' messages are true: combine them with yours"),
   share + that line on qwen3-8b and gemma3-4b first (F42 predicts nothing; Qwen3-8B's "only clue" is the test).
-- Status: **open**.
+- Status: **open** (the receiver line `task.use_clues` is prepared in `puzzle_use_clues`, 2026-12-14).
 
 ### F91. steer_uncertainty: the design checks out; the first estimator was biased by the shared seeds, the plug-in one is exact at the null
 - Checks (k26 part 2): plain replays diversity_screen t1.0 on main's targets, qwen3-4b 480 / 480 agents, llama 453 /

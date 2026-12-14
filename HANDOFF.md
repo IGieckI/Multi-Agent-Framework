@@ -1,9 +1,16 @@
-# Handoff: state of the project and plan (2026-12-13)
+# Handoff: state of the project and plan (2026-12-14)
 
 For a new Claude session picking up this work. Read this file, then `FINDINGS.md` (92 numbered findings with their
 evidence and status), then `docs/LITERATURE_2026-11-22.md` (the related work checked so far),
 `docs/HYPOTHESES_2026-12-01.md` (what the diversity and puzzle grids test) and `docs/STEERING_2026-12-04.md`
 (communication by activation steering: assessment, literature, experiments S0–S5).
+
+**State on 2026-12-14: the next five grids are prepared (section 7, "Prepared 2026-12-14"), not run, not
+committed.** New code: `task.use_clues` for puzzles (a receiver line under the messages of split-clue agents, F90) and
+two steering sources for F86's controls, `own_actions` ("You already tried ...") and `reminder` (a text line with no
+pair). Grids: `puzzle_use_clues` (160), `puzzle_hard_calibration` (60, `direct: false`), `steer_text_controls` (480,
+Qwen, isolated and talking teams; replaces `steer_avoid_talk.yaml`, deleted), `steer_repel_gemma` (now with the two
+controls, 480 distinct runs) and `steer_noise_gemma` (80, unchanged). steer_uncertainty_gemma left out (F92).
 
 **State on 2026-12-13 (later): puzzle_pool, puzzle_pool_share and steer_uncertainty analysed (F87–F92).** Scripts
 k21 (checked against the logs: runs.csv's solved_any and first-round accuracy match the `env_step` answers in 1,120 /
@@ -204,7 +211,7 @@ team's token budget). The research question: does communication between agents h
 | `scripts/slurm/` | `env.sh` (scratch paths), `setup_giano.sh` (one-time setup), `sweep.sbatch` (job array) |
 | `configs/models/models.yaml` | model registry: HF id, pinned revision, sampling policy; `teams:` mixed teams a grid can name as a model (`mix-qgl`: qwen3-4b, gemma3-4b, llama3.2-3b in turn) |
 | `configs/protocols/*.yaml` | protocols; used so far: isolated, fully_connected, fully_connected3, fully_connected_results, fully_connected_messages, fully_connected_failures, star2 (= "star", 3 agents), star6 |
-| `configs/experiments/*.yaml` | grids: pilot, prompt_v2_check, main, followup, random_baseline, hints, hints2, hints2_share, hints2_use, hints2_8b, hints2_8b_share (both extended to 80 replicates), hints2_12b, hints2_12b_share, hints2_made, mixed, mixed_hints, hints2_share_pub, hints2_channels, hints2_channels_share, hints2_ex2, renamed, renamed_share, chain, chain_hints, size12, confidence_check, renamed_made, renamed_made_share, diversity_screen, diversity, renamed_made_shuffle, puzzle_calibration, puzzle_main (not run), steer_noise_screen, steer_noise_screen_gemma, steer_repel / steer_repel_llama / steer_attract / steer_notes / steer_noise, puzzle_recal, puzzle_pool, puzzle_pool_share, steer_avoid_talk / steer_repel_gemma / steer_noise_gemma (not run), steer_uncertainty / steer_uncertainty_gemma (not run), smoke_mock, smoke_hf, smoke_models |
+| `configs/experiments/*.yaml` | grids: pilot, prompt_v2_check, main, followup, random_baseline, hints, hints2, hints2_share, hints2_use, hints2_8b, hints2_8b_share (both extended to 80 replicates), hints2_12b, hints2_12b_share, hints2_made, mixed, mixed_hints, hints2_share_pub, hints2_channels, hints2_channels_share, hints2_ex2, renamed, renamed_share, chain, chain_hints, size12, confidence_check, renamed_made, renamed_made_share, diversity_screen, diversity, renamed_made_shuffle, puzzle_calibration, puzzle_main (not run), steer_noise_screen, steer_noise_screen_gemma, steer_repel / steer_repel_llama / steer_attract / steer_notes / steer_noise, puzzle_recal, puzzle_pool, puzzle_pool_share, steer_repel_gemma / steer_noise_gemma / steer_text_controls / puzzle_use_clues / puzzle_hard_calibration (prepared 2026-12-14, not run), steer_uncertainty / steer_uncertainty_gemma (not run), smoke_mock, smoke_hf, smoke_models |
 | `prompts/v1`, `v2`, `v2r`, `v3` | templates; v2 differs from v1 only in the WordCraft rules (the example framed as another game); v2r: made-up example, no "real-world intuition" (for `task.rename`); v3: v2 plus the example one round later (F60); select with `task.prompts` |
 | `FINDINGS.md` | every finding from results, F1–F85 |
 | `docs/results.html` | the results web page (git-ignored, see section 6) |
@@ -918,6 +925,67 @@ Promised to the tutor (section top, "Tutor exchange").
    itself is to be reported. The review's untested vector (residual difference at the last prompt token with vs
    without the instruction line, F83) remains the open activation-communication test.
 
+### Prepared 2026-12-14: the receiver line, harder puzzles, F86's controls, the Gemma steering grids (not run)
+
+Proposals 1–3 of "Done 2026-12-13", prepared on the user's request. Code (checked by calling the prompt builders
+directly, no model): `task.use_clues` (puzzle) adds "Clues the other players tell you are true as well: your answer
+must satisfy their clues together with yours." under the received messages of an agent holding split clues, so round
+1's prompt is the share run's (absent with clues all or without messages); `steering.source: own_actions` (the agent's
+own pairs from every earlier round; via text "You already tried 'a' and 'b'; ... Try a different combination.") and
+`reminder` (via text only, from round 1: "Try a combination you have not tried yet."). Expanded statically with
+`sweep.py plan`: 160, 60, 480, 480, 80 distinct runs.
+
+| grid | what | runs | blocks | gate |
+|---|---|---|---|---|
+| `puzzle_use_clues` | puzzle_pool_share + `use_clues` (F90): is the receiver the bottleneck? Same puzzles, deals, seeds; pairs by puzzle with puzzle_pool_share; readouts: solved, told-clue kept, Qwen3-8B's "only clue" rate (k28) | 160 | SHARDS=4: 0 qwen3-4b rtx2080 (~8 h), 1–3 qwen3-8b, gemma3-4b, gemma3-12b L40 (2–5 h) | unit 0 |
+| `puzzle_hard_calibration` | 4×2 `direct: false` (9–10 clues instead of 5–7), first round, 6 silenced agents with all clues, 20 puzzles: does a Qwen agent land at 30–70%? (F87, F88) | 60 | SHARDS=3: 0 qwen3-4b rtx2080, 1 qwen3-8b, 2 gemma3-12b L40 (1–3 h each) | none (no new code) |
+| `steer_text_controls` | repel_text / own_text / reminder_text, isolated and fully connected, main's 40 targets (F86; replaces steer_avoid_talk). Only repel_text − own_text > 0 credits teammates; isolated repel_text replays steer_repel's | 480 | SHARDS=2: 0 qwen3-4b rtx2080 (~7 h), 1 qwen3-8b L40 (~4 h) | units 20, 40, 120 |
+| `steer_repel_gemma` | as prepared 2026-12-09 + own_text, reminder_text | 480 | SHARDS=2, L40: 0 gemma3-4b, 1 gemma3-12b | units 0, 60 |
+| `steer_noise_gemma` | unchanged (2026-12-09) | 80 | one L40 block | unit 0 |
+
+Commands (giano, main checkout, once the user has pushed the commit; at most 3 jobs run at once, the rest wait in the
+queue, so submit in this order of priority):
+```bash
+cd /scratch.hpc/giacomo.antonelli4/Multi-Agent-Framework
+source scripts/slurm/env.sh && source "$MAS_VENV/bin/activate"
+squeue -u $USER; git status --short | grep -v '^??'     # both empty
+git pull
+for g in puzzle_use_clues puzzle_hard_calibration steer_text_controls steer_repel_gemma steer_noise_gemma; do python scripts/sweep.py plan configs/experiments/$g.yaml; done
+# expect 160, 60, 480, 480, 80 distinct runs
+X=--exclude=slurmng-n1.cs.unibo.it,slurmng-n3.cs.unibo.it; R=--partition=rtx2080; S=scripts/slurm/sweep.sbatch
+D="--kill-on-invalid-dep=yes --dependency=afterok"
+
+G=configs/experiments/puzzle_use_clues.yaml
+GATE=$(SWEEP_SHARDS=160 sbatch --parsable $R --array=0 --time=00:45:00 $S $G)
+SWEEP_SHARDS=4 sbatch $D:$GATE $R --array=0 $S $G
+SWEEP_SHARDS=4 sbatch $D:$GATE $X --array=1-3 $S $G
+
+G=configs/experiments/puzzle_hard_calibration.yaml
+SWEEP_SHARDS=3 sbatch $R --array=0 $S $G
+SWEEP_SHARDS=3 sbatch $X --array=1-2 $S $G
+
+G=configs/experiments/steer_text_controls.yaml
+GATE=$(SWEEP_SHARDS=480 sbatch --parsable $R --array=20,40,120 --time=00:45:00 $S $G)
+SWEEP_SHARDS=2 sbatch $D:$GATE $R --array=0 $S $G
+SWEEP_SHARDS=2 sbatch $D:$GATE $X --array=1 $S $G
+
+G=configs/experiments/steer_repel_gemma.yaml
+GATE=$(SWEEP_SHARDS=400 sbatch --parsable $X --array=0,60 --time=00:45:00 $S $G)
+SWEEP_SHARDS=2 sbatch $D:$GATE $X --array=0-1 $S $G
+
+G=configs/experiments/steer_noise_gemma.yaml
+GATE=$(SWEEP_SHARDS=40 sbatch --parsable $X --array=0 --time=00:45:00 $S $G)
+SWEEP_SHARDS=1 sbatch $D:$GATE $X --array=0 $S $G
+```
+Gate checks (login node, JSON only): puzzle_use_clues' qwen3-4b replicate 0 has the line in its round-2 and round-3
+prompts and not in round 1 (`grep -c "tell you are true" runs/puzzle_use_clues/*/base/seed0_rep0/events.jsonl`);
+steer_text_controls' own_text run has `steering.text` starting "You already tried" from round 1 and naming only pairs
+the agent played, reminder_text has the fixed line on rounds 1–3 and none on round 0. After the jobs: evaluate, list
+the Slurm logs and download each grid as in section 3 (`run_<grid>/`). Analysis: k28 for puzzle_use_clues (add the
+arm), a calibration table like k17's for puzzle_hard_calibration, k23 for the steering grids (it still points at
+`run_steer_avoid_talk/`: add steer_text_controls' arms and the contrasts repel_text − own_text, own_text −
+reminder_text, line − silenced, talk + line − talk).
+
 ### Next (2026-12-09): prepared (yaml only, expanded statically) and proposed
 
 Steering stays a main line. What the round says: injection is a forceful but unselective, item-level push (F82, F83);
@@ -926,7 +994,7 @@ prepared grids follow the one that beat the silenced team; the vector arms that 
 
 | grid | what | runs | partition | gate |
 |---|---|---|---|---|
-| `steer_avoid_talk` | main's fully connected Qwen teams + the "already tried, try something different" line: does it undo talk's herding (F81, F16)? pairs with main base / all_independent and steer_repel's repel_text | 80 | block 0 rtx2080 (qwen3-4b), 1 L40 (qwen3-8b) | unit 0 |
+| `steer_avoid_talk` (superseded 2026-12-14 by `steer_text_controls`, file deleted) | main's fully connected Qwen teams + the "already tried, try something different" line: does it undo talk's herding (F81, F16)? pairs with main base / all_independent and steer_repel's repel_text | 80 | block 0 rtx2080 (qwen3-4b), 1 L40 (qwen3-8b) | unit 0 |
 | `steer_repel_gemma` | steer_repel for gemma3-4b, gemma3-12b: repel and random vectors (L0.5, a0.032, exploratory, F77), repel_text (F74: offline the line works for Gemma) | 320 | L40, blocks 0–1 | units 0, 40 |
 | `steer_noise_gemma` | steer_noise for gemma3-4b at alpha 0.032 (F79): H1, H2 against diversity's gemma3-4b cells | 80 | L40, one block | unit 0 |
 
